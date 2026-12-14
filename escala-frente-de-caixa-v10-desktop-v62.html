@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Escala de Operadores - Frente de Caixa (v62)</title>
+  <link rel="manifest" href="/Escala-frente-de-caixa-/manifest.json">
+<meta name="theme-color" content="#2563eb">
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("/Escala-frente-de-caixa-/sw.js", {
+          scope: "/Escala-frente-de-caixa-/"
+        })
+        .catch((err) => console.error("Erro ao registrar Service Worker:", err));
+    });
+  }
+</script>
   <style>
     :root {
       --bg: #eef2ff;
