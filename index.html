@@ -1253,7 +1253,7 @@
         <div class="brand-title">
           <h1>Escala de Operadores · Frente de Caixa</h1>
           <span class="badge badge-desktop">Modo Computador</span>
-          <span class="badge">Caixas 05–22 + AA-01</span>
+          <span class="badge">Caixas 05–22 + Autoatendimento</span>
           <span class="badge badge-creator">Criada por Waldo</span>
           <span class="badge badge-session" id="sessionBadge">Acesso pendente de login</span>
           <span class="badge badge-cloud" id="cloudBadge">Banco: Local apenas</span>
@@ -1292,8 +1292,8 @@
 
     <section class="section-card">
       <div class="section-header">
-        <h2>Autoatendimento (AA-01)</h2>
-        <span class="badge">Apoio Rápido</span>
+        <h2>Autoatendimento</h2>
+        <span class="badge">Setor de Atendimento (1 Operador ou Fiscal)</span>
       </div>
       <div class="auto-card" id="autoCardContainer"></div>
     </section>
@@ -1383,6 +1383,10 @@
       ];
       const REGISTERS = Array.from({ length: 18 }, (_, i) => String(i + 5).padStart(2, "0"));
       const ALL_POSTS = ["AA-01", ...REGISTERS];
+
+      function formatPostLabel(post) {
+        return post === "AA-01" ? "Autoatendimento" : post;
+      }
 
       function escapeJsSingle(str) {
         return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
@@ -2229,7 +2233,7 @@
       }
 
       function getParity(post) {
-        if (post === "AA-01") return "AUTO";
+        if (post === "AA-01") return "SETOR";
         return Number(post) % 2 === 0 ? "PAR" : "ÍMPAR";
       }
 
@@ -2297,7 +2301,7 @@
         const cleanOp = normalizeKey(operatorName || "");
         if (!cleanOp) return null;
         const displayOp = operatorName.trim();
-        const labelPost = post === "AA-01" ? "AA-01" : `CX ${post}`;
+        const labelPost = post === "AA-01" ? "Autoatendimento" : `CX ${post}`;
         const lastPost = getLastOperatedPost(dayKey, operatorName);
 
         if (lastPost && lastPost === post) {
@@ -2309,9 +2313,9 @@
             normalizeKey(prevPosts[post].lastOperator) === cleanOp
           );
           if (wasOnPrevDay) {
-            return `Ergonomia: a última operação de ${displayOp} foi no ${labelPost} (no dia anterior, ${prevObj ? prevObj.label : "ontem"}) e não deve operar o mesmo caixa que operou por último.`;
+            return `Ergonomia: a última atuação de ${displayOp} foi no ${labelPost} (no dia anterior, ${prevObj ? prevObj.label : "ontem"}) e não deve repetir o mesmo posto seguido.`;
           }
-          return `Ergonomia: a última operação de ${displayOp} foi no ${labelPost} e não deve operar o mesmo caixa que operou por último.`;
+          return `Ergonomia: a última atuação de ${displayOp} foi no ${labelPost} e não deve repetir o mesmo posto seguido.`;
         }
 
         return null;
@@ -2357,7 +2361,7 @@
         slot.status = slot.operator ? "ativo" : "fechado";
         pendingErgoAssignment = null;
         document.getElementById("ergoAlert").classList.remove("visible");
-        addAudit(`Posto ${post}: ${slot.operator || "Fechado"}${slot.occurrence ? " (" + slot.occurrence + ")" : ""}${slot.ergoException ? " [Exceção Ergonômica]" : ""}`);
+        addAudit(`Posto ${formatPostLabel(post)}: ${slot.operator || "Fechado"}${slot.occurrence ? " (" + slot.occurrence + ")" : ""}${slot.ergoException ? " [Exceção Ergonômica]" : ""}`);
         saveState();
         renderAll();
         const card = document.querySelector(`[data-post="${post}"]`);
@@ -2392,13 +2396,13 @@
           slot.occurrence = "";
           slot.occurrenceTime = "";
           slot.ergoException = false;
-          addAudit(`Posto ${post}: ${prevOperator ? prevOperator + " · " : ""}Fechado`);
+          addAudit(`Posto ${formatPostLabel(post)}: ${prevOperator ? prevOperator + " · " : ""}Fechado`);
         } else if (status === "saida_temporaria") {
           slot.status = slot.status === "saida_temporaria" ? (slot.operator ? "ativo" : "fechado") : "saida_temporaria";
-          addAudit(`Posto ${post}: ${prevOperator || "Operador"} · ${getStatusLabel(slot.status)}`);
+          addAudit(`Posto ${formatPostLabel(post)}: ${prevOperator || "Operador"} · ${getStatusLabel(slot.status)}`);
         } else {
           slot.status = status;
-          addAudit(`Posto ${post} marcado como ${getStatusLabel(status)}`);
+          addAudit(`Posto ${formatPostLabel(post)} marcado como ${getStatusLabel(status)}`);
         }
         saveState();
         renderAll();
@@ -2427,7 +2431,7 @@
         } else if (!slot.occurrenceTime) {
           slot.occurrenceTime = getNowTimeHHMM();
         }
-        addAudit(`Posto ${post} ocorrência: ${occurrence || "Nenhuma"}${slot.occurrenceTime ? " às " + slot.occurrenceTime : ""}`);
+        addAudit(`Posto ${formatPostLabel(post)} ocorrência: ${occurrence || "Nenhuma"}${slot.occurrenceTime ? " às " + slot.occurrenceTime : ""}`);
         saveState();
         renderAll();
         const card = document.querySelector(`[data-post="${post}"]`);
@@ -2439,7 +2443,7 @@
           const slot = state.schedule[state.currentDay][post];
           if (!slot) return;
           slot.occurrenceTime = (timeVal || "").trim().slice(0, 10);
-          addAudit(`Posto ${post} hora da ocorrência (${slot.occurrence || "Ocorrência"}): ${slot.occurrenceTime || "removida"}`);
+          addAudit(`Posto ${formatPostLabel(post)} hora da ocorrência (${slot.occurrence || "Ocorrência"}): ${slot.occurrenceTime || "removida"}`);
           saveState();
           renderAll();
         }, "alterar hora da ocorrência");
@@ -2462,7 +2466,7 @@
           const slot = state.schedule[state.currentDay][post];
           if (!slot) return;
           slot.lunchTime = normalizeBrokenTime(timeVal);
-          addAudit(`Posto ${post} horário da refeição: ${slot.lunchTime || "removido"}`);
+          addAudit(`Posto ${formatPostLabel(post)} horário da refeição: ${slot.lunchTime || "removido"}`);
           saveState();
           renderAll();
         }, "definir horário da refeição");
@@ -2523,11 +2527,11 @@
         daysBar.innerHTML = "";
         DAYS.forEach((d) => {
           const dayPosts = state.schedule[d.key];
-          const activeCount = ALL_POSTS.filter((p) => dayPosts[p] && dayPosts[p].status === "ativo").length;
+          const activeCount = REGISTERS.filter((p) => dayPosts[p] && dayPosts[p].status === "ativo").length;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "day-tab" + (state.currentDay === d.key ? " active" : "");
-          btn.innerHTML = `<span>${d.label} · ${d.full}</span><span class="day-sub">${activeCount} ativos</span>`;
+          btn.innerHTML = `<span>${d.label} · ${d.full}</span><span class="day-sub">${activeCount} caixas abertos</span>`;
           btn.addEventListener("click", () => {
             state.currentDay = d.key;
             saveState();
@@ -2546,7 +2550,9 @@
         const showStatusTag = slot.status === "intervalo" || slot.status === "saida_temporaria";
         const statusTagText = getStatusLabel(slot.status);
         const isClosedStatus = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
-        const autoStatusBadge = isClosedStatus ? "FECHADO" : (showStatusTag ? statusTagText : slot.status.toUpperCase());
+        const autoStatusBadge = isClosedStatus
+          ? "SEM COBERTURA"
+          : (slot.status === "ativo" ? "ATENDIMENTO ATIVO" : statusTagText.toUpperCase());
         const autoOpStatusText = (slot.status === "intervalo" || slot.status === "saida_temporaria") ? ` · ${getStatusLabel(slot.status)}` : "";
         container.className = [
           "auto-card",
@@ -2558,13 +2564,13 @@
         ].filter(Boolean).join(" ");
         container.innerHTML = `
           <div>
-            <strong>AA-01</strong> · <span class="badge">${autoStatusBadge}</span>
+            <strong>Autoatendimento</strong> · <span class="badge">${autoStatusBadge}</span>
             ${slot.occurrence ? `<span class="tag-occ-badge" style="margin-left:6px;display:inline-flex;align-items:center;gap:5px;">${getOccurrenceIconSvg(slot.occurrence, 18)}OCORRÊNCIA: ${slot.occurrence.toUpperCase()}${slot.occurrenceTime ? ` · INÍCIO ${slot.occurrenceTime}` : ""}</span>` : ""}
             ${slot.lunchTime ? `<span class="occ-time-badge" style="margin-left:6px;">REFEIÇÃO: ${slot.lunchTime}</span>` : ""}
             <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span class="${slot.operator ? "operator-highlight" : ""}" style="${slot.operator ? "cursor:pointer;" : "font-weight:700;cursor:pointer;"}" title="Clique para alternar Saída temporária" onclick="window.__setStatus('AA-01','saida_temporaria')">${slot.operator ? `${slot.operator}${autoOpStatusText}` : (showStatusTag ? statusTagText : "")}${slot.occurrence ? ` · ${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : ""}</span>
+              <span class="${slot.operator ? "operator-highlight" : ""}" style="${slot.operator ? "cursor:pointer;" : "font-weight:700;cursor:pointer;"}" title="Clique para alternar Saída temporária" onclick="window.__setStatus('AA-01','saida_temporaria')">${slot.operator ? `${slot.operator} (Operador / Fiscal)${autoOpStatusText}` : "Aguardando 1 operador ou fiscal"}${slot.occurrence ? ` · ${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : ""}</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${canShowAddOperatorControl(slot) ? `<button type="button" style="padding:4px 10px;font-size:0.78rem;" onclick="window.__focusPost('AA-01')">Escalar / Adicionar</button>` : ""}
+                ${canShowAddOperatorControl(slot) ? `<button type="button" style="padding:4px 10px;font-size:0.78rem;" onclick="window.__focusPost('AA-01')">Alocar Operador / Fiscal</button>` : ""}
                 <button type="button" style="padding:4px 10px;font-size:0.78rem;" onclick="window.__setStatus('AA-01','saida_temporaria')">Saída temp.</button>
               </div>
             </div>
@@ -2578,8 +2584,8 @@
           <div style="display:flex;flex-direction:column;gap:8px;">
             ${canShowAddOperatorControl(slot) ? `
             <div style="display:flex;gap:8px;align-items:center;">
-              <select aria-label="Adicionar operador AA-01" style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #0f172a;font-weight:800;" onchange="if(this.value){window.__quickAssign('AA-01', this.value); this.value='';}">
-                <option value="">+ Adicionar / Escalar operador no AA-01...</option>
+              <select aria-label="Alocar operador ou fiscal no Autoatendimento" style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #0f172a;font-weight:800;" onchange="if(this.value){window.__quickAssign('AA-01', this.value); this.value='';}">
+                <option value="">+ Alocar operador ou fiscal no Autoatendimento...</option>
                 ${(state.operators || []).map((op) => `<option value="${op.replace(/"/g, "&quot;")}">${op}</option>`).join("")}
               </select>
             </div>
@@ -2587,7 +2593,7 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%;">
               <label style="display:inline-flex;align-items:center;gap:4px;background:#ffffff;color:#0f172a;padding:5px 8px;border-radius:10px;border:1.5px solid #0f172a;font-size:0.76rem;font-weight:800;min-width:0;flex:1 1 auto;">
                 <span style="white-space:nowrap;">Ocorrência:</span>
-                <select class="lunch-time-input" style="width:100%;min-width:0;flex:1 1 95px;padding:3px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;" aria-label="Ocorrência AA-01" onchange="window.__setOcc('AA-01', this.value)">
+                <select class="lunch-time-input" style="width:100%;min-width:0;flex:1 1 95px;padding:3px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;" aria-label="Ocorrência Autoatendimento" onchange="window.__setOcc('AA-01', this.value)">
                   <option value="" ${slot.occurrence === "" ? "selected" : ""}>Sem ocorrência</option>
                   <option value="Outro Setor" ${slot.occurrence === "Outro Setor" ? "selected" : ""}>Outro Setor</option>
                   <option value="Médico" ${slot.occurrence === "Médico" ? "selected" : ""}>Médico</option>
@@ -2597,7 +2603,7 @@
               </label>
               <label style="display:inline-flex;align-items:center;gap:4px;background:#ffffff;color:#0f172a;padding:5px 8px;border-radius:10px;border:1.5px solid #0f172a;font-size:0.76rem;font-weight:800;white-space:nowrap;flex:0 0 auto;">
                 <span style="white-space:nowrap;">horário/Rf:</span>
-                <input type="time" step="60" class="lunch-time-input" style="width:88px;min-width:88px;padding:2px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.76rem;" aria-label="horário/Rf AA-01" value="${escapeHtmlAttr(slot.lunchTime || "")}" onchange="window.__setLunchTime('AA-01', this.value)" />
+                <input type="time" step="60" class="lunch-time-input" style="width:88px;min-width:88px;padding:2px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.76rem;" aria-label="horário/Rf Autoatendimento" value="${escapeHtmlAttr(slot.lunchTime || "")}" onchange="window.__setLunchTime('AA-01', this.value)" />
               </label>
             </div>
           </div>
@@ -2625,7 +2631,7 @@
               (state.filter === "occ_banco" && occNorm === "banco de horas") ||
               (state.filter === "occ_devolucao" && occNorm === "devolucao");
             if (matchesOccSubfilter) {
-              const postLabel = p === "AA-01" ? "AA-01" : `CX ${p}`;
+              const postLabel = p === "AA-01" ? "Autoatendimento" : `CX ${p}`;
               const opLabel = s.operator ? s.operator : "Sem operador";
               const timeLabel = s.occurrenceTime ? ` · ${s.occurrenceTime}` : "";
               items.push({ post: p, text: `${postLabel}: ${opLabel} (${s.occurrence}${timeLabel})` });
@@ -2801,13 +2807,18 @@
         let occBanco = 0;
         let occDevolucao = 0;
 
-        ALL_POSTS.forEach((p) => {
+        // Caixas abertos contam apenas os caixas (05–22); Autoatendimento (AA-01) é setor separado
+        REGISTERS.forEach((p) => {
           const s = posts[p];
           if (!s) return;
           if (s.status === "ativo") ativos++;
           else if (s.status === "intervalo") intervalo++;
           else if (s.status === "fechado" || s.status === "saida" || s.status === "livre") fechado++;
+        });
 
+        ALL_POSTS.forEach((p) => {
+          const s = posts[p];
+          if (!s) return;
           if (s.occurrence) {
             ocorrencias++;
             const normOcc = normalizeKey(s.occurrence);
@@ -2858,21 +2869,21 @@
           }
         };
 
-        // 1. Histórico salvo diretamente no slot do caixa (em ordem cronológica)
         if (Array.isArray(slot.operatorHistory)) {
           slot.operatorHistory.forEach((op) => pushName(op));
         }
 
-        // 2. Complementa com registros do log de auditoria daquele dia e posto (do mais antigo para o mais recente)
         auditSource.slice().reverse().forEach((entry) => {
           if (entry.day !== dayLabel || !entry.action) return;
           const m = entry.action.match(/^Posto ([^:]+): ([^(\[·]+)/);
-          if (m && m[1].trim() === post) {
-            pushName(m[2]);
+          if (m) {
+            const loggedPost = m[1].trim();
+            if (loggedPost === post || (post === "AA-01" && normalizeKey(loggedPost) === "autoatendimento")) {
+              pushName(m[2]);
+            }
           }
         });
 
-        // 3. Garante último operador e operador atual no posto
         if (slot.lastOperator) pushName(slot.lastOperator);
         if (slot.operator) pushName(slot.operator);
 
@@ -2884,7 +2895,7 @@
         document.getElementById("printEmpresaVal").textContent = state.printMeta.empresa || "";
         document.getElementById("printLojaVal").textContent = state.printMeta.loja || "";
         document.getElementById("printFiscalVal").textContent = state.printMeta.fiscal || "";
-        document.getElementById("printDayTitle").textContent = `Escala (${dayObj ? dayObj.full : state.currentDay}) · Caixas 05 ao 22`;
+        document.getElementById("printDayTitle").textContent = `Escala (${dayObj ? dayObj.full : state.currentDay}) · Caixas 05 ao 22 + Autoatendimento`;
 
         const theadRow = document.querySelector(".print-table thead tr");
         if (theadRow) {
@@ -2903,18 +2914,18 @@
         tbody.innerHTML = "";
         const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
 
-        REGISTERS.forEach((p) => {
+        ALL_POSTS.forEach((p) => {
           const slot = dayPosts[p] || { operator: "", lastOperator: "", status: "fechado", occurrence: "" };
           const allOpsForPost = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
           const isClosed = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
           const opPrint = slot.operator
-            ? slot.operator
+            ? (p === "AA-01" ? `${slot.operator} (Operador / Fiscal)` : slot.operator)
             : (slot.lastOperator ? `${slot.lastOperator} (Fechado)` : "");
           const statusPrint = isClosed ? "FECHADO" : getStatusLabel(slot.status).toUpperCase();
           const occPrint = slot.occurrence ? `${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : "";
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td>CX ${p}</td>
+            <td>${p === "AA-01" ? "Autoatendimento" : `CX ${p}`}</td>
             <td>${opPrint}</td>
             <td>${allOpsForPost.join(", ") || "-"}</td>
             <td>${slot.lunchTime || ""}</td>
@@ -3097,7 +3108,7 @@
       }
 
       function openPrintConfigModal() {
-        openModal("Folha de Impressão · Caixas 05 ao 22", `
+        openModal("Folha de Impressão · Caixas 05 ao 22 + Autoatendimento", `
           <div class="field-group">
             <label for="metaEmpresa">Empresa (opcional — deixe em branco para preencher à mão)</label>
             <input type="text" id="metaEmpresa" value="${state.printMeta.empresa || ""}" />
@@ -3144,11 +3155,12 @@
         const lines = ["Dia;Posto;Operador_Atual;Todos_Operadores_No_Caixa_Hoje;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia;Excecao_Ergonomica"];
         ALL_POSTS.forEach((p) => {
           const s = dayPosts[p];
+          const postCsvLabel = p === "AA-01" ? "Autoatendimento" : p;
           const allOps = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog).join(", ");
           const opCsvLabel = s.operator ? s.operator : (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
           lines.push([
             dayLabel,
-            p,
+            `"${postCsvLabel.replace(/"/g, '""')}"`,
             `"${opCsvLabel.replace(/"/g, '""')}"`,
             `"${allOps.replace(/"/g, '""')}"`,
             `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
@@ -3319,7 +3331,7 @@
             slot.ergoException = false;
             usedKeys.add(chosen.key);
             assignedCount++;
-            addAudit(`Posto ${p}: ${chosen.opName} [Escala Automática]`);
+            addAudit(`Posto ${formatPostLabel(p)}: ${chosen.opName} [Escala Automática]`);
           }
         });
 
@@ -3348,13 +3360,13 @@
 
         openModal("Gerar Escala Automática", `
           <p style="font-size:0.86rem;color:var(--text);">
-            <strong>${totalOps} operador(es) cadastrado(s)</strong> encontrado(s). O sistema distribui os operadores evitando repetir o mesmo caixa da última operação/dia anterior e priorizando o rodízio com base no histórico.
+            <strong>${totalOps} operador(es) cadastrado(s)</strong> encontrado(s). O sistema distribui os operadores evitando repetir o mesmo posto da última operação/dia anterior e priorizando o rodízio com base no histórico.
           </p>
           <div class="field-group">
-            <label for="autoScaleMode">Como deseja preencher os caixas (AA-01 e CX 05–22)?</label>
+            <label for="autoScaleMode">Como deseja preencher os postos (Autoatendimento e CX 05–22)?</label>
             <select id="autoScaleMode">
-              <option value="empty_only">Preencher apenas caixas fechados/vazios (mantém os já escalados)</option>
-              <option value="all_posts">Preencher / redistribuir todos os caixas do dia</option>
+              <option value="empty_only">Preencher apenas postos fechados/vazios (mantém os já escalados)</option>
+              <option value="all_posts">Preencher / redistribuir todos os postos do dia</option>
             </select>
           </div>
           <div style="font-size:0.8rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);padding:10px;border-radius:10px;">
@@ -3382,7 +3394,7 @@
 
         const rows = ALL_POSTS.map((p) => {
           const s = posts[p] || {};
-          const postLabel = p === "AA-01" ? "AA-01" : `CX ${p}`;
+          const postLabel = p === "AA-01" ? "Autoatendimento" : `CX ${p}`;
           const allOps = getPostDayOperatorsList(repDayKey, p, posts, repAudit);
           const allOpsHtml = allOps.length
             ? allOps.map((name, i) => `<span style="display:inline-block;padding:2px 7px;margin:2px 3px 2px 0;border-radius:999px;background:#eff6ff;color:#1e3a8a;border:1px solid #93c5fd;font-weight:800;font-size:0.74rem;">${i + 1}. ${name}</span>`).join("")
@@ -3427,12 +3439,13 @@
         const lines = ["Data_Referencia;Dia_Semana;Posto;Operadores_No_Caixa_No_Dia;Operador_Atual;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia"];
         ALL_POSTS.forEach((p) => {
           const s = posts[p] || {};
+          const postCsvLabel = p === "AA-01" ? "Autoatendimento" : p;
           const allOps = getPostDayOperatorsList(repDayKey, p, posts, repAudit).join(", ");
           const opCsv = s.operator || (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
           lines.push([
             dateStr,
             `"${(reportObj && reportObj.dayLabel) || ""}"`,
-            p,
+            `"${postCsvLabel.replace(/"/g, '""')}"`,
             `"${allOps.replace(/"/g, '""')}"`,
             `"${opCsv.replace(/"/g, '""')}"`,
             `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
