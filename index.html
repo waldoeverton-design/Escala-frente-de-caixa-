@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Escala de Operadores - Frente de Caixa (v62)</title>
+  <title>Escala de Operadores - Frente de Caixa (v63)</title>
   <link rel="manifest" href="/Escala-frente-de-caixa-/manifest.json">
   <meta name="theme-color" content="#2563eb">
   <script>
@@ -115,12 +115,11 @@
       animation: elasticSpringBounce 0.42s var(--spring-ease);
     }
 
-    /* Layout Desktop amplo e organizado para tela de computador */
     .app-shell {
       width: 100%;
       max-width: 100%;
       margin: 0 auto;
-      padding: 14px 18px 84px;
+      padding: 14px 18px 96px;
       position: relative;
       z-index: 1;
     }
@@ -182,7 +181,6 @@
       border-color: #a5b4fc;
     }
 
-    
     .badge-cloud {
       background: #eef2ff;
       color: #3730a3;
@@ -362,33 +360,6 @@
       align-items: center;
     }
 
-    .composer-panel {
-      background: var(--surface);
-      border: 1px solid #c7d2fe;
-      border-left: 4px solid var(--indigo);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-      animation: elasticPopIn 0.42s var(--elastic-ease) both;
-    }
-
-    .composer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      color: #1e1b4b;
-    }
-
-    .composer-grid {
-      display: grid;
-      grid-template-columns: minmax(170px, 1.5fr) minmax(150px, 1.1fr) minmax(150px, 1fr) auto;
-      gap: 10px;
-      align-items: end;
-    }
-
     .field-group {
       display: flex;
       flex-direction: column;
@@ -493,6 +464,7 @@
       box-shadow: 0 10px 22px rgba(0, 87, 255, 0.36);
     }
 
+    .auto-card.status-fechado,
     .auto-card.status-saida {
       background: #ff002b !important;
       color: #ffffff !important;
@@ -508,7 +480,6 @@
       font-weight: 700;
     }
 
-    /* Grade desktop de 6 colunas para manter o tamanho anterior das abas */
     .registers-grid {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -525,17 +496,11 @@
       .registers-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
-      .composer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
 
     @media (max-width: 640px) {
       .registers-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .composer-grid {
-        grid-template-columns: minmax(0, 1fr);
       }
     }
 
@@ -602,6 +567,7 @@
       box-shadow: 0 10px 22px rgba(0, 87, 255, 0.34);
     }
 
+    .register-card.status-fechado,
     .register-card.status-saida {
       background: #ff002b;
       color: #ffffff;
@@ -645,29 +611,20 @@
       letter-spacing: -0.01em;
     }
 
-    .status-tag-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 900;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: #0f172a;
-      color: #ffffff;
-      letter-spacing: 0.01em;
-    }
-
     .register-card.status-ativo .register-num,
     .register-card.status-intervalo .register-num,
+    .register-card.status-fechado .register-num,
     .register-card.status-saida .register-num {
       color: #ffffff;
     }
 
     .register-card.status-ativo .operator-slot,
     .register-card.status-intervalo .operator-slot,
+    .register-card.status-fechado .operator-slot,
     .register-card.status-saida .operator-slot,
     .register-card.status-ativo select,
     .register-card.status-intervalo select,
+    .register-card.status-fechado select,
     .register-card.status-saida select {
       background: #ffffff;
       color: #0f172a;
@@ -824,21 +781,6 @@
       border: 1px solid var(--yellow-border);
     }
 
-    .operator-slot {
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: #ffffff;
-      border: 1px dashed #94a3b8;
-      min-height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      word-break: break-word;
-    }
-
     .occ-summary-bar {
       display: none;
       margin-bottom: 12px;
@@ -900,28 +842,6 @@
       color: #0f172a;
     }
 
-    .lunch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 5px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #0f172a;
-      color: #0f172a;
-      font-size: 0.75rem;
-      font-weight: 800;
-    }
-
-    .lunch-row label {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-      color: #0f172a;
-    }
-
     .lunch-time-input {
       width: 96px;
       padding: 3px 6px;
@@ -950,15 +870,15 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(8px);
       border-top: 2px solid #bfdbfe;
-      padding: 11px 26px;
+      padding: 10px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       z-index: 30;
       box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
     }
@@ -966,24 +886,30 @@
     .counters {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
     .counter-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 5px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      transition: transform 0.25s var(--spring-ease);
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-ease), box-shadow 0.18s ease;
     }
 
     .counter-pill:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .counter-pill.active-pill {
+      outline: 2px solid #0f172a;
     }
 
     .pill-ativos {
@@ -998,7 +924,7 @@
       border-color: var(--blue-border);
     }
 
-    .pill-saida {
+    .pill-fechado {
       background: var(--red-bg);
       color: var(--red-text);
       border-color: var(--red-border);
@@ -1008,6 +934,30 @@
       background: var(--purple-bg);
       color: var(--purple-text);
       border-color: var(--purple-border);
+    }
+
+    .pill-occ-outro {
+      background: #ffedd5;
+      color: #9a3412;
+      border-color: #fb923c;
+    }
+
+    .pill-occ-medico {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #f87171;
+    }
+
+    .pill-occ-banco {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: #60a5fa;
+    }
+
+    .pill-occ-devolucao {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #facc15;
     }
 
     .counter-val {
@@ -1044,7 +994,7 @@
       border-top: 4px solid var(--primary);
       border-radius: var(--radius);
       width: 100%;
-      max-width: 560px;
+      max-width: 680px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 22px;
@@ -1134,11 +1084,9 @@
       display: none;
     }
 
-    
-    /* Adaptação segura para celular sem alterar o visual do computador */
     @media (max-width: 768px) {
       .app-shell {
-        padding: 10px 12px 104px;
+        padding: 10px 12px 124px;
       }
 
       .top-bar {
@@ -1178,7 +1126,7 @@
       }
 
       .auto-card {
-      overflow: hidden;
+        overflow: hidden;
         grid-template-columns: minmax(0, 1fr);
         gap: 10px;
         padding: 12px;
@@ -1197,11 +1145,11 @@
       .counters {
         width: 100%;
         gap: 6px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
       }
 
       .counter-pill {
-        padding: 4px 9px;
+        padding: 4px 8px;
       }
 
       .modal-backdrop {
@@ -1331,7 +1279,7 @@
           <button type="button" data-filter="todos" class="active-filter">Todos</button>
           <button type="button" data-filter="ativo">Ativos</button>
           <button type="button" data-filter="intervalo">Intervalo (X)</button>
-          <button type="button" data-filter="saida">SAÍDA</button>
+          <button type="button" data-filter="fechado">Fechado</button>
           <button type="button" data-filter="ocorrencia">Ocorrências</button>
           <button type="button" data-filter="ergo">Exceção Ergonômica</button>
         </div>
@@ -1341,8 +1289,6 @@
         </div>
       </div>
     </header>
-
-
 
     <section class="section-card">
       <div class="section-header">
@@ -1368,10 +1314,14 @@
 
   <footer class="bottom-bar" id="bottomBar">
     <div class="counters">
-      <span class="counter-pill pill-ativos">Ativos: <span class="counter-val" id="countAtivos">0</span></span>
-      <span class="counter-pill pill-intervalo">Intervalo (X): <span class="counter-val" id="countIntervalo">0</span></span>
-      <span class="counter-pill pill-saida">SAÍDA: <span class="counter-val" id="countSaida">0</span></span>
-      <span class="counter-pill pill-ocorrencia">Ocorrências: <span class="counter-val" id="countOcorrencias">0</span></span>
+      <span class="counter-pill pill-ativos" data-pill-filter="ativo" title="Filtrar Ativos">Ativos: <span class="counter-val" id="countAtivos">0</span></span>
+      <span class="counter-pill pill-intervalo" data-pill-filter="intervalo" title="Filtrar Intervalo (X)">Intervalo (X): <span class="counter-val" id="countIntervalo">0</span></span>
+      <span class="counter-pill pill-fechado" data-pill-filter="fechado" title="Filtrar Fechados">Fechado: <span class="counter-val" id="countFechado">0</span></span>
+      <span class="counter-pill pill-ocorrencia" data-pill-filter="ocorrencia" title="Filtrar Todas as Ocorrências">Ocorrências: <span class="counter-val" id="countOcorrencias">0</span></span>
+      <span class="counter-pill pill-occ-outro" data-pill-filter="occ_outro" title="Filtrar Outro Setor">Outro Setor: <span class="counter-val" id="countOccOutro">0</span></span>
+      <span class="counter-pill pill-occ-medico" data-pill-filter="occ_medico" title="Filtrar Médico">Médico: <span class="counter-val" id="countOccMedico">0</span></span>
+      <span class="counter-pill pill-occ-banco" data-pill-filter="occ_banco" title="Filtrar Banco de Horas">Banco de Horas: <span class="counter-val" id="countOccBanco">0</span></span>
+      <span class="counter-pill pill-occ-devolucao" data-pill-filter="occ_devolucao" title="Filtrar Devolução">Devolução: <span class="counter-val" id="countOccDevolucao">0</span></span>
     </div>
     <div class="top-actions">
       <button type="button" id="btnQuickPrint">Folha de Impressão</button>
@@ -1398,9 +1348,11 @@
       <thead>
         <tr>
           <th>Caixa</th>
-          <th>Operador</th>
+          <th>Operador Atual</th>
+          <th>Operadores do Dia no Caixa</th>
+          <th>Refeição</th>
           <th>Status</th>
-          <th>Ocorrência</th>
+          <th>Ocorrência / Hora</th>
         </tr>
       </thead>
       <tbody id="printTableBody"></tbody>
@@ -1550,7 +1502,8 @@
           posts[p] = {
             operator: "",
             lastOperator: "",
-            status: "livre",
+            operatorHistory: [],
+            status: "fechado",
             occurrence: "",
             occurrenceTime: "",
             lunchTime: "",
@@ -1560,7 +1513,7 @@
         return posts;
       }
 
-            const DEFAULT_CLOUD_CONFIG = {
+      const DEFAULT_CLOUD_CONFIG = {
         provider: "firebase",
         endpointUrl: "https://escala-frente-de-caixa-default-rtdb.firebaseio.com",
         apiKey: "",
@@ -1584,10 +1537,20 @@
           schedule,
           auditLog: [],
           monthlyReports: {},
-          printMeta: { empresa: "", loja: "", fiscal: "" }
-        ,
+          printMeta: { empresa: "", loja: "", fiscal: "" },
           cloudConfig: { ...DEFAULT_CLOUD_CONFIG }
         };
+      }
+
+      function appendOperatorToHistory(slot, opName) {
+        if (!slot) return;
+        const clean = String(opName || "").trim().slice(0, 80);
+        if (!clean) return;
+        if (!Array.isArray(slot.operatorHistory)) slot.operatorHistory = [];
+        const lastItem = slot.operatorHistory.length ? slot.operatorHistory[slot.operatorHistory.length - 1] : "";
+        if (normalizeKey(lastItem) !== normalizeKey(clean)) {
+          slot.operatorHistory.push(clean);
+        }
       }
 
       function sanitizeState(rawObj) {
@@ -1595,8 +1558,12 @@
         if (!rawObj || typeof rawObj !== "object") return base;
 
         const validDay = DAYS.some((d) => d.key === rawObj.currentDay) ? rawObj.currentDay : "dom";
-        const validFilters = ["todos", "ativo", "intervalo", "saida", "ocorrencia", "ergo"];
-        const validFilter = validFilters.includes(rawObj.filter) ? rawObj.filter : "todos";
+        const validFilters = [
+          "todos", "ativo", "intervalo", "fechado", "saida",
+          "ocorrencia", "occ_outro", "occ_medico", "occ_banco", "occ_devolucao", "ergo"
+        ];
+        let validFilter = validFilters.includes(rawObj.filter) ? rawObj.filter : "todos";
+        if (validFilter === "saida") validFilter = "fechado";
 
         const mergedStaff = DEFAULT_STAFF.map((s) => ({ ...s }));
         if (Array.isArray(rawObj.staff)) {
@@ -1628,21 +1595,33 @@
             ALL_POSTS.forEach((p) => {
               const srcSlot = srcDay[p];
               if (srcSlot && typeof srcSlot === "object") {
-                const st = ["livre", "ativo", "intervalo", "saida", "saida_temporaria"].includes(srcSlot.status) ? srcSlot.status : "livre";
+                let st = ["livre", "ativo", "intervalo", "fechado", "saida", "saida_temporaria"].includes(srcSlot.status) ? srcSlot.status : "fechado";
+                if (st === "saida" || st === "livre") st = "fechado";
                 let occ = typeof srcSlot.occurrence === "string" ? srcSlot.occurrence : "";
                 if (occ === "Hospital") occ = "Médico";
                 if (!["", "Outro Setor", "Médico", "Banco de Horas", "Devolução"].includes(occ)) occ = "";
                 const cleanOp = typeof srcSlot.operator === "string" ? srcSlot.operator.slice(0, 80) : "";
                 const cleanLastOp = typeof srcSlot.lastOperator === "string" ? srcSlot.lastOperator.slice(0, 80) : "";
-                mergedSchedule[d.key][p] = {
+                const historyArr = Array.isArray(srcSlot.operatorHistory)
+                  ? srcSlot.operatorHistory.map((h) => String(h || "").trim().slice(0, 80)).filter(Boolean)
+                  : [];
+                const sanitizedSlot = {
                   operator: cleanOp,
                   lastOperator: cleanLastOp || cleanOp,
+                  operatorHistory: historyArr,
                   status: st,
                   occurrence: occ,
                   occurrenceTime: typeof srcSlot.occurrenceTime === "string" ? srcSlot.occurrenceTime.slice(0, 10) : "",
                   lunchTime: typeof srcSlot.lunchTime === "string" ? srcSlot.lunchTime.slice(0, 10) : "",
                   ergoException: Boolean(srcSlot.ergoException)
                 };
+                if (cleanLastOp && !sanitizedSlot.operatorHistory.some((h) => normalizeKey(h) === normalizeKey(cleanLastOp))) {
+                  sanitizedSlot.operatorHistory.push(cleanLastOp);
+                }
+                if (cleanOp) {
+                  appendOperatorToHistory(sanitizedSlot, cleanOp);
+                }
+                mergedSchedule[d.key][p] = sanitizedSlot;
               }
             });
           }
@@ -1664,7 +1643,7 @@
         const auditLog = Array.isArray(rawObj.auditLog)
           ? rawObj.auditLog
               .filter((a) => a && typeof a.action === "string")
-              .slice(0, 80)
+              .slice(0, 120)
               .map((a) => ({
                 time: typeof a.time === "string" ? a.time : "--:--",
                 day: typeof a.day === "string" ? a.day : "Dom",
@@ -1693,7 +1672,18 @@
                 if (entry.posts && typeof entry.posts === "object") {
                   ALL_POSTS.forEach((p) => {
                     if (entry.posts[p] && typeof entry.posts[p] === "object") {
-                      dayPostsCopy[p] = { ...dayPostsCopy[p], ...entry.posts[p] };
+                      const srcP = entry.posts[p];
+                      const hist = Array.isArray(srcP.operatorHistory)
+                        ? srcP.operatorHistory.map((h) => String(h || "").trim()).filter(Boolean)
+                        : [];
+                      dayPostsCopy[p] = {
+                        ...dayPostsCopy[p],
+                        ...srcP,
+                        status: (srcP.status === "saida" || srcP.status === "livre") ? "fechado" : (srcP.status || "fechado"),
+                        operatorHistory: hist
+                      };
+                      if (srcP.lastOperator) appendOperatorToHistory(dayPostsCopy[p], srcP.lastOperator);
+                      if (srcP.operator) appendOperatorToHistory(dayPostsCopy[p], srcP.operator);
                     }
                   });
                 }
@@ -1704,7 +1694,7 @@
                   savedAt: entry.savedAt || "",
                   actor: entry.actor || "Operação",
                   posts: dayPostsCopy,
-                  audit: Array.isArray(entry.audit) ? entry.audit.slice(0, 80) : []
+                  audit: Array.isArray(entry.audit) ? entry.audit.slice(0, 120) : []
                 };
               }
             }
@@ -1720,8 +1710,7 @@
           schedule: mergedSchedule,
           auditLog,
           monthlyReports: mergedMonthlyReports,
-          printMeta
-        ,
+          printMeta,
           cloudConfig: {
             provider: (rawObj.cloudConfig && rawObj.cloudConfig.provider === "supabase") ? "supabase" : DEFAULT_CLOUD_CONFIG.provider,
             endpointUrl: (rawObj.cloudConfig && typeof rawObj.cloudConfig.endpointUrl === "string" && rawObj.cloudConfig.endpointUrl.trim()) ? rawObj.cloudConfig.endpointUrl.trim().replace(/\/+$/, "") : DEFAULT_CLOUD_CONFIG.endpointUrl,
@@ -1756,9 +1745,7 @@
         } catch (err) {
           try {
             safeStorageRemove(STORAGE_KEY);
-          } catch (e2) {
-            // ignore
-          }
+          } catch (e2) {}
           return createInitialState();
         }
       }
@@ -1784,7 +1771,6 @@
         }
       }
 
-      
       let cloudSyncTimer = null;
       let isApplyingRemoteState = false;
       let isPullInFlight = false;
@@ -1985,9 +1971,7 @@
               if (storageAvailable) {
                 try {
                   safeStorageSet(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {
-                  // ignore
-                }
+                } catch (e) {}
               }
               renderAll();
               isApplyingRemoteState = false;
@@ -2005,6 +1989,8 @@
           saveState();
           renderCloudBadge();
           return false;
+        } finally {
+          isPullInFlight = false;
         }
       }
 
@@ -2129,10 +2115,15 @@
         const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
         const clonedPosts = {};
         ALL_POSTS.forEach((p) => {
-          clonedPosts[p] = { ...(dayPosts[p] || createEmptyDay()[p]) };
+          const baseSlot = dayPosts[p] || createEmptyDay()[p];
+          const hist = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
+          clonedPosts[p] = {
+            ...baseSlot,
+            operatorHistory: hist
+          };
         });
         const dayLabel = dayObj ? dayObj.label : state.currentDay;
-        const dayAudit = (state.auditLog || []).filter((a) => a.day === dayLabel).slice(0, 40);
+        const dayAudit = (state.auditLog || []).filter((a) => a.day === dayLabel).slice(0, 60);
         if (!state.monthlyReports || typeof state.monthlyReports !== "object") {
           state.monthlyReports = {};
         }
@@ -2158,9 +2149,7 @@
       function saveState() {
         try {
           snapshotDateReport(getTodayDateString());
-        } catch (err) {
-          // ignore
-        }
+        } catch (err) {}
         if (storageAvailable) {
           try {
             safeStorageSet(STORAGE_KEY, JSON.stringify(state));
@@ -2179,9 +2168,7 @@
         if (storageAvailable) {
           try {
             safeStorageRemove(STORAGE_KEY);
-          } catch (err) {
-            // ignore
-          }
+          } catch (err) {}
         }
         pendingErgoAssignment = null;
         document.getElementById("ergoAlert").classList.remove("visible");
@@ -2199,10 +2186,10 @@
           actor,
           action
         });
-        if (state.auditLog.length > 80) state.auditLog.length = 80;
+        if (state.auditLog.length > 120) state.auditLog.length = 120;
       }
 
-            function getDevolucaoCartSvg(sizePx) {
+      function getDevolucaoCartSvg(sizePx) {
         const s = sizePx || 16;
         return `<span class="devolucao-cart-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:${s}px;height:${s}px;border-radius:5px;background:#000000;color:#ffd000;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,0.25);"><svg viewBox="0 0 24 24" width="${Math.max(10, s - 4)}" height="${Math.max(10, s - 4)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M2 4h3l2.2 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 1.9-1.4L21 7H6"/></svg></span>`;
       }
@@ -2252,62 +2239,10 @@
         return idx > 0 ? DAYS[idx - 1].key : DAYS[DAYS.length - 1].key;
       }
 
-      function hadExitOnPost(dayKey, post, operatorName) {
-        const cleanOp = normalizeKey(operatorName || "");
-        if (!cleanOp) return false;
-
-        // Verifica se há saída registrada no histórico/auditoria para este posto e operador
-        for (const entry of (state.auditLog || [])) {
-          const act = entry.action || "";
-          if (act.includes(`Posto ${post}`) && normalizeKey(act).includes(cleanOp) && (
-            normalizeKey(act).includes("saida") ||
-            normalizeKey(act).includes("saída") ||
-            normalizeKey(act).includes("liberado")
-          )) {
-            return true;
-          }
-        }
-
-        // Verifica se no slot atual ou do dia anterior o operador estava em SAÍDA neste posto
-        const curSlot = (state.schedule[dayKey] || {})[post];
-        if (curSlot && normalizeKey(curSlot.operator) === cleanOp && curSlot.status === "saida") {
-          return true;
-        }
-        const prevKey = getPreviousDayKey(dayKey);
-        if (prevKey) {
-          const prevSlot = (state.schedule[prevKey] || {})[post];
-          if (prevSlot && normalizeKey(prevSlot.operator) === cleanOp && prevSlot.status === "saida") {
-            return true;
-          }
-        }
-        return false;
-      }
-
-      function operatedOnPrevDayPost(dayKey, post, operatorName) {
-        const cleanOp = normalizeKey(operatorName || "");
-        if (!cleanOp) return false;
-        const prevKey = getPreviousDayKey(dayKey);
-        if (!prevKey) return false;
-        const prevPosts = state.schedule[prevKey] || {};
-        const prevSlot = prevPosts[post];
-        if (prevSlot && normalizeKey(prevSlot.operator) === cleanOp) {
-          return true;
-        }
-        for (const entry of (state.auditLog || [])) {
-          const prevDayObj = DAYS.find((d) => d.key === prevKey);
-          const act = entry.action || "";
-          if (prevDayObj && entry.day === prevDayObj.label && act.startsWith(`Posto ${post}:`) && normalizeKey(act).includes(cleanOp)) {
-            return true;
-          }
-        }
-        return false;
-      }
-
       function getLastOperatedPost(dayKey, operatorName) {
         const cleanOp = normalizeKey(operatorName || "");
         if (!cleanOp) return null;
 
-        // 1. Última operação registrada no dia atual (auditoria do dia atual ou slots do dia atual)
         const dayObj = DAYS.find((d) => d.key === dayKey);
         const dayLabel = dayObj ? dayObj.label : dayKey;
         for (const entry of (state.auditLog || [])) {
@@ -2316,7 +2251,7 @@
           if (match) {
             const loggedPost = match[1].trim();
             const loggedOp = normalizeKey(match[2].trim());
-            if (loggedOp === cleanOp && loggedPost !== "Livre") {
+            if (loggedOp === cleanOp && loggedPost !== "Livre" && loggedPost !== "Fechado") {
               return loggedPost;
             }
           }
@@ -2330,7 +2265,6 @@
           }
         }
 
-        // 2. Última operação do operador no dia anterior (vale até a última operação dele no dia anterior)
         const prevKey = getPreviousDayKey(dayKey);
         if (prevKey) {
           const prevObj = DAYS.find((d) => d.key === prevKey);
@@ -2341,7 +2275,7 @@
             if (match) {
               const loggedPost = match[1].trim();
               const loggedOp = normalizeKey(match[2].trim());
-              if (loggedOp === cleanOp && loggedPost !== "Livre") {
+              if (loggedOp === cleanOp && loggedPost !== "Livre" && loggedPost !== "Fechado") {
                 return loggedPost;
               }
             }
@@ -2366,7 +2300,6 @@
         const labelPost = post === "AA-01" ? "AA-01" : `CX ${post}`;
         const lastPost = getLastOperatedPost(dayKey, operatorName);
 
-        // Regra de ergonomia: não operar o mesmo caixa que operou por último (valendo até a última operação no dia anterior)
         if (lastPost && lastPost === post) {
           const prevKey = getPreviousDayKey(dayKey);
           const prevObj = DAYS.find((d) => d.key === prevKey);
@@ -2410,8 +2343,9 @@
         const slot = posts[post];
         if (!slot) return;
         slot.operator = (operatorName || "").trim();
-        if (slot.operator) slot.lastOperator = slot.operator;
         if (slot.operator) {
+          slot.lastOperator = slot.operator;
+          appendOperatorToHistory(slot, slot.operator);
           if (!Array.isArray(state.operators)) state.operators = [];
           if (!state.operators.some((existing) => normalizeKey(existing) === normalizeKey(slot.operator))) {
             state.operators.push(slot.operator);
@@ -2420,10 +2354,10 @@
         }
         slot.occurrence = occurrence || "";
         slot.ergoException = Boolean(forceErgo);
-        slot.status = slot.operator ? "ativo" : "livre";
+        slot.status = slot.operator ? "ativo" : "fechado";
         pendingErgoAssignment = null;
         document.getElementById("ergoAlert").classList.remove("visible");
-        addAudit(`Posto ${post}: ${slot.operator || "Livre"}${slot.occurrence ? " (" + slot.occurrence + ")" : ""}${slot.ergoException ? " [Exceção Ergonômica]" : ""}`);
+        addAudit(`Posto ${post}: ${slot.operator || "Fechado"}${slot.occurrence ? " (" + slot.occurrence + ")" : ""}${slot.ergoException ? " [Exceção Ergonômica]" : ""}`);
         saveState();
         renderAll();
         const card = document.querySelector(`[data-post="${post}"]`);
@@ -2439,33 +2373,29 @@
       function getStatusLabel(status) {
         if (status === "intervalo") return "Intervalo";
         if (status === "saida_temporaria") return "Saída temporária";
-        if (status === "saida") return "SAÍDA";
+        if (status === "fechado" || status === "saida" || status === "livre") return "Fechado";
         if (status === "ativo") return "Ativo";
-        return "Livre";
+        return "Fechado";
       }
 
       function commitPostStatus(post, status) {
         const slot = state.schedule[state.currentDay][post];
         if (!slot) return;
         const prevOperator = slot.operator;
-        if (prevOperator) slot.lastOperator = prevOperator;
-        if (status === "livre") {
+        if (prevOperator) {
+          slot.lastOperator = prevOperator;
+          appendOperatorToHistory(slot, prevOperator);
+        }
+        if (status === "livre" || status === "fechado" || status === "saida") {
           slot.operator = "";
-          slot.status = "livre";
+          slot.status = "fechado";
           slot.occurrence = "";
           slot.occurrenceTime = "";
           slot.ergoException = false;
-          addAudit(`Posto ${post}: ${prevOperator || "Operador"} liberado / saída`);
+          addAudit(`Posto ${post}: ${prevOperator ? prevOperator + " · " : ""}Fechado`);
         } else if (status === "saida_temporaria") {
-          slot.status = slot.status === "saida_temporaria" ? (slot.operator ? "ativo" : "livre") : "saida_temporaria";
+          slot.status = slot.status === "saida_temporaria" ? (slot.operator ? "ativo" : "fechado") : "saida_temporaria";
           addAudit(`Posto ${post}: ${prevOperator || "Operador"} · ${getStatusLabel(slot.status)}`);
-        } else if (status === "saida") {
-          slot.operator = "";
-          slot.status = "livre";
-          slot.occurrence = "";
-          slot.occurrenceTime = "";
-          slot.ergoException = false;
-          addAudit(`Posto ${post}: ${prevOperator || "Operador"} saída (posto livre)`);
         } else {
           slot.status = status;
           addAudit(`Posto ${post} marcado como ${getStatusLabel(status)}`);
@@ -2515,20 +2445,6 @@
         }, "alterar hora da ocorrência");
       }
 
-      function getRefeicaoOptions(selectedVal) {
-        const presets = [];
-        for (let h = 6; h <= 23; h++) {
-          for (let m = 0; m < 60; m += 15) {
-            const hh = String(h).padStart(2, "0");
-            const mm = String(m).padStart(2, "0");
-            presets.push(`${hh}:${mm}`);
-          }
-        }
-        const normalized = (selectedVal || "").trim();
-        const all = normalized && !presets.includes(normalized) ? [normalized, ...presets] : presets;
-        return [`<option value="">--:--</option>`, ...all.map((t) => `<option value="${t}" ${normalized === t ? "selected" : ""}>${t}</option>`)].join("");
-      }
-
       function normalizeBrokenTime(raw) {
         const clean = String(raw || "").trim();
         if (!clean) return "";
@@ -2559,20 +2475,46 @@
       }
 
       function matchesFilter(post, slot) {
+        const occNorm = normalizeKey(slot.occurrence || "");
         switch (state.filter) {
           case "ativo":
             return slot.status === "ativo";
           case "intervalo":
             return slot.status === "intervalo";
+          case "fechado":
           case "saida":
-            return slot.status === "saida";
+            return slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
           case "ocorrencia":
             return Boolean(slot.occurrence);
+          case "occ_outro":
+            return occNorm === "outro setor";
+          case "occ_medico":
+            return occNorm === "medico";
+          case "occ_banco":
+            return occNorm === "banco de horas";
+          case "occ_devolucao":
+            return occNorm === "devolucao";
           case "ergo":
             return Boolean(slot.ergoException);
           default:
             return true;
         }
+      }
+
+      function syncFilterButtonsUI() {
+        document.querySelectorAll("#filterGroup button").forEach((b) => {
+          b.classList.toggle("active-filter", b.dataset.filter === state.filter);
+        });
+        document.querySelectorAll("[data-pill-filter]").forEach((p) => {
+          p.classList.toggle("active-pill", p.getAttribute("data-pill-filter") === state.filter);
+        });
+      }
+
+      function applyFilterSelection(filterKey) {
+        state.filter = (state.filter === filterKey && filterKey !== "todos") ? "todos" : filterKey;
+        syncFilterButtonsUI();
+        saveState();
+        renderRegistersGrid();
       }
 
       function renderDays() {
@@ -2595,41 +2537,28 @@
         });
       }
 
-      function renderTargetSelect() {
-        const sel = document.getElementById("selectTargetRegister");
-        if (!sel) return;
-        const prev = sel.value;
-        sel.innerHTML = "";
-        ALL_POSTS.forEach((p) => {
-          const opt = document.createElement("option");
-          opt.value = p;
-          opt.textContent = p === "AA-01" ? "AA-01 · Autoatendimento" : `CX ${p} (${getParity(p)})`;
-          sel.appendChild(opt);
-        });
-        if (prev && ALL_POSTS.includes(prev)) sel.value = prev;
-      }
-
       function renderAutoSection() {
         const container = document.getElementById("autoCardContainer");
         if (!container) return;
         const dayObj = state.schedule[state.currentDay] || createEmptyDay();
-        const slot = dayObj["AA-01"] || { operator: "", status: "livre", occurrence: "", occurrenceTime: "", lunchTime: "", ergoException: false };
+        const slot = dayObj["AA-01"] || { operator: "", lastOperator: "", operatorHistory: [], status: "fechado", occurrence: "", occurrenceTime: "", lunchTime: "", ergoException: false };
         container.setAttribute("data-post", "AA-01");
         const showStatusTag = slot.status === "intervalo" || slot.status === "saida_temporaria";
         const statusTagText = getStatusLabel(slot.status);
-        const autoStatusBadge = showStatusTag ? statusTagText : (slot.status === "livre" ? "LIVRE" : slot.status.toUpperCase());
+        const isClosedStatus = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
+        const autoStatusBadge = isClosedStatus ? "FECHADO" : (showStatusTag ? statusTagText : slot.status.toUpperCase());
         const autoOpStatusText = (slot.status === "intervalo" || slot.status === "saida_temporaria") ? ` · ${getStatusLabel(slot.status)}` : "";
         container.className = [
           "auto-card",
           slot.status === "ativo" ? "status-ativo" : "",
           slot.status === "intervalo" ? "status-intervalo" : "",
-          slot.status === "saida" ? "status-saida" : "",
+          isClosedStatus ? "status-fechado" : "",
           slot.status === "saida_temporaria" ? "status-saida-temp" : "",
           getOccurrenceClass(slot.occurrence)
         ].filter(Boolean).join(" ");
         container.innerHTML = `
           <div>
-            <strong>AA-01</strong> · <span class="badge">${slot.status === "livre" ? "LIVRE" : autoStatusBadge}</span>
+            <strong>AA-01</strong> · <span class="badge">${autoStatusBadge}</span>
             ${slot.occurrence ? `<span class="tag-occ-badge" style="margin-left:6px;display:inline-flex;align-items:center;gap:5px;">${getOccurrenceIconSvg(slot.occurrence, 18)}OCORRÊNCIA: ${slot.occurrence.toUpperCase()}${slot.occurrenceTime ? ` · INÍCIO ${slot.occurrenceTime}` : ""}</span>` : ""}
             ${slot.lunchTime ? `<span class="occ-time-badge" style="margin-left:6px;">REFEIÇÃO: ${slot.lunchTime}</span>` : ""}
             <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -2675,8 +2604,8 @@
           <div class="status-actions">
             <button type="button" class="btn-green" onclick="window.__setStatus('AA-01','ativo')">Ativo</button>
             <button type="button" class="btn-blue" onclick="window.__setStatus('AA-01','intervalo')">X</button>
-            <button type="button" class="btn-red" onclick="window.__setStatus('AA-01','saida')">SAÍDA</button>
-            <button type="button" onclick="window.__setStatus('AA-01','livre')">Limpar</button>
+            <button type="button" class="btn-red" onclick="window.__setStatus('AA-01','fechado')">Fechado</button>
+            <button type="button" onclick="window.__setStatus('AA-01','fechado')">Limpar</button>
           </div>
         `;
       }
@@ -2688,14 +2617,24 @@
         ALL_POSTS.forEach((p) => {
           const s = dayPosts[p];
           if (s && s.occurrence) {
-            const postLabel = p === "AA-01" ? "AA-01" : `CX ${p}`;
-            const opLabel = s.operator ? s.operator : "Sem operador";
-            const timeLabel = s.occurrenceTime ? ` · ${s.occurrenceTime}` : "";
-            items.push({ post: p, text: `${postLabel}: ${opLabel} (${s.occurrence}${timeLabel})` });
+            const occNorm = normalizeKey(s.occurrence);
+            const matchesOccSubfilter =
+              state.filter === "ocorrencia" ||
+              (state.filter === "occ_outro" && occNorm === "outro setor") ||
+              (state.filter === "occ_medico" && occNorm === "medico") ||
+              (state.filter === "occ_banco" && occNorm === "banco de horas") ||
+              (state.filter === "occ_devolucao" && occNorm === "devolucao");
+            if (matchesOccSubfilter) {
+              const postLabel = p === "AA-01" ? "AA-01" : `CX ${p}`;
+              const opLabel = s.operator ? s.operator : "Sem operador";
+              const timeLabel = s.occurrenceTime ? ` · ${s.occurrenceTime}` : "";
+              items.push({ post: p, text: `${postLabel}: ${opLabel} (${s.occurrence}${timeLabel})` });
+            }
           }
         });
 
-        if (state.filter !== "ocorrencia" || items.length === 0) {
+        const isAnyOccFilter = ["ocorrencia", "occ_outro", "occ_medico", "occ_banco", "occ_devolucao"].includes(state.filter);
+        if (!isAnyOccFilter || items.length === 0) {
           bar.classList.remove("visible");
           bar.innerHTML = "";
           return;
@@ -2703,7 +2642,7 @@
 
         bar.classList.add("visible");
         bar.innerHTML = `
-          <div>Colaboradores com ocorrência no dia (${items.length}):</div>
+          <div>Colaboradores nesta ocorrência (${items.length}):</div>
           <div class="occ-summary-chips">
             ${items.map((it) => `<button type="button" class="occ-summary-chip" onclick="window.__focusPost('${it.post}')">${it.text}</button>`).join("")}
           </div>
@@ -2725,16 +2664,17 @@
           const rawSlot = dayPosts[p];
           const slot = (rawSlot && typeof rawSlot === "object")
             ? rawSlot
-            : { operator: "", lastOperator: "", status: "livre", occurrence: "", occurrenceTime: "", lunchTime: "", ergoException: false };
+            : { operator: "", lastOperator: "", operatorHistory: [], status: "fechado", occurrence: "", occurrenceTime: "", lunchTime: "", ergoException: false };
           if (!matchesFilter(p, slot)) return;
 
           const card = document.createElement("div");
           card.setAttribute("data-post", p);
+          const isClosedStatus = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
           card.className = [
             "register-card",
             slot.status === "ativo" ? "status-ativo" : "",
             slot.status === "intervalo" ? "status-intervalo" : "",
-            slot.status === "saida" ? "status-saida" : "",
+            isClosedStatus ? "status-fechado" : "",
             slot.status === "saida_temporaria" ? "status-saida-temp" : "",
             getOccurrenceClass(slot.occurrence),
             slot.ergoException ? "ergo-warning" : ""
@@ -2742,11 +2682,9 @@
 
           const showStatusTag = slot.status === "intervalo" || slot.status === "saida_temporaria";
           const statusTagText = getStatusLabel(slot.status);
-          const opDisplayText = slot.operator
-            ? `${slot.operator}${showStatusTag ? ` · ${statusTagText}` : ""}`
-            : (showStatusTag ? statusTagText : (slot.occurrence ? `${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : "Livre"));
-
-          const regStatusBadge = (slot.status === "intervalo" || slot.status === "saida_temporaria") ? getStatusLabel(slot.status) : (slot.status === "livre" ? "LIVRE" : slot.status.toUpperCase());
+          const regStatusBadge = isClosedStatus
+            ? "FECHADO"
+            : ((slot.status === "intervalo" || slot.status === "saida_temporaria") ? getStatusLabel(slot.status) : slot.status.toUpperCase());
           const regOpMainText = slot.operator
             ? `${slot.operator}${showStatusTag ? ` · ${statusTagText}` : ""}`
             : (showStatusTag ? statusTagText : "");
@@ -2756,7 +2694,7 @@
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span class="register-num">CX ${p}</span>
                 <span style="opacity:0.75;font-weight:800;">·</span>
-                <span class="badge">${slot.status === "livre" ? "LIVRE" : regStatusBadge}</span>
+                <span class="badge">${regStatusBadge}</span>
                 <span class="tag-parity">${getParity(p)}</span>
               </div>
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
@@ -2808,8 +2746,8 @@
             <div class="status-actions">
               <button type="button" class="btn-green" onclick="window.__setStatus('${p}','ativo')">Ativo</button>
               <button type="button" class="btn-blue" onclick="window.__setStatus('${p}','intervalo')">X</button>
-              <button type="button" class="btn-red" onclick="window.__setStatus('${p}','saida')">SAÍDA</button>
-              <button type="button" onclick="window.__setStatus('${p}','livre')">Limpar</button>
+              <button type="button" class="btn-red" onclick="window.__setStatus('${p}','fechado')">Fechado</button>
+              <button type="button" onclick="window.__setStatus('${p}','fechado')">Limpar</button>
             </div>
           `;
           card.addEventListener("click", (ev) => {
@@ -2831,9 +2769,7 @@
           if (resetBtn) {
             resetBtn.addEventListener("click", () => {
               state.filter = "todos";
-              document.querySelectorAll("#filterGroup button").forEach((b) => {
-                b.classList.toggle("active-filter", b.dataset.filter === "todos");
-              });
+              syncFilterButtonsUI();
               saveState();
               renderRegistersGrid();
             });
@@ -2858,22 +2794,39 @@
         const posts = state.schedule[state.currentDay] || createEmptyDay();
         let ativos = 0;
         let intervalo = 0;
-        let saida = 0;
+        let fechado = 0;
         let ocorrencias = 0;
+        let occOutro = 0;
+        let occMedico = 0;
+        let occBanco = 0;
+        let occDevolucao = 0;
 
         ALL_POSTS.forEach((p) => {
           const s = posts[p];
           if (!s) return;
           if (s.status === "ativo") ativos++;
-          if (s.status === "intervalo") intervalo++;
-          if (s.status === "saida") saida++;
-          if (s.occurrence) ocorrencias++;
+          else if (s.status === "intervalo") intervalo++;
+          else if (s.status === "fechado" || s.status === "saida" || s.status === "livre") fechado++;
+
+          if (s.occurrence) {
+            ocorrencias++;
+            const normOcc = normalizeKey(s.occurrence);
+            if (normOcc === "outro setor") occOutro++;
+            else if (normOcc === "medico") occMedico++;
+            else if (normOcc === "banco de horas") occBanco++;
+            else if (normOcc === "devolucao") occDevolucao++;
+          }
         });
 
         animateCounter("countAtivos", ativos);
         animateCounter("countIntervalo", intervalo);
-        animateCounter("countSaida", saida);
+        animateCounter("countFechado", fechado);
         animateCounter("countOcorrencias", ocorrencias);
+        animateCounter("countOccOutro", occOutro);
+        animateCounter("countOccMedico", occMedico);
+        animateCounter("countOccBanco", occBanco);
+        animateCounter("countOccDevolucao", occDevolucao);
+        syncFilterButtonsUI();
       }
 
       function renderSessionBadge() {
@@ -2887,41 +2840,43 @@
         renderAuthActionButton();
       }
 
-      function getOperatorDayRegisters(dayKey, operatorName) {
-        const targetKey = normalizeKey(operatorName || "");
-        if (!targetKey) return [];
+      function getPostDayOperatorsList(dayKey, post, customPostsObj, customAuditArr) {
         const dayObj = DAYS.find((d) => d.key === dayKey);
         const dayLabel = dayObj ? dayObj.label : dayKey;
-        const posts = state.schedule[dayKey] || createEmptyDay();
-        const found = [];
+        const posts = customPostsObj || (state.schedule[dayKey] || createEmptyDay());
+        const auditSource = Array.isArray(customAuditArr) ? customAuditArr : (state.auditLog || []);
+        const slot = posts[post] || {};
+        const names = [];
 
-        const pushPost = (rawPost) => {
-          const cleanPost = (rawPost || "").trim();
-          if (!cleanPost) return;
-          const label = cleanPost === "AA-01" ? "AA-01" : `CX ${cleanPost}`;
-          if (!found.includes(label)) found.push(label);
+        const pushName = (raw) => {
+          const clean = String(raw || "").trim();
+          if (!clean) return;
+          const norm = normalizeKey(clean);
+          if (!norm || norm === "livre" || norm === "fechado" || norm === "operador") return;
+          if (!names.some((existing) => normalizeKey(existing) === norm)) {
+            names.push(clean);
+          }
         };
 
-        // 1. Caixas/postos registrados no histórico do dia para este operador
-        (state.auditLog || []).forEach((entry) => {
-          if (entry.day !== dayLabel) return;
-          const match = entry.action && entry.action.match(/^Posto ([^:]+): ([^(\[]+)/);
-          if (match) {
-            const p = match[1].trim();
-            const op = normalizeKey(match[2].trim());
-            if (op === targetKey) pushPost(p);
+        // 1. Histórico salvo diretamente no slot do caixa (em ordem cronológica)
+        if (Array.isArray(slot.operatorHistory)) {
+          slot.operatorHistory.forEach((op) => pushName(op));
+        }
+
+        // 2. Complementa com registros do log de auditoria daquele dia e posto (do mais antigo para o mais recente)
+        auditSource.slice().reverse().forEach((entry) => {
+          if (entry.day !== dayLabel || !entry.action) return;
+          const m = entry.action.match(/^Posto ([^:]+): ([^(\[·]+)/);
+          if (m && m[1].trim() === post) {
+            pushName(m[2]);
           }
         });
 
-        // 2. Caixas/postos atualmente ou anteriormente ocupados pelo operador no dia
-        ALL_POSTS.forEach((p) => {
-          const s = posts[p];
-          if (s && (normalizeKey(s.operator) === targetKey || normalizeKey(s.lastOperator) === targetKey)) {
-            pushPost(p);
-          }
-        });
+        // 3. Garante último operador e operador atual no posto
+        if (slot.lastOperator) pushName(slot.lastOperator);
+        if (slot.operator) pushName(slot.operator);
 
-        return found;
+        return names;
       }
 
       function preparePrintSheet() {
@@ -2935,9 +2890,9 @@
         if (theadRow) {
           theadRow.innerHTML = `
             <th>Caixa</th>
-            <th>Operador</th>
-            <th>Caixas Operados no Dia</th>
-            <th>Almoço</th>
+            <th>Operador Atual</th>
+            <th>Operadores do Dia no Caixa</th>
+            <th>Refeição</th>
             <th>Status</th>
             <th>Ocorrência / Hora</th>
           `;
@@ -2949,20 +2904,19 @@
         const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
 
         REGISTERS.forEach((p) => {
-          const slot = dayPosts[p] || { operator: "", lastOperator: "", status: "livre", occurrence: "" };
-          const effectiveOp = slot.operator || slot.lastOperator || "";
-          const isEncerrado = !slot.operator && Boolean(slot.lastOperator);
-          const dayOps = effectiveOp ? getOperatorDayRegisters(state.currentDay, effectiveOp) : [];
-          const tr = document.createElement("tr");
+          const slot = dayPosts[p] || { operator: "", lastOperator: "", status: "fechado", occurrence: "" };
+          const allOpsForPost = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
+          const isClosed = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
+          const opPrint = slot.operator
+            ? slot.operator
+            : (slot.lastOperator ? `${slot.lastOperator} (Fechado)` : "");
+          const statusPrint = isClosed ? "FECHADO" : getStatusLabel(slot.status).toUpperCase();
           const occPrint = slot.occurrence ? `${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : "";
-          const opPrint = effectiveOp ? (isEncerrado ? `${effectiveOp} (Encerrado)` : effectiveOp) : "";
-          const statusPrint = slot.status === "livre"
-            ? (isEncerrado ? "SAÍDA / ENCERRADO" : "")
-            : getStatusLabel(slot.status).toUpperCase();
+          const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>CX ${p}</td>
             <td>${opPrint}</td>
-            <td>${dayOps.join(", ")}</td>
+            <td>${allOpsForPost.join(", ") || "-"}</td>
             <td>${slot.lunchTime || ""}</td>
             <td>${statusPrint}</td>
             <td>${occPrint}</td>
@@ -2982,9 +2936,7 @@
           backdrop.style.pointerEvents = "auto";
           backdrop.classList.add("open");
           backdrop.setAttribute("aria-hidden", "false");
-        } catch (err) {
-          // safe fallback on mobile/Edge
-        }
+        } catch (err) {}
       }
 
       function closeModal() {
@@ -3188,17 +3140,17 @@
       function exportCsv() {
         const dayObj = DAYS.find((d) => d.key === state.currentDay);
         const dayLabel = dayObj ? dayObj.full : state.currentDay;
-        const lines = ["Dia;Posto;Operador;Caixas_Operados_No_Dia;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia;Excecao_Ergonomica"];
+        const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
+        const lines = ["Dia;Posto;Operador_Atual;Todos_Operadores_No_Caixa_Hoje;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia;Excecao_Ergonomica"];
         ALL_POSTS.forEach((p) => {
-          const s = state.schedule[state.currentDay][p];
-          const effectiveOpCsv = s.operator || s.lastOperator || "";
-          const opCsvLabel = s.operator ? s.operator : (s.lastOperator ? `${s.lastOperator} (Encerrado)` : "");
-          const dayOps = effectiveOpCsv ? getOperatorDayRegisters(state.currentDay, effectiveOpCsv).join(", ") : "";
+          const s = dayPosts[p];
+          const allOps = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog).join(", ");
+          const opCsvLabel = s.operator ? s.operator : (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
           lines.push([
             dayLabel,
             p,
             `"${opCsvLabel.replace(/"/g, '""')}"`,
-            `"${dayOps.replace(/"/g, '""')}"`,
+            `"${allOps.replace(/"/g, '""')}"`,
             `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
             getStatusLabel(s.status),
             `"${(s.occurrence || "").replace(/"/g, '""')}"`,
@@ -3226,7 +3178,10 @@
         let count = 0;
         REGISTERS.forEach((p, idx) => {
           if (!posts[p].operator) {
-            posts[p].operator = `Abertura ${idx + 1}`;
+            const label = `Abertura ${idx + 1}`;
+            posts[p].operator = label;
+            posts[p].lastOperator = label;
+            appendOperatorToHistory(posts[p], label);
             posts[p].status = "ativo";
             count++;
           }
@@ -3236,25 +3191,8 @@
         renderAll();
       }
 
-      function submitOperatorAssignment() {
-        const opName = document.getElementById("inputOperatorName").value;
-        const post = document.getElementById("selectTargetRegister").value;
-        const occ = document.getElementById("selectOccurrence").value;
-
-        const warning = checkErgonomicRule(state.currentDay, post, opName);
-        if (warning) {
-          pendingErgoAssignment = { post, opName, occ };
-          document.getElementById("ergoAlertText").textContent = warning;
-          document.getElementById("ergoAlert").classList.add("visible");
-          return;
-        }
-        applyAssignment(post, opName, occ, false);
-        document.getElementById("inputOperatorName").value = "";
-      }
-
-
       function getOperatorHistoryStats(dayKey) {
-        const stats = {}; // normOp -> { name, totalCount, postCounts: { [post]: n }, lastPost: "" }
+        const stats = {};
         const ensureOp = (rawName) => {
           const clean = String(rawName || "").trim();
           const key = normalizeKey(clean);
@@ -3267,7 +3205,6 @@
 
         (state.operators || []).forEach((op) => ensureOp(op));
 
-        // 1. Monthly reports (older first so newer overrides lastPost)
         const reports = state.monthlyReports || {};
         Object.keys(reports).sort().forEach((dateStr) => {
           const rep = reports[dateStr];
@@ -3284,7 +3221,6 @@
           });
         });
 
-        // 2. Other days in current schedule
         DAYS.forEach((d) => {
           const dayPosts = state.schedule[d.key] || {};
           ALL_POSTS.forEach((p) => {
@@ -3299,7 +3235,6 @@
           });
         });
 
-        // 3. Current day posts
         const curPosts = state.schedule[dayKey] || {};
         ALL_POSTS.forEach((p) => {
           const slot = curPosts[p];
@@ -3311,13 +3246,12 @@
           }
         });
 
-        // 4. Audit log (most recent entries)
         (state.auditLog || []).slice().reverse().forEach((entry) => {
           const match = entry.action && entry.action.match(/^Posto ([^:]+): ([^(\[]+)/);
           if (match) {
             const p = match[1].trim();
             const opName = match[2].trim();
-            if (normalizeKey(opName) !== "livre") {
+            if (normalizeKey(opName) !== "livre" && normalizeKey(opName) !== "fechado") {
               const st = ensureOp(opName);
               if (st) {
                 st.postCounts[p] = (st.postCounts[p] || 0) + 1;
@@ -3328,64 +3262,6 @@
         });
 
         return stats;
-      }
-
-      function getSuggestedOperatorsForPost(dayKey, post, limit) {
-        const maxItems = limit || 3;
-        const posts = state.schedule[dayKey] || createEmptyDay();
-        const usedTodayKeys = new Set();
-        ALL_POSTS.forEach((p) => {
-          const s = posts[p];
-          if (s && s.operator) usedTodayKeys.add(normalizeKey(s.operator));
-        });
-
-        const stats = getOperatorHistoryStats(dayKey);
-        const pool = (state.operators && state.operators.length)
-          ? state.operators.map((n) => ({ name: n, key: normalizeKey(n) }))
-          : Object.keys(stats).map((k) => ({ name: stats[k].name, key: k }));
-
-        if (!pool.length) return [];
-
-        const scored = pool.map((item) => {
-          const st = stats[item.key] || { name: item.name, totalCount: 0, postCounts: {}, lastPost: "" };
-          const postCount = st.postCounts[post] || 0;
-          const alreadyToday = usedTodayKeys.has(item.key);
-          const ergoWarn = checkErgonomicRule(dayKey, post, item.name);
-
-          let score = 100;
-          if (alreadyToday) score -= 80;
-          if (ergoWarn) score -= 50;
-          score -= postCount * 15;
-          score -= Math.min(st.totalCount, 20);
-
-          let reason = "Rodízio";
-          if (postCount === 0 && !ergoWarn && !alreadyToday) {
-            reason = "Novo neste posto";
-          } else if (postCount > 0) {
-            reason = `${postCount}x neste posto`;
-          } else if (alreadyToday) {
-            reason = "Já escalado hoje";
-          }
-
-          return {
-            name: item.name,
-            score,
-            reason,
-            ergoWarn,
-            alreadyToday
-          };
-        });
-
-        scored.sort((a, b) => {
-          if (b.score !== a.score) return b.score - a.score;
-          return a.name.localeCompare(b.name, "pt-BR");
-        });
-
-        return scored.slice(0, maxItems);
-      }
-
-      function renderSuggestionStripHtml() {
-        return "";
       }
 
       function commitAutomaticScale(mode) {
@@ -3428,10 +3304,9 @@
             if (ergoWarn) penalty += 10000;
             penalty += postCount * 1000;
             penalty += st.totalCount * 5;
-            // slight deterministic offset by post index to rotate evenly
             penalty += ((opIdx + idx) % opsList.length) * 0.5;
 
-            return { opName, key, penalty, ergoWarn, repeatedPost };
+            return { opName, key, penalty };
           });
 
           candidates.sort((a, b) => a.penalty - b.penalty);
@@ -3439,6 +3314,7 @@
           if (chosen) {
             slot.operator = chosen.opName;
             slot.lastOperator = chosen.opName;
+            appendOperatorToHistory(slot, chosen.opName);
             slot.status = "ativo";
             slot.ergoException = false;
             usedKeys.add(chosen.key);
@@ -3477,7 +3353,7 @@
           <div class="field-group">
             <label for="autoScaleMode">Como deseja preencher os caixas (AA-01 e CX 05–22)?</label>
             <select id="autoScaleMode">
-              <option value="empty_only">Preencher apenas caixas livres/vazios (mantém os já escalados)</option>
+              <option value="empty_only">Preencher apenas caixas fechados/vazios (mantém os já escalados)</option>
               <option value="all_posts">Preencher / redistribuir todos os caixas do dia</option>
             </select>
           </div>
@@ -3499,62 +3375,43 @@
         });
       }
 
-      function bindEvents() {
-        document.querySelectorAll("#filterGroup button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll("#filterGroup button").forEach((b) => b.classList.remove("active-filter"));
-            btn.classList.add("active-filter");
-            state.filter = btn.dataset.filter;
-            saveState();
-            renderRegistersGrid();
-          });
-        });
-
-
-
-        document.getElementById("btnForceErgo").addEventListener("click", () => {
-          if (!pendingErgoAssignment) return;
-          applyAssignment(
-            pendingErgoAssignment.post,
-            pendingErgoAssignment.opName,
-            pendingErgoAssignment.occ,
-            true
-          );
-        });
-
-        document.getElementById("btnOpeningScale").addEventListener("click", generateOpeningScale);
-        document.getElementById("btnAutoScale").addEventListener("click", openAutoScaleModal);
-        document.getElementById("btnTeamModal").addEventListener("click", openTeamModal);
       function renderReportTableHtml(reportObj) {
         const posts = (reportObj && reportObj.posts) || createEmptyDay();
+        const repDayKey = (reportObj && reportObj.dayKey) || state.currentDay;
+        const repAudit = (reportObj && Array.isArray(reportObj.audit)) ? reportObj.audit : state.auditLog;
+
         const rows = ALL_POSTS.map((p) => {
           const s = posts[p] || {};
           const postLabel = p === "AA-01" ? "AA-01" : `CX ${p}`;
-          const opLabel = s.operator || (s.lastOperator ? `${s.lastOperator} (Encerrado)` : "Livre");
-          const stLabel = s.status === "livre" && s.lastOperator ? "SAÍDA / ENCERRADO" : getStatusLabel(s.status || "livre").toUpperCase();
+          const allOps = getPostDayOperatorsList(repDayKey, p, posts, repAudit);
+          const allOpsHtml = allOps.length
+            ? allOps.map((name, i) => `<span style="display:inline-block;padding:2px 7px;margin:2px 3px 2px 0;border-radius:999px;background:#eff6ff;color:#1e3a8a;border:1px solid #93c5fd;font-weight:800;font-size:0.74rem;">${i + 1}. ${name}</span>`).join("")
+            : `<span style="color:#64748b;">Nenhum operador</span>`;
+          const isClosed = s.status === "fechado" || s.status === "saida" || s.status === "livre";
+          const stLabel = isClosed ? "FECHADO" : getStatusLabel(s.status || "fechado").toUpperCase();
           const occLabel = s.occurrence ? `${s.occurrence}${s.occurrenceTime ? ` (${s.occurrenceTime})` : ""}` : "-";
           const rfLabel = s.lunchTime || "-";
           return `
             <tr>
-              <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${postLabel}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${opLabel}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${stLabel}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${occLabel}</td>
-              <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;">${rfLabel}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;font-weight:800;white-space:nowrap;">${postLabel}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${allOpsHtml}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${stLabel}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${occLabel}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${rfLabel}</td>
             </tr>
           `;
         }).join("");
 
         return `
-          <div style="max-height:280px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:#ffffff;">
+          <div style="max-height:310px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:#ffffff;">
             <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
               <thead>
                 <tr style="background:#f1f5f9;text-align:left;">
-                  <th style="padding:6px 8px;">Posto</th>
-                  <th style="padding:6px 8px;">Operador</th>
-                  <th style="padding:6px 8px;">Status</th>
-                  <th style="padding:6px 8px;">Ocorrência</th>
-                  <th style="padding:6px 8px;">Refeição</th>
+                  <th style="padding:7px 8px;">Caixa</th>
+                  <th style="padding:7px 8px;">Operadores que operaram no dia</th>
+                  <th style="padding:7px 8px;">Status</th>
+                  <th style="padding:7px 8px;">Ocorrência</th>
+                  <th style="padding:7px 8px;">Refeição</th>
                 </tr>
               </thead>
               <tbody>${rows}</tbody>
@@ -3565,17 +3422,21 @@
 
       function exportMonthlyDateCsv(dateStr, reportObj) {
         const posts = (reportObj && reportObj.posts) || createEmptyDay();
-        const lines = ["Data_Referencia;Dia_Semana;Posto;Operador;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia"];
+        const repDayKey = (reportObj && reportObj.dayKey) || state.currentDay;
+        const repAudit = (reportObj && Array.isArray(reportObj.audit)) ? reportObj.audit : state.auditLog;
+        const lines = ["Data_Referencia;Dia_Semana;Posto;Operadores_No_Caixa_No_Dia;Operador_Atual;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia"];
         ALL_POSTS.forEach((p) => {
           const s = posts[p] || {};
-          const opCsv = s.operator || (s.lastOperator ? `${s.lastOperator} (Encerrado)` : "");
+          const allOps = getPostDayOperatorsList(repDayKey, p, posts, repAudit).join(", ");
+          const opCsv = s.operator || (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
           lines.push([
             dateStr,
             `"${(reportObj && reportObj.dayLabel) || ""}"`,
             p,
+            `"${allOps.replace(/"/g, '""')}"`,
             `"${opCsv.replace(/"/g, '""')}"`,
             `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
-            getStatusLabel(s.status || "livre"),
+            getStatusLabel(s.status || "fechado"),
             `"${(s.occurrence || "").replace(/"/g, '""')}"`,
             `"${(s.occurrenceTime || "").replace(/"/g, '""')}"`
           ].join(";"));
@@ -3590,6 +3451,7 @@
       }
 
       function openMonthlyReportModal(presetDate) {
+        snapshotDateReport(getTodayDateString());
         const reports = state.monthlyReports || {};
         const dates = Object.keys(reports).sort().reverse();
         const selectedDate = presetDate || (dates[0] || getTodayDateString());
@@ -3618,10 +3480,10 @@
             </div>
           `
           : `<p style="font-size:0.84rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);padding:10px;border-radius:10px;">
-              Ainda não há relatório arquivado para <strong>${selectedDate}</strong>. Clique em <strong>Salvar Dia na Data</strong> para arquivar a escala atual nesta data.
+              Ainda não há relatório arquivado para <strong>${selectedDate}</strong>. Clique em <strong>Salvar Dia Atual Nesta Data</strong> para arquivar a escala atual nesta data.
             </p>`;
 
-        openModal("Relatório por Dia do Mês", `
+        openModal("Relatório por Dia (Operadores por Caixa)", `
           <div class="field-group">
             <label for="reportDatePicker">Escolha o dia específico do mês</label>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
@@ -3678,6 +3540,32 @@
         }
       }
 
+      function bindEvents() {
+        document.querySelectorAll("#filterGroup button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyFilterSelection(btn.dataset.filter);
+          });
+        });
+
+        document.querySelectorAll("[data-pill-filter]").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            applyFilterSelection(pill.getAttribute("data-pill-filter"));
+          });
+        });
+
+        document.getElementById("btnForceErgo").addEventListener("click", () => {
+          if (!pendingErgoAssignment) return;
+          applyAssignment(
+            pendingErgoAssignment.post,
+            pendingErgoAssignment.opName,
+            pendingErgoAssignment.occ,
+            true
+          );
+        });
+
+        document.getElementById("btnOpeningScale").addEventListener("click", generateOpeningScale);
+        document.getElementById("btnAutoScale").addEventListener("click", openAutoScaleModal);
+        document.getElementById("btnTeamModal").addEventListener("click", openTeamModal);
         document.getElementById("btnAuditModal").addEventListener("click", openAuditModal);
         document.getElementById("btnMonthlyReportModal").addEventListener("click", () => openMonthlyReportModal());
         document.getElementById("btnCloudModal").addEventListener("click", openCloudModal);
@@ -3704,7 +3592,11 @@
             if (idx <= 0) return;
             const prevKey = DAYS[idx - 1].key;
             ALL_POSTS.forEach((p) => {
-              state.schedule[state.currentDay][p] = { ...state.schedule[prevKey][p] };
+              const prevSlot = state.schedule[prevKey][p];
+              state.schedule[state.currentDay][p] = {
+                ...prevSlot,
+                operatorHistory: prevSlot.operator ? [prevSlot.operator] : []
+              };
             });
             addAudit(`Copiou escala de ${DAYS[idx - 1].label}`);
             saveState();
@@ -3779,17 +3671,6 @@
         window.__removeOperator = (opName) => {
           removeOperatorName(opName);
         };
-      }
-
-      function renderOperatorsDatalist() {
-        const dl = document.getElementById("operatorsDatalist");
-        if (!dl) return;
-        dl.innerHTML = "";
-        (state.operators || []).forEach((opName) => {
-          const opt = document.createElement("option");
-          opt.value = opName;
-          dl.appendChild(opt);
-        });
       }
 
       function registerOperatorName(rawName) {
@@ -3921,7 +3802,6 @@
         }
       }
 
-
       let isRecoveringFromError = false;
       window.addEventListener("error", function () {
         if (isRecoveringFromError) return;
@@ -3929,9 +3809,7 @@
         try {
           closeModal();
           renderAll();
-        } catch (e) {
-          // ignore
-        } finally {
+        } catch (e) {} finally {
           setTimeout(function () { isRecoveringFromError = false; }, 500);
         }
       });
