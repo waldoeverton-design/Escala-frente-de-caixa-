@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Escala de Operadores - Frente de Caixa (v62)</title>
+  <link rel="manifest" href="/Escala-frente-de-caixa-/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/Escala-frente-de-caixa-/sw.js", {
+            scope: "/Escala-frente-de-caixa-/"
+          })
+          .catch((err) => console.error("Erro ao registrar Service Worker:", err));
+      });
+    }
+  </script>
   <style>
     :root {
       --bg: #eef2ff;
@@ -2642,10 +2655,10 @@
               </select>
             </div>
             ` : ""}
-            <div style="display:flex;gap:6px;flex-wrap:nowrap;align-items:center;min-width:0;max-width:100%;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%;">
               <label style="display:inline-flex;align-items:center;gap:4px;background:#ffffff;color:#0f172a;padding:5px 8px;border-radius:10px;border:1.5px solid #0f172a;font-size:0.76rem;font-weight:800;min-width:0;flex:1 1 auto;">
                 <span style="white-space:nowrap;">Ocorrência:</span>
-                <select class="lunch-time-input" style="width:100%;min-width:0;padding:3px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.76rem;" aria-label="Ocorrência AA-01" onchange="window.__setOcc('AA-01', this.value)">
+                <select class="lunch-time-input" style="width:100%;min-width:0;flex:1 1 95px;padding:3px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;" aria-label="Ocorrência AA-01" onchange="window.__setOcc('AA-01', this.value)">
                   <option value="" ${slot.occurrence === "" ? "selected" : ""}>Sem ocorrência</option>
                   <option value="Outro Setor" ${slot.occurrence === "Outro Setor" ? "selected" : ""}>Outro Setor</option>
                   <option value="Médico" ${slot.occurrence === "Médico" ? "selected" : ""}>Médico</option>
@@ -2770,10 +2783,10 @@
               ${(state.operators || []).map((op) => `<option value="${op.replace(/"/g, "&quot;")}">${op}</option>`).join("")}
             </select>
             ` : ""}
-            <div style="display:flex;align-items:center;gap:4px;flex-wrap:nowrap;min-width:0;">
-              <label style="display:inline-flex;align-items:center;gap:3px;background:#ffffff;color:#0f172a;padding:4px 6px;border-radius:9px;border:1.5px solid #0f172a;font-size:0.72rem;font-weight:800;white-space:nowrap;min-width:0;flex:1 1 auto;">
+            <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;">
+              <label style="display:inline-flex;align-items:center;gap:3px;background:#ffffff;color:#0f172a;padding:4px 6px;border-radius:9px;border:1.5px solid #0f172a;font-size:0.74rem;font-weight:800;white-space:nowrap;min-width:0;flex:1 1 auto;">
                 <span>Ocorr.:</span>
-                <select class="lunch-time-input" style="width:100%;min-width:58px;padding:2px 4px;border-radius:6px;border:1px solid #0f172a;font-weight:800;font-size:0.72rem;" aria-label="Ocorrência CX ${p}" onchange="window.__setOcc('${p}', this.value)">
+                <select class="lunch-time-input" style="width:100%;min-width:0;flex:1 1 95px;padding:3px 5px;border-radius:6px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;" aria-label="Ocorrência CX ${p}" onchange="window.__setOcc('${p}', this.value)">
                   <option value="" ${slot.occurrence === "" ? "selected" : ""}>Nenhuma</option>
                   <option value="Outro Setor" ${slot.occurrence === "Outro Setor" ? "selected" : ""}>Outro Setor</option>
                   <option value="Médico" ${slot.occurrence === "Médico" ? "selected" : ""}>Médico</option>
