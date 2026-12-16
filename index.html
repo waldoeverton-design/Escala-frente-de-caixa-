@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Escala de Operadores - Frente de Caixa (v63)</title>
+  <title>Escala de Operadores - Frente de Caixa (v64)</title>
   <link rel="manifest" href="/Escala-frente-de-caixa-/manifest.json">
   <meta name="theme-color" content="#2563eb">
   <script>
@@ -418,6 +418,10 @@
       animation: elasticPopIn 0.45s var(--elastic-ease) both;
     }
 
+    .section-card--auto {
+      padding: 10px 12px;
+    }
+
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -435,15 +439,16 @@
 
     .auto-card {
       overflow: hidden;
+      min-height: 112px;
       background: #0057ff;
       color: #ffffff;
       border: 2px solid #1e3a8a;
       border-left: 6px solid #0f172a;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 20px 18px;
       display: grid;
       grid-template-columns: minmax(220px, 1.3fr) minmax(240px, 1.2fr) auto;
-      gap: 14px;
+      gap: 16px;
       align-items: center;
       box-shadow: 0 10px 22px rgba(0, 87, 255, 0.32);
     }
@@ -1127,14 +1132,19 @@
 
       .auto-card {
         overflow: hidden;
+        min-height: 104px;
         grid-template-columns: minmax(0, 1fr);
-        gap: 10px;
-        padding: 12px;
+        gap: 12px;
+        padding: 16px 14px;
       }
 
       .section-card {
         padding: 14px;
         border-radius: 14px;
+      }
+
+      .section-card--auto {
+        padding: 8px 10px;
       }
 
       .bottom-bar {
@@ -1290,11 +1300,7 @@
       </div>
     </header>
 
-    <section class="section-card">
-      <div class="section-header">
-        <h2>Autoatendimento</h2>
-        <span class="badge">Setor de Atendimento (1 Operador ou Fiscal)</span>
-      </div>
+    <section class="section-card section-card--auto">
       <div class="auto-card" id="autoCardContainer"></div>
     </section>
 
@@ -1383,6 +1389,25 @@
       ];
       const REGISTERS = Array.from({ length: 18 }, (_, i) => String(i + 5).padStart(2, "0"));
       const ALL_POSTS = ["AA-01", ...REGISTERS];
+
+      const DEFAULT_OPERATORS = [
+        "Marcia",
+        "Larissa",
+        "Sofia",
+        "Yasmim",
+        "Leticia",
+        "Mirele",
+        "Suyane",
+        "Samila",
+        "Sara",
+        "Leane",
+        "Yasmim Umana",
+        "Gabriele",
+        "Hellen",
+        "Sthefane",
+        "Vitoria",
+        "Diego"
+      ];
 
       function formatPostLabel(post) {
         return post === "AA-01" ? "Autoatendimento" : post;
@@ -1536,7 +1561,7 @@
           currentDay: "dom",
           filter: "todos",
           staff: DEFAULT_STAFF.map((s) => ({ ...s })),
-          operators: [],
+          operators: [...DEFAULT_OPERATORS],
           currentUser: null,
           schedule,
           auditLog: [],
@@ -1656,7 +1681,7 @@
               }))
           : [];
 
-        const mergedOperators = [];
+        const mergedOperators = [...DEFAULT_OPERATORS];
         if (Array.isArray(rawObj.operators)) {
           rawObj.operators.forEach((op) => {
             const cleanName = typeof op === "string" ? op.trim() : (op && typeof op.name === "string" ? op.name.trim() : "");
@@ -2567,11 +2592,11 @@
             <strong>Autoatendimento</strong> · <span class="badge">${autoStatusBadge}</span>
             ${slot.occurrence ? `<span class="tag-occ-badge" style="margin-left:6px;display:inline-flex;align-items:center;gap:5px;">${getOccurrenceIconSvg(slot.occurrence, 18)}OCORRÊNCIA: ${slot.occurrence.toUpperCase()}${slot.occurrenceTime ? ` · INÍCIO ${slot.occurrenceTime}` : ""}</span>` : ""}
             ${slot.lunchTime ? `<span class="occ-time-badge" style="margin-left:6px;">REFEIÇÃO: ${slot.lunchTime}</span>` : ""}
-            <div style="margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span class="${slot.operator ? "operator-highlight" : ""}" style="${slot.operator ? "cursor:pointer;" : "font-weight:700;cursor:pointer;"}" title="Clique para alternar Saída temporária" onclick="window.__setStatus('AA-01','saida_temporaria')">${slot.operator ? `${slot.operator} (Operador / Fiscal)${autoOpStatusText}` : "Aguardando 1 operador ou fiscal"}${slot.occurrence ? ` · ${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : ""}</span>
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="${slot.operator ? "operator-highlight" : ""}" style="${slot.operator ? "cursor:pointer;" : "font-weight:700;cursor:pointer;"}" title="Clique para alternar Saída temporária" onclick="window.__setStatus('AA-01','saida_temporaria')">${slot.operator ? `${slot.operator}${autoOpStatusText}` : "Aguardando cobertura"}${slot.occurrence ? ` · ${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : ""}</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                ${canShowAddOperatorControl(slot) ? `<button type="button" style="padding:4px 10px;font-size:0.78rem;" onclick="window.__focusPost('AA-01')">Alocar Operador / Fiscal</button>` : ""}
-                <button type="button" style="padding:4px 10px;font-size:0.78rem;" onclick="window.__setStatus('AA-01','saida_temporaria')">Saída temp.</button>
+                ${canShowAddOperatorControl(slot) ? `<button type="button" style="padding:5px 11px;font-size:0.78rem;" onclick="window.__focusPost('AA-01')">Alocar Cobertura</button>` : ""}
+                <button type="button" style="padding:5px 11px;font-size:0.78rem;" onclick="window.__setStatus('AA-01','saida_temporaria')">Saída temp.</button>
               </div>
             </div>
             <div class="quick-op-picker" data-picker-post="AA-01">
@@ -2581,11 +2606,11 @@
               }
             </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
             ${canShowAddOperatorControl(slot) ? `
             <div style="display:flex;gap:8px;align-items:center;">
-              <select aria-label="Alocar operador ou fiscal no Autoatendimento" style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #0f172a;font-weight:800;" onchange="if(this.value){window.__quickAssign('AA-01', this.value); this.value='';}">
-                <option value="">+ Alocar operador ou fiscal no Autoatendimento...</option>
+              <select aria-label="Alocar cobertura no Autoatendimento" style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #0f172a;font-weight:800;" onchange="if(this.value){window.__quickAssign('AA-01', this.value); this.value='';}">
+                <option value="">+ Alocar cobertura no Autoatendimento...</option>
                 ${(state.operators || []).map((op) => `<option value="${op.replace(/"/g, "&quot;")}">${op}</option>`).join("")}
               </select>
             </div>
@@ -2807,7 +2832,6 @@
         let occBanco = 0;
         let occDevolucao = 0;
 
-        // Caixas abertos contam apenas os caixas (05–22); Autoatendimento (AA-01) é setor separado
         REGISTERS.forEach((p) => {
           const s = posts[p];
           if (!s) return;
@@ -2919,7 +2943,7 @@
           const allOpsForPost = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
           const isClosed = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
           const opPrint = slot.operator
-            ? (p === "AA-01" ? `${slot.operator} (Operador / Fiscal)` : slot.operator)
+            ? slot.operator
             : (slot.lastOperator ? `${slot.lastOperator} (Fechado)` : "");
           const statusPrint = isClosed ? "FECHADO" : getStatusLabel(slot.status).toUpperCase();
           const occPrint = slot.occurrence ? `${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : "";
