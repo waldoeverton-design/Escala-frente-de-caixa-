@@ -538,6 +538,24 @@
       display: flex;
     }
 
+    .op-search-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .op-search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
     .op-chip-btn {
       padding: 4px 8px;
       font-size: 0.75rem;
@@ -1358,7 +1376,7 @@
           <th>Operadores do Dia no Caixa</th>
           <th>Refeição</th>
           <th>Status</th>
-          <th>Ocorrência / Hora</th>
+          <th>Ocorrências / Exceção Ergonômica</th>
         </tr>
       </thead>
       <tbody id="printTableBody"></tbody>
@@ -1391,72 +1409,102 @@
       const ALL_POSTS = ["AA-01", ...REGISTERS];
 
       const DEFAULT_OPERATORS = [
-        "Marcia",
-        "Larissa",
-        "Sofia",
-        "Yasmim",
-        "Leticia",
-        "Mirele",
-        "Suyane",
-        "Samila",
-        "Sara",
-        "Leane",
-        "Yasmim Umana",
-        "Gabriele",
-        "Hellen",
-        "Sthefane",
-        "Vitoria",
-        "Diego",
-        "Arinete",
-        "Janaína",
-        "Gleidiane",
-        "Thamires",
-        "Jessiane",
-        "Sayonara",
-        "Francivaldo",
-        "Juciane",
-        "Cristina",
         "Alessandra",
-        "Delzenir",
-        "Silveria",
-        "Luana Kelly",
-        "Kerllen",
-        "Mary",
-        "Liliane",
-        "Junior",
-        "Gerlene",
-        "Rafael",
-        "Lucia",
-        "Maria José",
-        "Leiriane",
-        "Vânia",
-        "Gleice",
-        "Ronaldo",
-        "Silvânia",
-        "Valéria",
-        "Jeciane",
-        "Thyanne",
-        "John",
-        "Miquéias",
-        "Marcilia",
-        "Vanessa",
-        "Edivânia",
-        "Sandra",
-        "Graziane",
-        "Chisliane",
-        "João",
-        "Luana Vitória",
-        "Rayna",
-        "Nicole",
         "Alexandra",
+        "Ana Paula",
+        "Arinete",
+        "Chisliane",
+        "Cristina",
         "Danielle",
-        "Mikaele",
+        "Delzenir",
+        "Diego",
+        "Edivânia",
         "Erineuda",
-        "Ana Paula"
-      ];
+        "Francivaldo",
+        "Gabriele",
+        "Gerlene",
+        "Gleice",
+        "Gleidiane",
+        "Graziane",
+        "Hellen",
+        "Janaína",
+        "Jeciane",
+        "Jessiane",
+        "João",
+        "John",
+        "Juciane",
+        "Junior",
+        "Kerllen",
+        "Larissa",
+        "Leane",
+        "Leiriane",
+        "Leticia",
+        "Liliane",
+        "Luana Kelly",
+        "Luana Vitória",
+        "Lucia",
+        "Marcia",
+        "Marcilia",
+        "Maria José",
+        "Mary",
+        "Mikaele",
+        "Miquéias",
+        "Mirele",
+        "Nicole",
+        "Rafael",
+        "Rayna",
+        "Ronaldo",
+        "Samila",
+        "Sandra",
+        "Sara",
+        "Sayonara",
+        "Silvânia",
+        "Silveria",
+        "Sofia",
+        "Sthefane",
+        "Suyane",
+        "Thamires",
+        "Thyanne",
+        "Valéria",
+        "Vanessa",
+        "Vânia",
+        "Vitoria",
+        "Yasmim",
+        "Yasmim Umana"
+      ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
       function formatPostLabel(post) {
         return post === "AA-01" ? "Autoatendimento" : post;
+      }
+
+      function formatOccurrenceAndErgoText(slot, dayKey, post, customAuditArr) {
+        if (!slot) return "";
+        const parts = [];
+        if (slot.occurrence) {
+          parts.push(`${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}`);
+        }
+        if (slot.ergoException) {
+          parts.push("Exceção Ergonômica");
+        }
+        if (dayKey && post) {
+          const dayObj = DAYS.find((d) => d.key === dayKey);
+          const dayLabel = dayObj ? dayObj.label : dayKey;
+          const postLabel = formatPostLabel(post);
+          const auditSource = Array.isArray(customAuditArr) ? customAuditArr : (state.auditLog || []);
+          auditSource.slice().reverse().forEach((entry) => {
+            if (!entry || !entry.action || entry.day !== dayLabel) return;
+            const m = entry.action.match(/^Posto ([^:]+):\s*(.+)$/);
+            if (m && m[1].trim() === postLabel) {
+              const detail = m[2].trim();
+              if (/ocorr[eê]ncia/i.test(detail) || /exce[cç][aã]o ergon[oô]mica/i.test(detail)) {
+                if (!parts.some((p) => p.toLowerCase() === detail.toLowerCase())) {
+                  parts.push(detail);
+                }
+              }
+            }
+          });
+        }
+        return parts.join(" · ");
       }
 
       function escapeJsSingle(str) {
@@ -1473,6 +1521,38 @@
           .trim()
           .toLowerCase();
       }
+
+      function maskLiveTimeHHMM(raw) {
+        let digits = String(raw || "").replace(/\D/g, "").slice(0, 4);
+        if (!digits) return "";
+        if (digits.length === 1 && Number(digits) > 2) {
+          digits = "0" + digits;
+        }
+        if (digits.length <= 2) {
+          return digits;
+        }
+        const hhRaw = digits.slice(0, 2);
+        const mmRaw = digits.slice(2);
+        const hhNum = Math.min(23, Number(hhRaw));
+        const hhStr = hhRaw.length === 2 && Number(hhRaw) > 23 ? String(hhNum).padStart(2, "0") : hhRaw;
+        return `${hhStr}:${mmRaw}`;
+      }
+
+      function finalizeTimeHHMM(raw) {
+        const digits = String(raw || "").replace(/\D/g, "");
+        if (!digits) return "";
+        if (digits.length <= 2) {
+          const hh = Math.min(23, Number(digits.padStart(2, "0").slice(0, 2)));
+          return `${String(hh).padStart(2, "0")}:00`;
+        }
+        const padded = digits.padEnd(4, "0").slice(0, 4);
+        const hh = Math.min(23, Number(padded.slice(0, 2)));
+        const mm = Math.min(59, Number(padded.slice(2, 4)));
+        return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      }
+
+      window.maskLiveTimeHHMM = maskLiveTimeHHMM;
+      window.finalizeTimeHHMM = finalizeTimeHHMM;
 
       function firstNameLogin(name) {
         const clean = normalizeKey(name).replace(/[^a-z0-9\s]/g, " ").trim();
@@ -1739,6 +1819,7 @@
             }
           });
         }
+        mergedOperators.sort((a, b) => a.localeCompare(b, "pt-BR"));
 
         const mergedMonthlyReports = {};
         if (rawObj.monthlyReports && typeof rawObj.monthlyReports === "object") {
@@ -1758,6 +1839,7 @@
                         ...dayPostsCopy[p],
                         ...srcP,
                         status: (srcP.status === "saida" || srcP.status === "livre") ? "fechado" : (srcP.status || "fechado"),
+                        ergoException: Boolean(srcP.ergoException),
                         operatorHistory: hist
                       };
                       if (srcP.lastOperator) appendOperatorToHistory(dayPostsCopy[p], srcP.lastOperator);
@@ -2197,6 +2279,7 @@
           const hist = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
           clonedPosts[p] = {
             ...baseSlot,
+            ergoException: Boolean(baseSlot.ergoException),
             operatorHistory: hist
           };
         });
@@ -2523,23 +2606,11 @@
         }, "alterar hora da ocorrência");
       }
 
-      function normalizeBrokenTime(raw) {
-        const clean = String(raw || "").trim();
-        if (!clean) return "";
-        const m = clean.match(/^(\d{1,2}):(\d{2})$/);
-        if (m) {
-          const hh = m[1].padStart(2, "0");
-          const mm = m[2];
-          return `${hh}:${mm}`;
-        }
-        return clean.slice(0, 10);
-      }
-
       function setPostLunchTime(post, timeVal) {
         return requireAuthenticatedEditor(() => {
           const slot = state.schedule[state.currentDay][post];
           if (!slot) return;
-          slot.lunchTime = normalizeBrokenTime(timeVal);
+          slot.lunchTime = finalizeTimeHHMM(timeVal);
           addAudit(`Posto ${formatPostLabel(post)} horário da refeição: ${slot.lunchTime || "removido"}`);
           saveState();
           renderAll();
@@ -2621,7 +2692,6 @@
         const dayObj = state.schedule[state.currentDay] || createEmptyDay();
         const slot = dayObj["AA-01"] || { operator: "", lastOperator: "", operatorHistory: [], status: "fechado", occurrence: "", occurrenceTime: "", lunchTime: "", ergoException: false };
         container.setAttribute("data-post", "AA-01");
-        const showStatusTag = slot.status === "intervalo" || slot.status === "saida_temporaria";
         const statusTagText = getStatusLabel(slot.status);
         const isClosedStatus = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
         const autoStatusBadge = isClosedStatus
@@ -2640,6 +2710,7 @@
           <div>
             <strong>Autoatendimento</strong> · <span class="badge">${autoStatusBadge}</span>
             ${slot.occurrence ? `<span class="tag-occ-badge" style="margin-left:6px;display:inline-flex;align-items:center;gap:5px;">${getOccurrenceIconSvg(slot.occurrence, 18)}OCORRÊNCIA: ${slot.occurrence.toUpperCase()}${slot.occurrenceTime ? ` · INÍCIO ${slot.occurrenceTime}` : ""}</span>` : ""}
+            ${slot.ergoException ? `<span class="tag-ergo" style="margin-left:6px;">Exceção Ergonômica</span>` : ""}
             ${slot.lunchTime ? `<span class="occ-time-badge" style="margin-left:6px;">REFEIÇÃO: ${slot.lunchTime}</span>` : ""}
             <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span class="${slot.operator ? "operator-highlight" : ""}" style="${slot.operator ? "cursor:pointer;" : "font-weight:700;cursor:pointer;"}" title="Clique para alternar Saída temporária" onclick="window.__setStatus('AA-01','saida_temporaria')">${slot.operator ? `${slot.operator}${autoOpStatusText}` : "Aguardando cobertura"}${slot.occurrence ? ` · ${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : ""}</span>
@@ -2649,6 +2720,7 @@
               </div>
             </div>
             <div class="quick-op-picker" data-picker-post="AA-01">
+              <input type="text" class="op-search-input" placeholder="Buscar operador..." oninput="window.__filterOpChips('AA-01', this.value)" />
               ${(state.operators || []).length
                 ? (state.operators || []).map((op) => `<button type="button" class="op-chip-btn" onclick="window.__quickAssign('AA-01', '${escapeJsSingle(op)}')">${op}</button>`).join("")
                 : `<span style="font-size:0.75rem;color:var(--muted);">Nenhum operador cadastrado.</span>`
@@ -2677,7 +2749,18 @@
               </label>
               <label style="display:inline-flex;align-items:center;gap:4px;background:#ffffff;color:#0f172a;padding:5px 8px;border-radius:10px;border:1.5px solid #0f172a;font-size:0.76rem;font-weight:800;white-space:nowrap;flex:0 0 auto;">
                 <span style="white-space:nowrap;">horário/Rf:</span>
-                <input type="time" step="60" class="lunch-time-input" style="width:88px;min-width:88px;padding:2px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.76rem;" aria-label="horário/Rf Autoatendimento" value="${escapeHtmlAttr(slot.lunchTime || "")}" onchange="window.__setLunchTime('AA-01', this.value)" />
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="12:30"
+                  aria-label="horário/Rf Autoatendimento"
+                  value="${escapeHtmlAttr(slot.lunchTime || "")}"
+                  style="width:62px;padding:2px 5px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;text-align:center;"
+                  oninput="const masked = maskLiveTimeHHMM(this.value); this.value = masked; if (this.setSelectionRange) this.setSelectionRange(masked.length, masked.length);"
+                  onkeydown="if (event.key === 'Enter') { event.preventDefault(); const fin = finalizeTimeHHMM(this.value); this.value = fin; window.__setLunchTime('AA-01', fin); }"
+                  onblur="const fin = finalizeTimeHHMM(this.value); this.value = fin; if (fin !== '${escapeJsSingle(slot.lunchTime || "")}') { window.__setLunchTime('AA-01', fin); }"
+                />
               </label>
             </div>
           </div>
@@ -2708,7 +2791,8 @@
               const postLabel = p === "AA-01" ? "Autoatendimento" : `CX ${p}`;
               const opLabel = s.operator ? s.operator : "Sem operador";
               const timeLabel = s.occurrenceTime ? ` · ${s.occurrenceTime}` : "";
-              items.push({ post: p, text: `${postLabel}: ${opLabel} (${s.occurrence}${timeLabel})` });
+              const ergoLabel = s.ergoException ? " · Exceção Ergonômica" : "";
+              items.push({ post: p, text: `${postLabel}: ${opLabel} (${s.occurrence}${timeLabel}${ergoLabel})` });
             }
           }
         });
@@ -2779,7 +2863,7 @@
               </div>
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                 ${slot.occurrence ? `<span class="tag-occ-badge" style="display:inline-flex;align-items:center;gap:4px;">${getOccurrenceIconSvg(slot.occurrence, 17)}${slot.occurrence}${slot.occurrenceTime ? ` · ${slot.occurrenceTime}` : ""}</span>` : ""}
-                ${slot.ergoException ? '<span class="tag-ergo">Exceção</span>' : ""}
+                ${slot.ergoException ? '<span class="tag-ergo">Exceção Ergonômica</span>' : ""}
               </div>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
@@ -2790,6 +2874,7 @@
               </div>
             </div>
             <div class="quick-op-picker" data-picker-post="${p}">
+              <input type="text" class="op-search-input" placeholder="Buscar operador..." oninput="window.__filterOpChips('${p}', this.value)" />
               ${(state.operators || []).length
                 ? (state.operators || []).map((op) => `<button type="button" class="op-chip-btn" onclick="window.__quickAssign('${p}', '${escapeJsSingle(op)}')">${op}</button>`).join("")
                 : `<span style="font-size:0.75rem;color:var(--muted);">Nenhum operador cadastrado.</span>`
@@ -2814,7 +2899,19 @@
               </label>
               <label for="lunch_${p}" style="display:inline-flex;align-items:center;gap:3px;background:#ffffff;color:#0f172a;padding:4px 6px;border-radius:9px;border:1.5px solid #0f172a;font-size:0.72rem;font-weight:800;white-space:nowrap;flex:0 0 auto;">
                 <span>horário/Rf:</span>
-                <input id="lunch_${p}" type="time" step="60" class="lunch-time-input" style="width:76px;min-width:76px;padding:2px 4px;border-radius:6px;border:1px solid #0f172a;font-weight:800;font-size:0.72rem;" aria-label="horário/Rf CX ${p}" value="${escapeHtmlAttr(slot.lunchTime || "")}" onchange="window.__setLunchTime('${p}', this.value)" />
+                <input
+                  id="lunch_${p}"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="12:30"
+                  aria-label="horário/Rf CX ${p}"
+                  value="${escapeHtmlAttr(slot.lunchTime || "")}"
+                  style="width:58px;padding:2px 5px;border-radius:6px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;text-align:center;"
+                  oninput="const masked = maskLiveTimeHHMM(this.value); this.value = masked; if (this.setSelectionRange) this.setSelectionRange(masked.length, masked.length);"
+                  onkeydown="if (event.key === 'Enter') { event.preventDefault(); const fin = finalizeTimeHHMM(this.value); this.value = fin; window.__setLunchTime('${p}', fin); }"
+                  onblur="const fin = finalizeTimeHHMM(this.value); this.value = fin; if (fin !== '${escapeJsSingle(slot.lunchTime || "")}') { window.__setLunchTime('${p}', fin); }"
+                />
               </label>
             </div>
             ${slot.occurrence ? `
@@ -2978,7 +3075,7 @@
             <th>Operadores do Dia no Caixa</th>
             <th>Refeição</th>
             <th>Status</th>
-            <th>Ocorrência / Hora</th>
+            <th>Ocorrências / Exceção Ergonômica</th>
           `;
         }
 
@@ -2988,14 +3085,14 @@
         const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
 
         ALL_POSTS.forEach((p) => {
-          const slot = dayPosts[p] || { operator: "", lastOperator: "", status: "fechado", occurrence: "" };
+          const slot = dayPosts[p] || { operator: "", lastOperator: "", status: "fechado", occurrence: "", ergoException: false };
           const allOpsForPost = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
           const isClosed = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
           const opPrint = slot.operator
             ? slot.operator
             : (slot.lastOperator ? `${slot.lastOperator} (Fechado)` : "");
           const statusPrint = isClosed ? "FECHADO" : getStatusLabel(slot.status).toUpperCase();
-          const occPrint = slot.occurrence ? `${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : "";
+          const occPrint = formatOccurrenceAndErgoText(slot, state.currentDay, p, state.auditLog) || "-";
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>${p === "AA-01" ? "Autoatendimento" : `CX ${p}`}</td>
@@ -3225,12 +3322,13 @@
         const dayObj = DAYS.find((d) => d.key === state.currentDay);
         const dayLabel = dayObj ? dayObj.full : state.currentDay;
         const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
-        const lines = ["Dia;Posto;Operador_Atual;Todos_Operadores_No_Caixa_Hoje;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia;Excecao_Ergonomica"];
+        const lines = ["Dia;Posto;Operador_Atual;Todos_Operadores_No_Caixa_Hoje;Horario_Refeicao;Status;Ocorrencias_E_Excecao_Ergonomica;Excecao_Ergonomica"];
         ALL_POSTS.forEach((p) => {
           const s = dayPosts[p];
           const postCsvLabel = p === "AA-01" ? "Autoatendimento" : p;
           const allOps = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog).join(", ");
           const opCsvLabel = s.operator ? s.operator : (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
+          const occCsvLabel = formatOccurrenceAndErgoText(s, state.currentDay, p, state.auditLog);
           lines.push([
             dayLabel,
             `"${postCsvLabel.replace(/"/g, '""')}"`,
@@ -3238,8 +3336,7 @@
             `"${allOps.replace(/"/g, '""')}"`,
             `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
             getStatusLabel(s.status),
-            `"${(s.occurrence || "").replace(/"/g, '""')}"`,
-            `"${(s.occurrenceTime || "").replace(/"/g, '""')}"`,
+            `"${occCsvLabel.replace(/"/g, '""')}"`,
             s.ergoException ? "Sim" : "Não"
           ].join(";"));
         });
@@ -3474,14 +3571,17 @@
             : `<span style="color:#64748b;">Nenhum operador</span>`;
           const isClosed = s.status === "fechado" || s.status === "saida" || s.status === "livre";
           const stLabel = isClosed ? "FECHADO" : getStatusLabel(s.status || "fechado").toUpperCase();
-          const occLabel = s.occurrence ? `${s.occurrence}${s.occurrenceTime ? ` (${s.occurrenceTime})` : ""}` : "-";
+          const occText = formatOccurrenceAndErgoText(s, repDayKey, p, repAudit);
+          const occHtml = occText
+            ? `<span style="font-weight:800;color:#0f172a;">${escapeHtmlAttr(occText)}</span>`
+            : `<span style="color:#64748b;">-</span>`;
           const rfLabel = s.lunchTime || "-";
           return `
             <tr>
               <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;font-weight:800;white-space:nowrap;">${postLabel}</td>
               <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${allOpsHtml}</td>
               <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${stLabel}</td>
-              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${occLabel}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${occHtml}</td>
               <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${rfLabel}</td>
             </tr>
           `;
@@ -3495,7 +3595,7 @@
                   <th style="padding:7px 8px;">Caixa</th>
                   <th style="padding:7px 8px;">Operadores que operaram no dia</th>
                   <th style="padding:7px 8px;">Status</th>
-                  <th style="padding:7px 8px;">Ocorrência</th>
+                  <th style="padding:7px 8px;">Ocorrências / Exceção Ergonômica</th>
                   <th style="padding:7px 8px;">Refeição</th>
                 </tr>
               </thead>
@@ -3509,12 +3609,13 @@
         const posts = (reportObj && reportObj.posts) || createEmptyDay();
         const repDayKey = (reportObj && reportObj.dayKey) || state.currentDay;
         const repAudit = (reportObj && Array.isArray(reportObj.audit)) ? reportObj.audit : state.auditLog;
-        const lines = ["Data_Referencia;Dia_Semana;Posto;Operadores_No_Caixa_No_Dia;Operador_Atual;Horario_Refeicao;Status;Ocorrencia;Hora_Ocorrencia"];
+        const lines = ["Data_Referencia;Dia_Semana;Posto;Operadores_No_Caixa_No_Dia;Operador_Atual;Horario_Refeicao;Status;Ocorrencias_E_Excecao_Ergonomica;Excecao_Ergonomica"];
         ALL_POSTS.forEach((p) => {
           const s = posts[p] || {};
           const postCsvLabel = p === "AA-01" ? "Autoatendimento" : p;
           const allOps = getPostDayOperatorsList(repDayKey, p, posts, repAudit).join(", ");
           const opCsv = s.operator || (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
+          const occCsv = formatOccurrenceAndErgoText(s, repDayKey, p, repAudit);
           lines.push([
             dateStr,
             `"${(reportObj && reportObj.dayLabel) || ""}"`,
@@ -3523,8 +3624,8 @@
             `"${opCsv.replace(/"/g, '""')}"`,
             `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
             getStatusLabel(s.status || "fechado"),
-            `"${(s.occurrence || "").replace(/"/g, '""')}"`,
-            `"${(s.occurrenceTime || "").replace(/"/g, '""')}"`
+            `"${occCsv.replace(/"/g, '""')}"`,
+            s.ergoException ? "Sim" : "Não"
           ].join(";"));
         });
         const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
@@ -3709,7 +3810,18 @@
           requireAuthenticatedEditor(() => {
             document.querySelectorAll(".quick-op-picker").forEach((el) => {
               if (el.getAttribute("data-picker-post") === post) {
+                const isOpening = !el.classList.contains("open");
                 el.classList.toggle("open");
+                if (isOpening) {
+                  const searchInp = el.querySelector(".op-search-input");
+                  if (searchInp) {
+                    searchInp.value = "";
+                    el.querySelectorAll(".op-chip-btn").forEach((btn) => {
+                      btn.style.display = "inline-flex";
+                    });
+                    setTimeout(() => searchInp.focus(), 20);
+                  }
+                }
               } else {
                 el.classList.remove("open");
               }
@@ -3745,6 +3857,15 @@
         };
         window.__useOperator = (opName) => {
           closeModal();
+        };
+        window.__filterOpChips = (post, query) => {
+          const normQuery = normalizeKey(query || "");
+          const picker = document.querySelector(`.quick-op-picker[data-picker-post="${post}"]`);
+          if (!picker) return;
+          picker.querySelectorAll(".op-chip-btn").forEach((btn) => {
+            const label = normalizeKey(btn.textContent || "");
+            btn.style.display = !normQuery || label.includes(normQuery) ? "inline-flex" : "none";
+          });
         };
         window.__closeModal = () => {
           pendingErgoAssignment = null;
@@ -3788,8 +3909,9 @@
       }
 
       function openOperatorsModal() {
-        const listItems = (state.operators || []).length
-          ? state.operators.map((op) => `
+        const sortedOperators = [...(state.operators || [])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+        const listItems = sortedOperators.length
+          ? sortedOperators.map((op) => `
               <div class="team-item">
                 <strong>${op}</strong>
                 <div style="display:flex;gap:6px;">
@@ -3809,7 +3931,8 @@
             <button type="button" class="btn-primary" id="btnSaveOperatorName">Cadastrar Operador</button>
           </div>
           <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
-          <strong>Operadores Cadastrados (${(state.operators || []).length})</strong>
+          <strong>Operadores Cadastrados (${sortedOperators.length})</strong>
+          <input type="text" id="filterRegisteredOpsInput" class="op-search-input" placeholder="Filtrar operador na lista..." autocomplete="off" />
           <div class="team-list">${listItems}</div>
         `);
 
@@ -3820,6 +3943,17 @@
         };
 
         document.getElementById("btnSaveOperatorName").addEventListener("click", saveOp);
+        const filterRegInput = document.getElementById("filterRegisteredOpsInput");
+        if (filterRegInput) {
+          filterRegInput.addEventListener("input", () => {
+            const q = normalizeKey(filterRegInput.value || "");
+            document.querySelectorAll("#modalBody .team-list .team-item").forEach((item) => {
+              const nameEl = item.querySelector("strong");
+              const normName = normalizeKey(nameEl ? nameEl.textContent : "");
+              item.style.display = !q || normName.includes(q) ? "flex" : "none";
+            });
+          });
+        }
         document.getElementById("newOperatorRegisterInput").addEventListener("keydown", (e) => {
           if (e.key === "Enter") {
             e.preventDefault();
