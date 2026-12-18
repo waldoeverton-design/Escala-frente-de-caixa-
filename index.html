@@ -1673,10 +1673,10 @@
 
       const DEFAULT_CLOUD_CONFIG = {
         provider: "firebase",
-        endpointUrl: "https://escala-frente-de-caixa-default-rtdb.firebaseio.com",
+        endpointUrl: "",
         apiKey: "",
         roomId: "frente-caixa-principal",
-        autoSync: true,
+        autoSync: false,
         lastSyncAt: "",
         lastSyncStatus: "local"
       };
@@ -1861,6 +1861,10 @@
           });
         }
 
+        const rawEndpoint = (rawObj.cloudConfig && typeof rawObj.cloudConfig.endpointUrl === "string")
+          ? rawObj.cloudConfig.endpointUrl.trim().replace(/\/+$/, "")
+          : "";
+
         return {
           currentDay: validDay,
           filter: validFilter,
@@ -1873,12 +1877,12 @@
           printMeta,
           cloudConfig: {
             provider: (rawObj.cloudConfig && rawObj.cloudConfig.provider === "supabase") ? "supabase" : DEFAULT_CLOUD_CONFIG.provider,
-            endpointUrl: (rawObj.cloudConfig && typeof rawObj.cloudConfig.endpointUrl === "string" && rawObj.cloudConfig.endpointUrl.trim()) ? rawObj.cloudConfig.endpointUrl.trim().replace(/\/+$/, "") : DEFAULT_CLOUD_CONFIG.endpointUrl,
+            endpointUrl: rawEndpoint,
             apiKey: (rawObj.cloudConfig && typeof rawObj.cloudConfig.apiKey === "string" && rawObj.cloudConfig.apiKey.trim()) ? rawObj.cloudConfig.apiKey.trim() : DEFAULT_CLOUD_CONFIG.apiKey,
             roomId: (rawObj.cloudConfig && typeof rawObj.cloudConfig.roomId === "string" && rawObj.cloudConfig.roomId.trim()) ? rawObj.cloudConfig.roomId.trim().slice(0, 60) : DEFAULT_CLOUD_CONFIG.roomId,
-            autoSync: (rawObj.cloudConfig && typeof rawObj.cloudConfig.autoSync === "boolean") ? rawObj.cloudConfig.autoSync : DEFAULT_CLOUD_CONFIG.autoSync,
+            autoSync: rawEndpoint ? Boolean(rawObj.cloudConfig.autoSync) : false,
             lastSyncAt: (rawObj.cloudConfig && typeof rawObj.cloudConfig.lastSyncAt === "string") ? rawObj.cloudConfig.lastSyncAt : DEFAULT_CLOUD_CONFIG.lastSyncAt,
-            lastSyncStatus: (rawObj.cloudConfig && typeof rawObj.cloudConfig.lastSyncStatus === "string") ? rawObj.cloudConfig.lastSyncStatus : DEFAULT_CLOUD_CONFIG.lastSyncStatus
+            lastSyncStatus: rawEndpoint ? ((rawObj.cloudConfig && typeof rawObj.cloudConfig.lastSyncStatus === "string") ? rawObj.cloudConfig.lastSyncStatus : "local") : "local"
           }
         };
       }
@@ -2173,7 +2177,7 @@
           endpointUrl: "",
           apiKey: "",
           roomId: "frente-caixa-principal",
-          autoSync: true,
+          autoSync: false,
           lastSyncAt: "",
           lastSyncStatus: "local"
         };
@@ -2220,14 +2224,16 @@
         `);
 
         const readFormIntoConfig = () => {
+          const nextUrl = (document.getElementById("cloudEndpointUrl").value || "").trim().replace(/\/+$/, "");
+          const nextAuto = Boolean(document.getElementById("cloudAutoSync").checked);
           state.cloudConfig = {
             provider: document.getElementById("cloudProvider").value === "supabase" ? "supabase" : "firebase",
-            endpointUrl: (document.getElementById("cloudEndpointUrl").value || "").trim(),
+            endpointUrl: nextUrl,
             apiKey: (document.getElementById("cloudApiKey").value || "").trim(),
             roomId: ((document.getElementById("cloudRoomId").value || "").trim() || "frente-caixa-principal").slice(0, 60),
-            autoSync: Boolean(document.getElementById("cloudAutoSync").checked),
-            lastSyncAt: state.cloudConfig ? state.cloudConfig.lastSyncAt : "",
-            lastSyncStatus: state.cloudConfig ? state.cloudConfig.lastSyncStatus : "local"
+            autoSync: nextUrl ? nextAuto : false,
+            lastSyncAt: nextUrl ? (state.cloudConfig ? state.cloudConfig.lastSyncAt : "") : "",
+            lastSyncStatus: nextUrl ? (state.cloudConfig ? state.cloudConfig.lastSyncStatus : "local") : "local"
           };
           saveState();
           setupCloudAutoSync();
@@ -2237,7 +2243,9 @@
         document.getElementById("btnSaveCloudConfig").addEventListener("click", async () => {
           readFormIntoConfig();
           if (!state.cloudConfig.endpointUrl) {
+            state.cloudConfig.autoSync = false;
             state.cloudConfig.lastSyncStatus = "local";
+            state.cloudConfig.lastSyncAt = "";
             saveState();
             renderCloudBadge();
             closeModal();
@@ -2320,7 +2328,7 @@
           }
         }
         renderCloudBadge();
-        if (!isApplyingRemoteState && state.cloudConfig && state.cloudConfig.endpointUrl) {
+        if (!isApplyingRemoteState && state.cloudConfig && state.cloudConfig.endpointUrl && state.cloudConfig.autoSync) {
           pushToSharedCloud();
         }
       }
@@ -3996,7 +4004,7 @@
 
         try {
           setupCloudAutoSync();
-          if (state.cloudConfig && state.cloudConfig.endpointUrl) {
+          if (state.cloudConfig && state.cloudConfig.endpointUrl && state.cloudConfig.autoSync) {
             setTimeout(function () {
               try { pullFromSharedCloud(true); } catch (e) {}
             }, 350);
