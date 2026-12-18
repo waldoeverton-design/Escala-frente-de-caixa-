@@ -2,436 +2,4053 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Escala de Operadores (100% Local)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Escala de Operadores - Frente de Caixa (v64)</title>
+  <link rel="manifest" href="/Escala-frente-de-caixa-/manifest.json">
+  <meta name="theme-color" content="#2563eb">
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("/Escala-frente-de-caixa-/sw.js", {
+            scope: "/Escala-frente-de-caixa-/"
+          })
+          .catch((err) => console.error("Erro ao registrar Service Worker:", err));
+      });
+    }
+  </script>
   <style>
+    :root {
+      --bg: #eef2ff;
+      --bg-grad: radial-gradient(circle at 12% 10%, #dbeafe 0%, #eef2ff 42%, #f8fafc 100%);
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --indigo: #4f46e5;
+      --indigo-soft: #e0e7ff;
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --green-border: #4ade80;
+      --green-accent: #16a34a;
+      --blue-bg: #dbeafe;
+      --blue-text: #1d4ed8;
+      --blue-border: #60a5fa;
+      --blue-accent: #2563eb;
+      --red-bg: #fee2e2;
+      --red-text: #b91c1c;
+      --red-border: #f87171;
+      --red-accent: #dc2626;
+      --yellow-bg: #fef9c3;
+      --yellow-text: #a16207;
+      --yellow-border: #facc15;
+      --purple-bg: #f3e8ff;
+      --purple-text: #7e22ce;
+      --purple-border: #c084fc;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --elastic-ease: cubic-bezier(0.22, 1.48, 0.36, 1);
+    }
+
     * {
       box-sizing: border-box;
-    }
-
-    body {
       margin: 0;
-      padding: 20px;
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f4f6f9;
-      color: #1f2937;
+      padding: 0;
     }
 
-    .container {
-      max-width: 820px;
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-grad);
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: auto;
+      pointer-events: auto;
+    }
+
+    @keyframes elasticPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(6px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.01) translateY(-1px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes elasticSpringBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.04, 0.97); }
+      65% { transform: scale(0.99, 1.01); }
+      85% { transform: scale(1.01, 0.995); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes modalElasticIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.015) translateY(-1px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .elastic-bounce {
+      animation: elasticSpringBounce 0.42s var(--spring-ease);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 100%;
       margin: 0 auto;
+      padding: 14px 18px 96px;
+      position: relative;
+      z-index: 1;
     }
 
-    .cabecalho {
+    .top-bar {
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      animation: elasticPopIn 0.4s var(--elastic-ease) both;
+    }
+
+    .top-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .cabecalho h1 {
-      margin: 0 0 4px;
-      font-size: 24px;
-    }
-
-    .subtitulo {
-      margin: 0;
-      font-size: 13px;
-      color: #4b5563;
-    }
-
-    .aviso-salvo {
-      font-size: 12px;
-      background: #e5e7eb;
-      color: #111827;
-      padding: 6px 10px;
-      border-radius: 6px;
-    }
-
-    .controles {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 10px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      justify-content: space-between;
+      gap: 14px;
       margin-bottom: 16px;
     }
 
-    .campo-setor {
+    .brand-title {
       display: flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    select {
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      font-size: 14px;
-      background: #ffffff;
-    }
-
-    .botoes {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .btn {
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #111827;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      opacity: 0.92;
-    }
-
-    .btn.primario {
-      background: #2563eb;
-      border-color: #2563eb;
-      color: #ffffff;
-    }
-
-    .btn.secundario {
-      background: #f8fafc;
-    }
-
-    .btn.perigo {
-      background: #dc2626;
-      border-color: #dc2626;
-      color: #ffffff;
-    }
-
-    .lista {
-      display: flex;
-      flex-direction: column;
       gap: 10px;
-    }
-
-    .card {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 14px 16px;
-      display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
-    .op-nome {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .op-posto {
-      font-size: 13px;
-      color: #4b5563;
-    }
-
-    .acoes {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .brand-title h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #93c5fd;
+      transition: transform 0.25s var(--spring-ease);
+    }
+
+    .badge:hover {
+      transform: scale(1.04);
+    }
+
+    .badge-creator {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: #a5b4fc;
+    }
+
+    .badge-cloud {
+      background: #eef2ff;
+      color: #3730a3;
+      border-color: #a5b4fc;
+    }
+
+    .badge-cloud.online {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #4ade80;
+    }
+
+    .badge-cloud.syncing {
+      background: #fef9c3;
+      color: #a16207;
+      border-color: #facc15;
+    }
+
+    .badge-cloud.offline {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #f87171;
+    }
+
+    .badge-session {
+      background: #ecfeff;
+      color: #0e7490;
+      border-color: #67e8f9;
+    }
+
+    .badge-desktop {
+      background: #f1f5f9;
+      color: #1e293b;
+      border-color: #cbd5e1;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .top-actions button {
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.88rem;
+      pointer-events: auto;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: transform 0.28s var(--spring-ease), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    button:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: scale(0.95);
+      transition-duration: 0.08s;
+    }
+
+    button.btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    button.btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+    }
+
+    button.btn-green {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    button.btn-green:hover {
+      background: #bbf7d0;
+    }
+
+    button.btn-blue {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    button.btn-blue:hover {
+      background: #bfdbfe;
+    }
+
+    button.btn-red {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    button.btn-red:hover {
+      background: #fecaca;
+    }
+
+    button.active-filter {
+      outline: 2px solid var(--primary);
+      background: var(--primary-soft);
+      color: #1e40af;
+      border-color: #60a5fa;
+    }
+
+    .days-bar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .day-tab {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 3px;
+      color: #1e293b;
+    }
+
+    .day-tab:hover {
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+
+    .day-tab.active {
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      color: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .day-tab .day-sub {
+      font-size: 0.75rem;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    input[type="text"], input[type="password"], select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .ergo-alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid var(--yellow-border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .ergo-alert.visible {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      animation: elasticPopIn 0.45s var(--elastic-ease) both;
+    }
+
+    .section-card--auto {
+      padding: 10px 12px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .auto-card {
+      overflow: hidden;
+      min-height: 112px;
+      background: #0057ff;
+      color: #ffffff;
+      border: 2px solid #1e3a8a;
+      border-left: 6px solid #0f172a;
+      border-radius: 12px;
+      padding: 20px 18px;
+      display: grid;
+      grid-template-columns: minmax(220px, 1.3fr) minmax(240px, 1.2fr) auto;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 10px 22px rgba(0, 87, 255, 0.32);
+    }
+
+    .auto-card.status-ativo {
+      background: #00b140 !important;
+      color: #ffffff !important;
+      border: 2px solid #065f46 !important;
+      border-left: 6px solid #022c22 !important;
+      box-shadow: 0 10px 22px rgba(0, 177, 64, 0.36);
+    }
+
+    .auto-card.status-intervalo {
+      background: #0057ff !important;
+      color: #ffffff !important;
+      border: 2px solid #1e3a8a !important;
+      border-left: 6px solid #0f172a !important;
+      box-shadow: 0 10px 22px rgba(0, 87, 255, 0.36);
+    }
+
+    .auto-card.status-fechado,
+    .auto-card.status-saida {
+      background: #ff002b !important;
+      color: #ffffff !important;
+      border: 2px solid #881337 !important;
+      border-left: 6px solid #4c0519 !important;
+      box-shadow: 0 10px 22px rgba(255, 0, 43, 0.38);
+    }
+
+    .auto-card select {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #0f172a;
+      font-weight: 700;
+    }
+
+    .registers-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 1260px) {
+      .registers-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .registers-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .registers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .register-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #94a3b8;
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      opacity: 1;
+      transition: transform 0.28s var(--spring-ease), box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+
+    .quick-op-picker {
+      display: none;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 4px;
+      padding: 6px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+    }
+
+    .quick-op-picker.open {
+      display: flex;
+    }
+
+    .op-search-input {
+      width: 100%;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid #93c5fd;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .op-search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .op-chip-btn {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+
+    .op-chip-btn:hover {
+      background: #dbeafe;
+    }
+
+    .register-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.09);
+    }
+
+    .register-card.status-ativo {
+      background: #00b140;
+      color: #ffffff;
+      border: 2px solid #065f46;
+      border-top: 6px solid #022c22;
+      box-shadow: 0 10px 22px rgba(0, 177, 64, 0.34);
+    }
+
+    .register-card.status-intervalo {
+      background: #0057ff;
+      color: #ffffff;
+      border: 2px solid #1e3a8a;
+      border-top: 6px solid #172554;
+      box-shadow: 0 10px 22px rgba(0, 87, 255, 0.34);
+    }
+
+    .register-card.status-fechado,
+    .register-card.status-saida {
+      background: #ff002b;
+      color: #ffffff;
+      border: 2px solid #881337;
+      border-top: 6px solid #4c0519;
+      box-shadow: 0 10px 22px rgba(255, 0, 43, 0.36);
+    }
+
+    .register-card.status-saida-temp,
+    .auto-card.status-saida-temp {
+      background: #f97316 !important;
+      color: #ffffff !important;
+      border: 2px solid #7c2d12 !important;
+      border-top: 6px solid #431407 !important;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.44);
+    }
+
+    .register-card.status-saida-temp .register-num {
+      color: #ffffff;
+    }
+
+    .register-card.status-saida-temp .operator-slot,
+    .register-card.status-saida-temp select {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #0f172a;
+    }
+
+    .operator-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+      font-weight: 900;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+    }
+
+    .register-card.status-ativo .register-num,
+    .register-card.status-intervalo .register-num,
+    .register-card.status-fechado .register-num,
+    .register-card.status-saida .register-num {
+      color: #ffffff;
+    }
+
+    .register-card.status-ativo .operator-slot,
+    .register-card.status-intervalo .operator-slot,
+    .register-card.status-fechado .operator-slot,
+    .register-card.status-saida .operator-slot,
+    .register-card.status-ativo select,
+    .register-card.status-intervalo select,
+    .register-card.status-fechado select,
+    .register-card.status-saida select {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #0f172a;
+    }
+
+    .register-card.has-occurrence {
+      background: #7e00ff !important;
+      color: #ffffff;
+      border: 2px solid #3b0764 !important;
+      border-top: 6px solid #1e0038 !important;
+      box-shadow: 0 10px 24px rgba(126, 0, 255, 0.46);
+    }
+
+    .register-card.occ-outro-setor {
+      background: #ff5500 !important;
+      color: #ffffff;
+      border: 2px solid #7c2d12 !important;
+      border-top: 6px solid #431407 !important;
+      box-shadow: 0 10px 24px rgba(255, 85, 0, 0.48);
+    }
+
+    .register-card.occ-medico {
+      background: #ff002b !important;
+      color: #ffffff;
+      border: 2px solid #7f1d1d !important;
+      border-top: 6px solid #450a0a !important;
+      box-shadow: 0 10px 24px rgba(255, 0, 43, 0.48);
+    }
+
+    .register-card.occ-banco-horas {
+      background: #0057ff !important;
+      color: #ffffff;
+      border: 2px solid #1e3a8a !important;
+      border-top: 6px solid #0f172a !important;
+      box-shadow: 0 10px 24px rgba(0, 87, 255, 0.48);
+    }
+
+    .register-card.occ-devolucao {
+      background: #ffd000 !important;
+      color: #000000;
+      border: 2px solid #713f12 !important;
+      border-top: 6px solid #422006 !important;
+      box-shadow: 0 10px 24px rgba(255, 208, 0, 0.50);
+    }
+
+    .register-card.has-occurrence .register-num {
+      color: inherit;
+    }
+
+    .register-card.has-occurrence .operator-slot,
+    .register-card.has-occurrence select {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #0f172a;
+    }
+
+    .tag-occ-badge {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #1e0038;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+    }
+
+    .occ-outro-setor .tag-occ-badge {
+      background: #431407;
+      color: #ffffff;
+    }
+
+    .occ-medico .tag-occ-badge {
+      background: #450a0a;
+      color: #ffffff;
+    }
+
+    .occ-banco-horas .tag-occ-badge {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .occ-devolucao .tag-occ-badge {
+      background: #000000;
+      color: #ffd000;
+    }
+
+    .auto-card.has-occurrence {
+      border-width: 2px;
+      border-left-width: 6px;
+      color: #ffffff;
+    }
+
+    .auto-card.occ-outro-setor {
+      background: #ff5500 !important;
+      border-color: #7c2d12 !important;
+    }
+
+    .auto-card.occ-medico {
+      background: #ff002b !important;
+      border-color: #7f1d1d !important;
+    }
+
+    .auto-card.occ-banco-horas {
+      background: #0057ff !important;
+      border-color: #1e3a8a !important;
+    }
+
+    .auto-card.occ-devolucao {
+      background: #ffd000 !important;
+      border-color: #713f12 !important;
+      color: #000000;
+    }
+
+    .auto-card.has-occurrence select {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .register-card.ergo-warning {
+      box-shadow: 0 0 0 2px #facc15;
+    }
+
+    .register-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .register-num {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #0f172a;
+    }
+
+    .tag-parity {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .tag-ergo {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid var(--yellow-border);
+    }
+
+    .occ-summary-bar {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f3e8ff;
+      border: 1px solid #c084fc;
+      color: #3b0764;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .occ-summary-bar.visible {
+      display: block;
+    }
+
+    .occ-summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .occ-summary-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11px;
+      background: #ffffff;
+      color: #1e0038;
+      border: 1px solid #9333ea;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .occ-time-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .occ-time-input {
+      width: auto;
+      padding: 2px 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid #0f172a;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .lunch-time-input {
+      width: 96px;
+      padding: 3px 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .status-actions button {
+      padding: 6px 5px;
+      font-size: 0.76rem;
+      justify-content: center;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-top: 2px solid #bfdbfe;
+      padding: 10px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 30;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .counters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
     }
 
-    .badge.ativo {
-      background: #dcfce7;
-      color: #166534;
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.25s var(--spring-ease), box-shadow 0.18s ease;
     }
 
-    .badge.fechado {
+    .counter-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .counter-pill.active-pill {
+      outline: 2px solid #0f172a;
+    }
+
+    .pill-ativos {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: var(--green-border);
+    }
+
+    .pill-intervalo {
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border-color: var(--blue-border);
+    }
+
+    .pill-fechado {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: var(--red-border);
+    }
+
+    .pill-ocorrencia {
+      background: var(--purple-bg);
+      color: var(--purple-text);
+      border-color: var(--purple-border);
+    }
+
+    .pill-occ-outro {
+      background: #ffedd5;
+      color: #9a3412;
+      border-color: #fb923c;
+    }
+
+    .pill-occ-medico {
       background: #fee2e2;
       color: #991b1b;
+      border-color: #f87171;
     }
 
-    .vazio {
-      background: #ffffff;
+    .pill-occ-banco {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: #60a5fa;
+    }
+
+    .pill-occ-devolucao {
+      background: #fef9c3;
+      color: #854d0e;
+      border-color: #facc15;
+    }
+
+    .counter-val {
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.32s var(--spring-ease);
+      display: inline-block;
+    }
+
+    .counter-val.bump {
+      transform: scale(1.28);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
       padding: 20px;
+      z-index: 60;
+      overflow-y: auto;
+      pointer-events: none;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid #bfdbfe;
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 54px rgba(15, 23, 42, 0.28);
+      position: relative;
+      z-index: 61;
+      pointer-events: auto;
+      opacity: 1;
+    }
+
+    .modal-backdrop.open .modal-card {
+      animation: modalElasticIn 0.36s var(--elastic-ease) both;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .team-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
       border-radius: 10px;
-      text-align: center;
-      color: #6b7280;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      font-size: 0.86rem;
+    }
+
+    .error-text {
+      color: var(--red-text);
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .notice-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--yellow-bg);
+      color: var(--yellow-text);
+      border: 1px solid var(--yellow-border);
+      font-size: 0.83rem;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .notice-banner.visible {
+      display: flex;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .print-sheet {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: 10px 12px 124px;
+      }
+
+      .top-bar {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .brand-title h1 {
+        font-size: 1.12rem;
+      }
+
+      .top-actions {
+        width: 100%;
+        gap: 6px;
+      }
+
+      .top-actions button {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+
+      .days-bar {
+        display: flex;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        padding-bottom: 4px;
+        gap: 8px;
+      }
+
+      .day-tab {
+        flex: 0 0 112px;
+        padding: 9px 8px;
+        font-size: 0.8rem;
+      }
+
+      .auto-card {
+        overflow: hidden;
+        min-height: 104px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 16px 14px;
+      }
+
+      .section-card {
+        padding: 14px;
+        border-radius: 14px;
+      }
+
+      .section-card--auto {
+        padding: 8px 10px;
+      }
+
+      .bottom-bar {
+        padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+        gap: 8px;
+      }
+
+      .counters {
+        width: 100%;
+        gap: 6px;
+        font-size: 0.76rem;
+      }
+
+      .counter-pill {
+        padding: 4px 8px;
+      }
+
+      .modal-backdrop {
+        padding: 12px;
+        align-items: center;
+      }
+
+      .modal-card {
+        max-height: 90vh;
+        padding: 16px;
+        border-radius: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .registers-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+      }
+
+      .status-actions button {
+        padding: 8px 4px;
+        font-size: 0.74rem;
+      }
+    }
+
+    button, select, input, .day-tab, .register-card, .auto-card {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(37, 99, 235, 0.16);
+    }
+
+    @media print {
+      body > *:not(.print-sheet) {
+        display: none !important;
+      }
+
+      .print-sheet {
+        display: block !important;
+        background: #ffffff;
+        color: #000000;
+        padding: 12px;
+        font-size: 11pt;
+      }
+
+      .print-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1.5px solid #000000;
+      }
+
+      .print-line-box {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .print-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .print-value-line {
+        min-height: 20px;
+        border-bottom: 1px solid #334155;
+        padding-bottom: 2px;
+        font-size: 0.92rem;
+      }
+
+      .print-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+
+      .print-table th, .print-table td {
+        border: 1px solid #475569;
+        padding: 6px 8px;
+        text-align: left;
+        font-size: 0.85rem;
+      }
+
+      .print-table th {
+        background: #f1f5f9;
+      }
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="cabecalho">
-      <div>
-        <h1>Controle de Escala</h1>
-        <p class="subtitulo">Modo local automático via <code>localStorage</code> (sem nuvem)</p>
+  <div class="app-shell" id="appRoot">
+    <div class="notice-banner" id="storageNotice">
+      <span id="storageNoticeText">Armazenamento local indisponível ou bloqueado neste modo; a escala funciona em memória nesta aba.</span>
+      <button type="button" id="btnResetStateSafe">Resetar Estado</button>
+    </div>
+
+    <header class="top-bar" id="topBar">
+      <div class="top-row">
+        <div class="brand-title">
+          <h1>Escala de Operadores · Frente de Caixa</h1>
+          <span class="badge badge-desktop">Modo Computador</span>
+          <span class="badge">Caixas 05–22 + Autoatendimento</span>
+          <span class="badge badge-creator">Criada por Waldo</span>
+          <span class="badge badge-session" id="sessionBadge">Acesso pendente de login</span>
+          <span class="badge badge-cloud" id="cloudBadge">Banco: Local apenas</span>
+        </div>
+        <div class="top-actions">
+          <button type="button" id="btnOpeningScale">Escala de Abertura</button>
+          <button type="button" class="btn-green" id="btnAutoScale">Escala Automática</button>
+          <button type="button" id="btnOpenOperatorsModal">Cadastrar Operadores</button>
+          <button type="button" id="btnTeamModal">Equipe</button>
+          <button type="button" id="btnCloudModal">Banco Nuvem</button>
+          <button type="button" id="btnMonthlyReportModal">Relatório / Dia</button>
+          <button type="button" id="btnAuditModal">Auditoria</button>
+          <button type="button" id="btnExportCsv">CSV</button>
+          <button type="button" class="btn-primary" id="btnPrintSheet">Imprimir</button>
+          <button type="button" id="btnAuthAction">Entrar / Trocar</button>
+        </div>
       </div>
-      <div id="avisoSalvo" class="aviso-salvo">Pronto para salvar localmente.</div>
+
+      <div class="days-bar" id="daysBar"></div>
+
+      <div class="controls-row">
+        <div class="filter-group" id="filterGroup">
+          <button type="button" data-filter="todos" class="active-filter">Todos</button>
+          <button type="button" data-filter="ativo">Ativos</button>
+          <button type="button" data-filter="intervalo">Intervalo (X)</button>
+          <button type="button" data-filter="fechado">Fechado</button>
+          <button type="button" data-filter="ocorrencia">Ocorrências</button>
+          <button type="button" data-filter="ergo">Exceção Ergonômica</button>
+        </div>
+        <div class="filter-group">
+          <button type="button" id="btnCopyPrevDay">Copiar Dia Anterior</button>
+          <button type="button" class="btn-red" id="btnClearDay">Limpar Dia</button>
+        </div>
+      </div>
     </header>
 
-    <section class="controles">
-      <div class="campo-setor">
-        <label for="setorSelect"><strong>Setor:</strong></label>
-        <select id="setorSelect">
-          <option value="frente_caixa">Frente de Caixa</option>
-          <option value="deposito">Depósito</option>
-          <option value="hortifruti">Hortifrúti</option>
-        </select>
-      </div>
-
-      <div class="botoes">
-        <button type="button" class="btn primario" id="btnAdd">+ Operador</button>
-        <button type="button" class="btn secundario" id="btnResetSetor">Restaurar Padrão do Setor</button>
-        <button type="button" class="btn perigo" id="btnLimparTudo">Limpar Dados Locais</button>
-      </div>
+    <section class="section-card section-card--auto">
+      <div class="auto-card" id="autoCardContainer"></div>
     </section>
 
-    <section id="listaOperadores" class="lista"></section>
-  </main>
+    <section class="section-card">
+      <div class="section-header">
+        <h2 id="registersSectionTitle">Caixas 05 ao 22</h2>
+        <span class="badge" id="daySummaryBadge">Domingo</span>
+      </div>
+      <div class="occ-summary-bar" id="occSummaryBar"></div>
+      <div class="ergo-alert" id="ergoAlert" style="margin-top:0;margin-bottom:12px;">
+        <span id="ergoAlertText"></span>
+        <button type="button" class="btn-green" id="btnForceErgo">Confirmar Exceção Ergonômica</button>
+      </div>
+      <div class="registers-grid" id="registersGrid"></div>
+    </section>
+  </div>
+
+  <footer class="bottom-bar" id="bottomBar">
+    <div class="counters">
+      <span class="counter-pill pill-ativos" data-pill-filter="ativo" title="Filtrar Ativos">Ativos: <span class="counter-val" id="countAtivos">0</span></span>
+      <span class="counter-pill pill-intervalo" data-pill-filter="intervalo" title="Filtrar Intervalo (X)">Intervalo (X): <span class="counter-val" id="countIntervalo">0</span></span>
+      <span class="counter-pill pill-fechado" data-pill-filter="fechado" title="Filtrar Fechados">Fechado: <span class="counter-val" id="countFechado">0</span></span>
+      <span class="counter-pill pill-ocorrencia" data-pill-filter="ocorrencia" title="Filtrar Todas as Ocorrências">Ocorrências: <span class="counter-val" id="countOcorrencias">0</span></span>
+      <span class="counter-pill pill-occ-outro" data-pill-filter="occ_outro" title="Filtrar Outro Setor">Outro Setor: <span class="counter-val" id="countOccOutro">0</span></span>
+      <span class="counter-pill pill-occ-medico" data-pill-filter="occ_medico" title="Filtrar Médico">Médico: <span class="counter-val" id="countOccMedico">0</span></span>
+      <span class="counter-pill pill-occ-banco" data-pill-filter="occ_banco" title="Filtrar Banco de Horas">Banco de Horas: <span class="counter-val" id="countOccBanco">0</span></span>
+      <span class="counter-pill pill-occ-devolucao" data-pill-filter="occ_devolucao" title="Filtrar Devolução">Devolução: <span class="counter-val" id="countOccDevolucao">0</span></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btnQuickPrint">Folha de Impressão</button>
+    </div>
+  </footer>
+
+  <div class="print-sheet" id="printSheet">
+    <div class="print-meta">
+      <div class="print-line-box">
+        <span class="print-label">Empresa</span>
+        <div class="print-value-line" id="printEmpresaVal"></div>
+      </div>
+      <div class="print-line-box">
+        <span class="print-label">Loja</span>
+        <div class="print-value-line" id="printLojaVal"></div>
+      </div>
+      <div class="print-line-box">
+        <span class="print-label">Nome do Fiscal</span>
+        <div class="print-value-line" id="printFiscalVal"></div>
+      </div>
+    </div>
+    <h2 id="printDayTitle">Escala · Caixas 05 ao 22</h2>
+    <table class="print-table">
+      <thead>
+        <tr>
+          <th>Caixa</th>
+          <th>Operador Atual</th>
+          <th>Operadores do Dia no Caixa</th>
+          <th>Refeição</th>
+          <th>Status</th>
+          <th>Ocorrências / Exceção Ergonômica</th>
+        </tr>
+      </thead>
+      <tbody id="printTableBody"></tbody>
+    </table>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Acesso</h3>
+        <button type="button" id="btnCloseModal">Fechar</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
   <script>
-    const STORAGE_KEY_ESCALA = "escala_operadores_local_v1";
-    const STORAGE_KEY_SETOR = "escala_setor_atual_local_v1";
+    (function () {
+      const STORAGE_KEY = "escala_frente_caixa_v10_desktop";
+      const DAYS = [
+        { key: "dom", label: "Dom", full: "Domingo" },
+        { key: "seg", label: "Seg", full: "Segunda-feira" },
+        { key: "ter", label: "Ter", full: "Terça-feira" },
+        { key: "qua", label: "Qua", full: "Quarta-feira" },
+        { key: "qui", label: "Qui", full: "Quinta-feira" },
+        { key: "sex", label: "Sex", full: "Sexta-feira" },
+        { key: "sab", label: "Sáb", full: "Sábado" }
+      ];
+      const REGISTERS = Array.from({ length: 18 }, (_, i) => String(i + 5).padStart(2, "0"));
+      const ALL_POSTS = ["AA-01", ...REGISTERS];
 
-    const DADOS_INICIAIS = {
-      frente_caixa: [
-        { id: "op-1", nome: "Operador 01", caixa: "01", status: "ativo" },
-        { id: "op-2", nome: "Operador 02", caixa: "02", status: "ativo" },
-        { id: "op-3", nome: "Operador 03", caixa: "03", status: "fechado" }
-      ],
-      deposito: [
-        { id: "op-4", nome: "Operador 04", caixa: "-", status: "ativo" },
-        { id: "op-5", nome: "Operador 05", caixa: "-", status: "ativo" }
-      ],
-      hortifruti: [
-        { id: "op-6", nome: "Operador 06", caixa: "-", status: "ativo" }
-      ]
-    };
+      const DEFAULT_OPERATORS = [
+        "Alessandra",
+        "Alexandra",
+        "Ana Paula",
+        "Arinete",
+        "Chisliane",
+        "Cristina",
+        "Danielle",
+        "Delzenir",
+        "Diego",
+        "Edivânia",
+        "Erineuda",
+        "Francivaldo",
+        "Gabriele",
+        "Gerlene",
+        "Gleice",
+        "Gleidiane",
+        "Graziane",
+        "Hellen",
+        "Janaína",
+        "Jeciane",
+        "Jessiane",
+        "João",
+        "John",
+        "Juciane",
+        "Junior",
+        "Kerllen",
+        "Larissa",
+        "Leane",
+        "Leiriane",
+        "Leticia",
+        "Liliane",
+        "Luana Kelly",
+        "Luana Vitória",
+        "Lucia",
+        "Marcia",
+        "Marcilia",
+        "Maria José",
+        "Mary",
+        "Mikaele",
+        "Miquéias",
+        "Mirele",
+        "Nicole",
+        "Rafael",
+        "Rayna",
+        "Ronaldo",
+        "Samila",
+        "Sandra",
+        "Sara",
+        "Sayonara",
+        "Silvânia",
+        "Silveria",
+        "Sofia",
+        "Sthefane",
+        "Suyane",
+        "Thamires",
+        "Thyanne",
+        "Valéria",
+        "Vanessa",
+        "Vânia",
+        "Vitoria",
+        "Yasmim",
+        "Yasmim Umana"
+      ].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
-    function clonar(valor) {
-      return JSON.parse(JSON.stringify(valor));
-    }
+      function formatPostLabel(post) {
+        return post === "AA-01" ? "Autoatendimento" : post;
+      }
 
-    function carregarEscala() {
-      try {
-        const bruto = localStorage.getItem(STORAGE_KEY_ESCALA);
-        if (!bruto) {
-          return clonar(DADOS_INICIAIS);
+      function formatOccurrenceAndErgoText(slot, dayKey, post, customAuditArr) {
+        if (!slot) return "";
+        const parts = [];
+        if (slot.occurrence) {
+          parts.push(`${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}`);
         }
-        const dados = JSON.parse(bruto);
-        if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
-          return clonar(DADOS_INICIAIS);
+        if (slot.ergoException) {
+          parts.push("Exceção Ergonômica");
         }
-        return dados;
-      } catch (erro) {
-        console.error("Falha ao ler escala do localStorage:", erro);
-        return clonar(DADOS_INICIAIS);
-      }
-    }
-
-    function carregarSetorInicial(escalaObj) {
-      const salvo = localStorage.getItem(STORAGE_KEY_SETOR);
-      if (salvo && Object.prototype.hasOwnProperty.call(escalaObj, salvo)) {
-        return salvo;
-      }
-      const primeiraChave = Object.keys(escalaObj)[0];
-      return primeiraChave || "frente_caixa";
-    }
-
-    let estadoEscala = carregarEscala();
-    let setorAtual = carregarSetorInicial(estadoEscala);
-
-    function atualizarAviso(texto) {
-      const el = document.getElementById("avisoSalvo");
-      if (el) {
-        el.textContent = texto;
-      }
-    }
-
-    function salvarTudoLocalmente() {
-      try {
-        localStorage.setItem(STORAGE_KEY_ESCALA, JSON.stringify(estadoEscala));
-        localStorage.setItem(STORAGE_KEY_SETOR, setorAtual);
-        const hora = new Date().toLocaleTimeString("pt-BR");
-        atualizarAviso(`Salvo localmente às ${hora}`);
-      } catch (erro) {
-        console.error("Falha ao salvar no localStorage:", erro);
-        atualizarAviso("Erro ao salvar no navegador");
-      }
-    }
-
-    function alternarStatusOperador(idOperador) {
-      const lista = estadoEscala[setorAtual] || [];
-      const operador = lista.find((item) => item.id === idOperador);
-      if (!operador) return;
-
-      operador.status = operador.status === "ativo" ? "fechado" : "ativo";
-      salvarTudoLocalmente();
-      renderizar();
-    }
-
-    function editarPostoOperador(idOperador) {
-      const lista = estadoEscala[setorAtual] || [];
-      const operador = lista.find((item) => item.id === idOperador);
-      if (!operador) return;
-
-      const novoValor = prompt(`Informe o caixa ou posto para ${operador.nome}:`, operador.caixa);
-      if (novoValor === null) return;
-
-      operador.caixa = novoValor.trim() || "-";
-      salvarTudoLocalmente();
-      renderizar();
-    }
-
-    function adicionarOperador() {
-      const nomeInput = prompt("Nome do operador:");
-      if (!nomeInput || !nomeInput.trim()) return;
-
-      const postoInput = prompt("Caixa ou posto (opcional):", "-") || "-";
-
-      if (!Array.isArray(estadoEscala[setorAtual])) {
-        estadoEscala[setorAtual] = [];
+        if (dayKey && post) {
+          const dayObj = DAYS.find((d) => d.key === dayKey);
+          const dayLabel = dayObj ? dayObj.label : dayKey;
+          const postLabel = formatPostLabel(post);
+          const auditSource = Array.isArray(customAuditArr) ? customAuditArr : (state.auditLog || []);
+          auditSource.slice().reverse().forEach((entry) => {
+            if (!entry || !entry.action || entry.day !== dayLabel) return;
+            const m = entry.action.match(/^Posto ([^:]+):\s*(.+)$/);
+            if (m && m[1].trim() === postLabel) {
+              const detail = m[2].trim();
+              if (/ocorr[eê]ncia/i.test(detail) || /exce[cç][aã]o ergon[oô]mica/i.test(detail)) {
+                if (!parts.some((p) => p.toLowerCase() === detail.toLowerCase())) {
+                  parts.push(detail);
+                }
+              }
+            }
+          });
+        }
+        return parts.join(" · ");
       }
 
-      estadoEscala[setorAtual].push({
-        id: `op-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
-        nome: nomeInput.trim(),
-        caixa: postoInput.trim() || "-",
-        status: "ativo"
-      });
-
-      salvarTudoLocalmente();
-      renderizar();
-    }
-
-    function escaparTexto(texto) {
-      return String(texto)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#39;");
-    }
-
-    function renderizar() {
-      const select = document.getElementById("setorSelect");
-      const container = document.getElementById("listaOperadores");
-
-      if (!Array.isArray(estadoEscala[setorAtual])) {
-        estadoEscala[setorAtual] = [];
+      function escapeJsSingle(str) {
+        return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      }
+      function escapeHtmlAttr(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
 
-      if (select) {
-        select.value = setorAtual;
+      function normalizeKey(str) {
+        return (str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim()
+          .toLowerCase();
       }
 
-      const operadores = estadoEscala[setorAtual];
-
-      if (!operadores.length) {
-        container.innerHTML = `<div class="vazio">Nenhum operador cadastrado neste setor.</div>`;
-        return;
+      function maskLiveTimeHHMM(raw) {
+        let digits = String(raw || "").replace(/\D/g, "").slice(0, 4);
+        if (!digits) return "";
+        if (digits.length === 1 && Number(digits) > 2) {
+          digits = "0" + digits;
+        }
+        if (digits.length <= 2) {
+          return digits;
+        }
+        const hhRaw = digits.slice(0, 2);
+        const mmRaw = digits.slice(2);
+        const hhNum = Math.min(23, Number(hhRaw));
+        const hhStr = hhRaw.length === 2 && Number(hhRaw) > 23 ? String(hhNum).padStart(2, "0") : hhRaw;
+        return `${hhStr}:${mmRaw}`;
       }
 
-      container.innerHTML = operadores
-        .map((op) => {
-          const statusSeguro = op.status === "fechado" ? "fechado" : "ativo";
-          const proximoLabel = statusSeguro === "ativo" ? "Marcar como Fechado" : "Marcar como Ativo";
+      function finalizeTimeHHMM(raw) {
+        const digits = String(raw || "").replace(/\D/g, "");
+        if (!digits) return "";
+        if (digits.length <= 2) {
+          const hh = Math.min(23, Number(digits.padStart(2, "0").slice(0, 2)));
+          return `${String(hh).padStart(2, "0")}:00`;
+        }
+        const padded = digits.padEnd(4, "0").slice(0, 4);
+        const hh = Math.min(23, Number(padded.slice(0, 2)));
+        const mm = Math.min(59, Number(padded.slice(2, 4)));
+        return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+      }
 
-          return `
-            <article class="card">
-              <div>
-                <div class="op-nome">${escaparTexto(op.nome)}</div>
-                <div class="op-posto">Caixa/Posto: ${escaparTexto(op.caixa)}</div>
+      window.maskLiveTimeHHMM = maskLiveTimeHHMM;
+      window.finalizeTimeHHMM = finalizeTimeHHMM;
+
+      function firstNameLogin(name) {
+        const clean = normalizeKey(name).replace(/[^a-z0-9\s]/g, " ").trim();
+        const parts = clean.split(/\s+/).filter(Boolean);
+        return parts.length ? parts[0] : "";
+      }
+
+      function isCreatorEntry(entryOrName) {
+        const raw = typeof entryOrName === "string"
+          ? entryOrName
+          : ((entryOrName && (entryOrName.login || entryOrName.name)) || "");
+        return normalizeKey(raw) === "waldo";
+      }
+
+      function firstThreePass(name) {
+        const base = firstNameLogin(name).replace(/[^a-z]/g, "");
+        return base.slice(0, 3);
+      }
+
+      function buildStaffEntry(name, role, roleLabel) {
+        const login = firstNameLogin(name);
+        const pass = firstThreePass(name);
+        return {
+          id: `${login}_${role}`,
+          name: name.trim(),
+          role,
+          roleLabel,
+          login,
+          pass
+        };
+      }
+
+      const DEFAULT_STAFF = [
+        buildStaffEntry("Waldo", "admin", "Administrador"),
+        buildStaffEntry("Lais", "chefe", "Chefe Frente de Caixa"),
+        buildStaffEntry("Gleidiane", "fiscal", "Fiscal"),
+        buildStaffEntry("Thamires", "fiscal", "Fiscal"),
+        buildStaffEntry("Juciane", "fiscal", "Fiscal"),
+        buildStaffEntry("Sayorana", "fiscal", "Fiscal"),
+        buildStaffEntry("Sayonara", "fiscal", "Fiscal"),
+        buildStaffEntry("Jessiane", "fiscal", "Fiscal"),
+        buildStaffEntry("Jeciane", "fiscal", "Fiscal"),
+        buildStaffEntry("Francivaldo", "fiscal", "Fiscal"),
+        buildStaffEntry("Roni", "fiscal", "Fiscal"),
+        buildStaffEntry("Janaina", "fiscal", "Fiscal"),
+        buildStaffEntry("Janaína", "fiscal", "Fiscal"),
+        buildStaffEntry("Arinete", "fiscal", "Fiscal")
+      ];
+
+      let storageAvailable = true;
+      const memoryStorageFallback = {};
+
+      function safeStorageGet(key) {
+        try {
+          if (storageAvailable && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) {}
+        return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key)
+          ? memoryStorageFallback[key]
+          : null;
+      }
+
+      function safeStorageSet(key, val) {
+        memoryStorageFallback[key] = String(val);
+        try {
+          if (storageAvailable && window.localStorage) {
+            window.localStorage.setItem(key, String(val));
+            return true;
+          }
+        } catch (e) {
+          storageAvailable = false;
+        }
+        return false;
+      }
+
+      function safeStorageRemove(key) {
+        try {
+          delete memoryStorageFallback[key];
+        } catch (e) {}
+        try {
+          if (storageAvailable && window.localStorage) {
+            window.localStorage.removeItem(key);
+          }
+        } catch (e) {}
+      }
+
+      function isStorageUsable() {
+        try {
+          if (!window.localStorage) return false;
+          const testKey = "__escala_test__";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      storageAvailable = isStorageUsable();
+
+      function createEmptyDay() {
+        const posts = {};
+        ALL_POSTS.forEach((p) => {
+          posts[p] = {
+            operator: "",
+            lastOperator: "",
+            operatorHistory: [],
+            status: "fechado",
+            occurrence: "",
+            occurrenceTime: "",
+            lunchTime: "",
+            ergoException: false
+          };
+        });
+        return posts;
+      }
+
+      const DEFAULT_CLOUD_CONFIG = {
+        provider: "firebase",
+        endpointUrl: "https://escala-frente-de-caixa-default-rtdb.firebaseio.com",
+        apiKey: "",
+        roomId: "frente-caixa-principal",
+        autoSync: true,
+        lastSyncAt: "",
+        lastSyncStatus: "local"
+      };
+
+      function createInitialState() {
+        const schedule = {};
+        DAYS.forEach((d) => {
+          schedule[d.key] = createEmptyDay();
+        });
+        return {
+          currentDay: "dom",
+          filter: "todos",
+          staff: DEFAULT_STAFF.map((s) => ({ ...s })),
+          operators: [...DEFAULT_OPERATORS],
+          currentUser: null,
+          schedule,
+          auditLog: [],
+          monthlyReports: {},
+          printMeta: { empresa: "", loja: "", fiscal: "" },
+          cloudConfig: { ...DEFAULT_CLOUD_CONFIG }
+        };
+      }
+
+      function appendOperatorToHistory(slot, opName) {
+        if (!slot) return;
+        const clean = String(opName || "").trim().slice(0, 80);
+        if (!clean) return;
+        if (!Array.isArray(slot.operatorHistory)) slot.operatorHistory = [];
+        const lastItem = slot.operatorHistory.length ? slot.operatorHistory[slot.operatorHistory.length - 1] : "";
+        if (normalizeKey(lastItem) !== normalizeKey(clean)) {
+          slot.operatorHistory.push(clean);
+        }
+      }
+
+      function sanitizeState(rawObj) {
+        const base = createInitialState();
+        if (!rawObj || typeof rawObj !== "object") return base;
+
+        const validDay = DAYS.some((d) => d.key === rawObj.currentDay) ? rawObj.currentDay : "dom";
+        const validFilters = [
+          "todos", "ativo", "intervalo", "fechado", "saida",
+          "ocorrencia", "occ_outro", "occ_medico", "occ_banco", "occ_devolucao", "ergo"
+        ];
+        let validFilter = validFilters.includes(rawObj.filter) ? rawObj.filter : "todos";
+        if (validFilter === "saida") validFilter = "fechado";
+
+        const mergedStaff = DEFAULT_STAFF.map((s) => ({ ...s }));
+        if (Array.isArray(rawObj.staff)) {
+          rawObj.staff.forEach((item) => {
+            if (item && (typeof item.name === "string" || typeof item.login === "string")) {
+              const displayName = String(item.name || item.login).trim();
+              const computedLogin = firstNameLogin(displayName) || normalizeKey(item.login);
+              const computedPass = firstThreePass(displayName) || normalizeKey(item.login).slice(0, 3);
+              if (computedLogin && !mergedStaff.some((s) => normalizeKey(s.login) === computedLogin)) {
+                const role = item.role === "chefe" ? "chefe" : "fiscal";
+                mergedStaff.push({
+                  id: item.id || `${computedLogin}_${Date.now()}`,
+                  name: displayName,
+                  role,
+                  roleLabel: role === "chefe" ? "Chefe Frente de Caixa" : "Fiscal",
+                  login: computedLogin,
+                  pass: computedPass
+                });
+              }
+            }
+          });
+        }
+
+        const mergedSchedule = {};
+        DAYS.forEach((d) => {
+          mergedSchedule[d.key] = createEmptyDay();
+          const srcDay = rawObj.schedule && rawObj.schedule[d.key];
+          if (srcDay && typeof srcDay === "object") {
+            ALL_POSTS.forEach((p) => {
+              const srcSlot = srcDay[p];
+              if (srcSlot && typeof srcSlot === "object") {
+                let st = ["livre", "ativo", "intervalo", "fechado", "saida", "saida_temporaria"].includes(srcSlot.status) ? srcSlot.status : "fechado";
+                if (st === "saida" || st === "livre") st = "fechado";
+                let occ = typeof srcSlot.occurrence === "string" ? srcSlot.occurrence : "";
+                if (occ === "Hospital") occ = "Médico";
+                if (!["", "Outro Setor", "Médico", "Banco de Horas", "Devolução"].includes(occ)) occ = "";
+                const cleanOp = typeof srcSlot.operator === "string" ? srcSlot.operator.slice(0, 80) : "";
+                const cleanLastOp = typeof srcSlot.lastOperator === "string" ? srcSlot.lastOperator.slice(0, 80) : "";
+                const historyArr = Array.isArray(srcSlot.operatorHistory)
+                  ? srcSlot.operatorHistory.map((h) => String(h || "").trim().slice(0, 80)).filter(Boolean)
+                  : [];
+                const sanitizedSlot = {
+                  operator: cleanOp,
+                  lastOperator: cleanLastOp || cleanOp,
+                  operatorHistory: historyArr,
+                  status: st,
+                  occurrence: occ,
+                  occurrenceTime: typeof srcSlot.occurrenceTime === "string" ? srcSlot.occurrenceTime.slice(0, 10) : "",
+                  lunchTime: typeof srcSlot.lunchTime === "string" ? srcSlot.lunchTime.slice(0, 10) : "",
+                  ergoException: Boolean(srcSlot.ergoException)
+                };
+                if (cleanLastOp && !sanitizedSlot.operatorHistory.some((h) => normalizeKey(h) === normalizeKey(cleanLastOp))) {
+                  sanitizedSlot.operatorHistory.push(cleanLastOp);
+                }
+                if (cleanOp) {
+                  appendOperatorToHistory(sanitizedSlot, cleanOp);
+                }
+                mergedSchedule[d.key][p] = sanitizedSlot;
+              }
+            });
+          }
+        });
+
+        let validUser = null;
+        if (rawObj.currentUser && typeof rawObj.currentUser.login === "string") {
+          const targetLogin = normalizeKey(rawObj.currentUser.login);
+          const match = mergedStaff.find((s) => normalizeKey(s.login) === targetLogin);
+          if (match) validUser = { ...match };
+        }
+
+        const printMeta = {
+          empresa: rawObj.printMeta && typeof rawObj.printMeta.empresa === "string" ? rawObj.printMeta.empresa : "",
+          loja: rawObj.printMeta && typeof rawObj.printMeta.loja === "string" ? rawObj.printMeta.loja : "",
+          fiscal: rawObj.printMeta && typeof rawObj.printMeta.fiscal === "string" ? rawObj.printMeta.fiscal : ""
+        };
+
+        const auditLog = Array.isArray(rawObj.auditLog)
+          ? rawObj.auditLog
+              .filter((a) => a && typeof a.action === "string")
+              .slice(0, 120)
+              .map((a) => ({
+                time: typeof a.time === "string" ? a.time : "--:--",
+                day: typeof a.day === "string" ? a.day : "Dom",
+                actor: typeof a.actor === "string" ? a.actor : "Operação",
+                action: String(a.action)
+              }))
+          : [];
+
+        const mergedOperators = [...DEFAULT_OPERATORS];
+        if (Array.isArray(rawObj.operators)) {
+          rawObj.operators.forEach((op) => {
+            const cleanName = typeof op === "string" ? op.trim() : (op && typeof op.name === "string" ? op.name.trim() : "");
+            if (cleanName && !mergedOperators.some((existing) => normalizeKey(existing) === normalizeKey(cleanName))) {
+              mergedOperators.push(cleanName.slice(0, 80));
+            }
+          });
+        }
+        mergedOperators.sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+        const mergedMonthlyReports = {};
+        if (rawObj.monthlyReports && typeof rawObj.monthlyReports === "object") {
+          Object.keys(rawObj.monthlyReports).forEach((dateStr) => {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+              const entry = rawObj.monthlyReports[dateStr];
+              if (entry && typeof entry === "object") {
+                const dayPostsCopy = createEmptyDay();
+                if (entry.posts && typeof entry.posts === "object") {
+                  ALL_POSTS.forEach((p) => {
+                    if (entry.posts[p] && typeof entry.posts[p] === "object") {
+                      const srcP = entry.posts[p];
+                      const hist = Array.isArray(srcP.operatorHistory)
+                        ? srcP.operatorHistory.map((h) => String(h || "").trim()).filter(Boolean)
+                        : [];
+                      dayPostsCopy[p] = {
+                        ...dayPostsCopy[p],
+                        ...srcP,
+                        status: (srcP.status === "saida" || srcP.status === "livre") ? "fechado" : (srcP.status || "fechado"),
+                        ergoException: Boolean(srcP.ergoException),
+                        operatorHistory: hist
+                      };
+                      if (srcP.lastOperator) appendOperatorToHistory(dayPostsCopy[p], srcP.lastOperator);
+                      if (srcP.operator) appendOperatorToHistory(dayPostsCopy[p], srcP.operator);
+                    }
+                  });
+                }
+                mergedMonthlyReports[dateStr] = {
+                  date: dateStr,
+                  dayKey: entry.dayKey || validDay,
+                  dayLabel: entry.dayLabel || "",
+                  savedAt: entry.savedAt || "",
+                  actor: entry.actor || "Operação",
+                  posts: dayPostsCopy,
+                  audit: Array.isArray(entry.audit) ? entry.audit.slice(0, 120) : []
+                };
+              }
+            }
+          });
+        }
+
+        return {
+          currentDay: validDay,
+          filter: validFilter,
+          staff: mergedStaff,
+          operators: mergedOperators,
+          currentUser: validUser,
+          schedule: mergedSchedule,
+          auditLog,
+          monthlyReports: mergedMonthlyReports,
+          printMeta,
+          cloudConfig: {
+            provider: (rawObj.cloudConfig && rawObj.cloudConfig.provider === "supabase") ? "supabase" : DEFAULT_CLOUD_CONFIG.provider,
+            endpointUrl: (rawObj.cloudConfig && typeof rawObj.cloudConfig.endpointUrl === "string" && rawObj.cloudConfig.endpointUrl.trim()) ? rawObj.cloudConfig.endpointUrl.trim().replace(/\/+$/, "") : DEFAULT_CLOUD_CONFIG.endpointUrl,
+            apiKey: (rawObj.cloudConfig && typeof rawObj.cloudConfig.apiKey === "string" && rawObj.cloudConfig.apiKey.trim()) ? rawObj.cloudConfig.apiKey.trim() : DEFAULT_CLOUD_CONFIG.apiKey,
+            roomId: (rawObj.cloudConfig && typeof rawObj.cloudConfig.roomId === "string" && rawObj.cloudConfig.roomId.trim()) ? rawObj.cloudConfig.roomId.trim().slice(0, 60) : DEFAULT_CLOUD_CONFIG.roomId,
+            autoSync: (rawObj.cloudConfig && typeof rawObj.cloudConfig.autoSync === "boolean") ? rawObj.cloudConfig.autoSync : DEFAULT_CLOUD_CONFIG.autoSync,
+            lastSyncAt: (rawObj.cloudConfig && typeof rawObj.cloudConfig.lastSyncAt === "string") ? rawObj.cloudConfig.lastSyncAt : DEFAULT_CLOUD_CONFIG.lastSyncAt,
+            lastSyncStatus: (rawObj.cloudConfig && typeof rawObj.cloudConfig.lastSyncStatus === "string") ? rawObj.cloudConfig.lastSyncStatus : DEFAULT_CLOUD_CONFIG.lastSyncStatus
+          }
+        };
+      }
+
+      function shouldResetLocalStateFromQuery() {
+        try {
+          const search = (window.location && window.location.search) || "";
+          return /[?&](reset|limpar|resetStorage)=1(?:&|$)/i.test(search);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function loadState() {
+        try {
+          if (shouldResetLocalStateFromQuery()) {
+            safeStorageRemove(STORAGE_KEY);
+            return createInitialState();
+          }
+          const raw = safeStorageGet(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          const parsed = JSON.parse(raw);
+          return sanitizeState(parsed);
+        } catch (err) {
+          try {
+            safeStorageRemove(STORAGE_KEY);
+          } catch (e2) {}
+          return createInitialState();
+        }
+      }
+
+      let state = loadState();
+      let pendingErgoAssignment = null;
+
+      function triggerElasticBounce(el) {
+        if (!el) return;
+        el.classList.remove("elastic-bounce");
+        void el.offsetWidth;
+        el.classList.add("elastic-bounce");
+        setTimeout(() => el.classList.remove("elastic-bounce"), 440);
+      }
+
+      function updateNoticeBanner() {
+        const banner = document.getElementById("storageNotice");
+        if (!banner) return;
+        if (!storageAvailable) {
+          banner.classList.add("visible");
+        } else {
+          banner.classList.remove("visible");
+        }
+      }
+
+      let cloudSyncTimer = null;
+      let isApplyingRemoteState = false;
+      let isPullInFlight = false;
+      let lastRemoteFingerprint = "";
+
+      function getShareablePayload() {
+        return {
+          currentDay: state.currentDay,
+          filter: state.filter,
+          staff: state.staff,
+          operators: state.operators,
+          schedule: state.schedule,
+          auditLog: state.auditLog,
+          printMeta: state.printMeta,
+          updatedAt: Date.now()
+        };
+      }
+
+      function computeScheduleFingerprint(obj) {
+        try {
+          return JSON.stringify({
+            currentDay: obj.currentDay,
+            operators: obj.operators,
+            schedule: obj.schedule,
+            auditLog: (obj.auditLog || []).slice(0, 20),
+            staff: obj.staff
+          });
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function renderCloudBadge() {
+        const badge = document.getElementById("cloudBadge");
+        if (!badge) return;
+        const cfg = state.cloudConfig || {};
+        badge.classList.remove("online", "syncing", "offline");
+        if (!cfg.endpointUrl) {
+          badge.textContent = "Banco: Local apenas";
+          return;
+        }
+        if (cfg.lastSyncStatus === "syncing") {
+          badge.classList.add("syncing");
+          badge.textContent = "Nuvem: Sincronizando...";
+        } else if (cfg.lastSyncStatus === "online") {
+          badge.classList.add("online");
+          badge.textContent = cfg.lastSyncAt ? `Nuvem ativa · ${cfg.lastSyncAt}` : "Nuvem ativa";
+        } else if (cfg.lastSyncStatus === "error") {
+          badge.classList.add("offline");
+          badge.textContent = "Nuvem: Erro / Sem rede";
+        } else {
+          badge.textContent = "Nuvem configurada";
+        }
+      }
+
+      function buildCloudRequest(method, payloadObj) {
+        const cfg = state.cloudConfig || {};
+        const baseUrl = (cfg.endpointUrl || "").replace(/\/+$/, "");
+        const room = encodeURIComponent(cfg.roomId || "frente-caixa-principal");
+        if (!baseUrl) return null;
+
+        if (cfg.provider === "supabase") {
+          const tableUrl = baseUrl.includes("/rest/v1/")
+            ? baseUrl.split("?")[0]
+            : `${baseUrl}/rest/v1/escala_states`;
+          const key = cfg.apiKey || "";
+          const headers = {
+            "Content-Type": "application/json",
+            "apikey": key,
+            "Authorization": `Bearer ${key}`
+          };
+          if (method === "GET") {
+            return {
+              url: `${tableUrl}?id=eq.${room}&select=id,payload,updated_at`,
+              options: { method: "GET", headers }
+            };
+          }
+          return {
+            url: `${tableUrl}?on_conflict=id`,
+            options: {
+              method: "POST",
+              headers: {
+                ...headers,
+                "Prefer": "resolution=merge-duplicates,return=minimal"
+              },
+              body: JSON.stringify([{
+                id: cfg.roomId || "frente-caixa-principal",
+                payload: payloadObj,
+                updated_at: new Date().toISOString()
+              }])
+            }
+          };
+        }
+
+        const dbUrl = baseUrl.endsWith(".json")
+          ? baseUrl
+          : `${baseUrl}/escalas/${room}.json`;
+        const authParam = cfg.apiKey ? `?auth=${encodeURIComponent(cfg.apiKey)}` : "";
+        return {
+          url: `${dbUrl}${authParam}`,
+          options: {
+            method: method === "GET" ? "GET" : "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: method === "GET" ? undefined : JSON.stringify(payloadObj)
+          }
+        };
+      }
+
+      async function pushToSharedCloud() {
+        const cfg = state.cloudConfig || {};
+        if (!cfg.endpointUrl || isApplyingRemoteState) return false;
+        const req = buildCloudRequest("PUT", getShareablePayload());
+        if (!req) return false;
+
+        cfg.lastSyncStatus = "syncing";
+        renderCloudBadge();
+        try {
+          const resp = await fetch(req.url, req.options);
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          const fp = computeScheduleFingerprint(state);
+          lastRemoteFingerprint = fp;
+          cfg.lastSyncStatus = "online";
+          cfg.lastSyncAt = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          if (storageAvailable) {
+            try { safeStorageSet(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+          }
+          renderCloudBadge();
+          return true;
+        } catch (err) {
+          cfg.lastSyncStatus = "error";
+          renderCloudBadge();
+          return false;
+        } finally {
+          isPullInFlight = false;
+        }
+      }
+
+      function isUserActivelyEditing() {
+        try {
+          const modal = document.getElementById("modalBackdrop");
+          if (modal && modal.classList.contains("open")) return true;
+          const active = document.activeElement;
+          if (!active) return false;
+          const tag = (active.tagName || "").toUpperCase();
+          return tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA";
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function pullFromSharedCloud(silent) {
+        const cfg = state.cloudConfig || {};
+        if (!cfg.endpointUrl || isPullInFlight) return false;
+        if (silent && isUserActivelyEditing()) return false;
+        const req = buildCloudRequest("GET");
+        if (!req) return false;
+        isPullInFlight = true;
+
+        if (!silent) {
+          cfg.lastSyncStatus = "syncing";
+          renderCloudBadge();
+        }
+        try {
+          const resp = await fetch(req.url, req.options);
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          const data = await resp.json();
+          let remotePayload = null;
+          if (cfg.provider === "supabase") {
+            if (Array.isArray(data) && data.length && data[0].payload) {
+              remotePayload = data[0].payload;
+            }
+          } else if (data && typeof data === "object") {
+            remotePayload = data;
+          }
+
+          if (remotePayload) {
+            const remoteFp = computeScheduleFingerprint(remotePayload);
+            const localFp = computeScheduleFingerprint(state);
+            if (remoteFp && remoteFp !== localFp && remoteFp !== lastRemoteFingerprint) {
+              isApplyingRemoteState = true;
+              const preservedUser = state.currentUser;
+              const preservedCloud = {
+                ...state.cloudConfig,
+                lastSyncStatus: "online",
+                lastSyncAt: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+              };
+              const merged = sanitizeState({
+                ...remotePayload,
+                currentUser: preservedUser,
+                cloudConfig: preservedCloud
+              });
+              state = merged;
+              lastRemoteFingerprint = remoteFp;
+              if (storageAvailable) {
+                try {
+                  safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+              }
+              renderAll();
+              isApplyingRemoteState = false;
+              return true;
+            }
+          }
+
+          cfg.lastSyncStatus = "online";
+          cfg.lastSyncAt = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          saveState();
+          renderCloudBadge();
+          return true;
+        } catch (err) {
+          cfg.lastSyncStatus = "error";
+          saveState();
+          renderCloudBadge();
+          return false;
+        } finally {
+          isPullInFlight = false;
+        }
+      }
+
+      function setupCloudAutoSync() {
+        if (cloudSyncTimer) {
+          clearInterval(cloudSyncTimer);
+          cloudSyncTimer = null;
+        }
+        const cfg = state.cloudConfig || {};
+        if (!cfg.endpointUrl || !cfg.autoSync) return;
+        cloudSyncTimer = setInterval(() => {
+          if (document.visibilityState === "hidden" || isUserActivelyEditing()) return;
+          pullFromSharedCloud(true);
+        }, 1500);
+      }
+
+      function openCloudModal() {
+        const cfg = state.cloudConfig || {
+          provider: "firebase",
+          endpointUrl: "",
+          apiKey: "",
+          roomId: "frente-caixa-principal",
+          autoSync: true,
+          lastSyncAt: "",
+          lastSyncStatus: "local"
+        };
+
+        openModal("Banco Compartilhado (Nuvem)", `
+          <p style="font-size:0.84rem;color:var(--muted);">
+            Conecte a escala a um banco compartilhado para que celulares e computadores da equipe leiam e alterem a mesma escala.
+          </p>
+          <div class="field-group">
+            <label for="cloudProvider">Tipo de Banco</label>
+            <select id="cloudProvider">
+              <option value="firebase" ${cfg.provider === "firebase" ? "selected" : ""}>Firebase Realtime Database (URL .json)</option>
+              <option value="supabase" ${cfg.provider === "supabase" ? "selected" : ""}>Supabase (Tabela escala_states)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cloudEndpointUrl">URL do Banco</label>
+            <input type="text" id="cloudEndpointUrl" value="${(cfg.endpointUrl || "").replace(/"/g, "&quot;")}" placeholder="Ex.: https://seu-projeto.firebaseio.com ou https://xxxx.supabase.co" />
+          </div>
+          <div class="field-group">
+            <label for="cloudApiKey">Chave / Auth (opcional no Firebase, recomendada no Supabase)</label>
+            <input type="text" id="cloudApiKey" value="${(cfg.apiKey || "").replace(/"/g, "&quot;")}" placeholder="Chave pública / anon key ou token" />
+          </div>
+          <div class="field-group">
+            <label for="cloudRoomId">Código da Escala / Loja</label>
+            <input type="text" id="cloudRoomId" value="${(cfg.roomId || "frente-caixa-principal").replace(/"/g, "&quot;")}" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="cloudAutoSync" ${cfg.autoSync ? "checked" : ""} />
+            Atualizar automaticamente a cada 1,5 segundo
+          </label>
+          <div style="font-size:0.78rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);padding:10px;border-radius:10px;">
+            <strong>Status:</strong> ${cfg.lastSyncStatus || "local"}${cfg.lastSyncAt ? ` · Última sincronização: ${cfg.lastSyncAt}` : ""}<br/>
+            <strong>Tabela Supabase (se usar):</strong> <code>create table escala_states (id text primary key, payload jsonb, updated_at timestamptz);</code>
+          </div>
+          <div class="error-text" id="cloudError"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:4px;">
+            <button type="button" id="btnCloudPullNow">Buscar Agora</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-green" id="btnCloudPushNow">Enviar Escala</button>
+              <button type="button" class="btn-primary" id="btnSaveCloudConfig">Salvar e Conectar</button>
+            </div>
+          </div>
+        `);
+
+        const readFormIntoConfig = () => {
+          state.cloudConfig = {
+            provider: document.getElementById("cloudProvider").value === "supabase" ? "supabase" : "firebase",
+            endpointUrl: (document.getElementById("cloudEndpointUrl").value || "").trim(),
+            apiKey: (document.getElementById("cloudApiKey").value || "").trim(),
+            roomId: ((document.getElementById("cloudRoomId").value || "").trim() || "frente-caixa-principal").slice(0, 60),
+            autoSync: Boolean(document.getElementById("cloudAutoSync").checked),
+            lastSyncAt: state.cloudConfig ? state.cloudConfig.lastSyncAt : "",
+            lastSyncStatus: state.cloudConfig ? state.cloudConfig.lastSyncStatus : "local"
+          };
+          saveState();
+          setupCloudAutoSync();
+          renderCloudBadge();
+        };
+
+        document.getElementById("btnSaveCloudConfig").addEventListener("click", async () => {
+          readFormIntoConfig();
+          if (!state.cloudConfig.endpointUrl) {
+            state.cloudConfig.lastSyncStatus = "local";
+            saveState();
+            renderCloudBadge();
+            closeModal();
+            return;
+          }
+          const pulled = await pullFromSharedCloud(false);
+          if (!pulled) {
+            await pushToSharedCloud();
+          }
+          closeModal();
+        });
+
+        document.getElementById("btnCloudPushNow").addEventListener("click", async () => {
+          readFormIntoConfig();
+          const ok = await pushToSharedCloud();
+          document.getElementById("cloudError").textContent = ok
+            ? ""
+            : "Não foi possível enviar para o banco compartilhado. Verifique a URL e as permissões.";
+          if (ok) openCloudModal();
+        });
+
+        document.getElementById("btnCloudPullNow").addEventListener("click", async () => {
+          readFormIntoConfig();
+          const ok = await pullFromSharedCloud(false);
+          document.getElementById("cloudError").textContent = ok
+            ? ""
+            : "Não foi possível buscar do banco compartilhado. Verifique a URL e as permissões.";
+          if (ok) openCloudModal();
+        });
+      }
+
+      function snapshotDateReport(dateStr) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || "")) return;
+        const dayObj = DAYS.find((d) => d.key === state.currentDay);
+        const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
+        const clonedPosts = {};
+        ALL_POSTS.forEach((p) => {
+          const baseSlot = dayPosts[p] || createEmptyDay()[p];
+          const hist = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
+          clonedPosts[p] = {
+            ...baseSlot,
+            ergoException: Boolean(baseSlot.ergoException),
+            operatorHistory: hist
+          };
+        });
+        const dayLabel = dayObj ? dayObj.label : state.currentDay;
+        const dayAudit = (state.auditLog || []).filter((a) => a.day === dayLabel).slice(0, 60);
+        if (!state.monthlyReports || typeof state.monthlyReports !== "object") {
+          state.monthlyReports = {};
+        }
+        state.monthlyReports[dateStr] = {
+          date: dateStr,
+          dayKey: state.currentDay,
+          dayLabel: dayObj ? dayObj.full : state.currentDay,
+          savedAt: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+          actor: state.currentUser ? state.currentUser.name : "Operação",
+          posts: clonedPosts,
+          audit: dayAudit
+        };
+      }
+
+      function getTodayDateString() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function saveState() {
+        try {
+          snapshotDateReport(getTodayDateString());
+        } catch (err) {}
+        if (storageAvailable) {
+          try {
+            safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+          } catch (err) {
+            storageAvailable = false;
+            updateNoticeBanner();
+          }
+        }
+        renderCloudBadge();
+        if (!isApplyingRemoteState && state.cloudConfig && state.cloudConfig.endpointUrl) {
+          pushToSharedCloud();
+        }
+      }
+
+      function resetStateCompletely() {
+        if (storageAvailable) {
+          try {
+            safeStorageRemove(STORAGE_KEY);
+          } catch (err) {}
+        }
+        pendingErgoAssignment = null;
+        document.getElementById("ergoAlert").classList.remove("visible");
+        state = createInitialState();
+        renderAll();
+        openLoginModal();
+      }
+
+      function addAudit(action) {
+        const actor = state.currentUser ? state.currentUser.name : "Operação";
+        const dayObj = DAYS.find((d) => d.key === state.currentDay);
+        state.auditLog.unshift({
+          time: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
+          day: dayObj ? dayObj.label : state.currentDay,
+          actor,
+          action
+        });
+        if (state.auditLog.length > 120) state.auditLog.length = 120;
+      }
+
+      function getDevolucaoCartSvg(sizePx) {
+        const s = sizePx || 16;
+        return `<span class="devolucao-cart-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:${s}px;height:${s}px;border-radius:5px;background:#000000;color:#ffd000;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,0.25);"><svg viewBox="0 0 24 24" width="${Math.max(10, s - 4)}" height="${Math.max(10, s - 4)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M2 4h3l2.2 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 1.9-1.4L21 7H6"/></svg></span>`;
+      }
+
+      function getMedicoIconSvg(sizePx) {
+        const s = sizePx || 16;
+        return `<span class="medico-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:${s}px;height:${s}px;border-radius:5px;background:#450a0a;color:#ffffff;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,0.25);"><svg viewBox="0 0 24 24" width="${Math.max(10, s - 4)}" height="${Math.max(10, s - 4)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></span>`;
+      }
+
+      function getBancoHorasIconSvg(sizePx) {
+        const s = sizePx || 16;
+        return `<span class="banco-horas-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:${s}px;height:${s}px;border-radius:5px;background:#0f172a;color:#ffffff;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,0.25);"><svg viewBox="0 0 24 24" width="${Math.max(10, s - 4)}" height="${Math.max(10, s - 4)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span>`;
+      }
+
+      function getOutroSetorIconSvg(sizePx) {
+        const s = sizePx || 16;
+        return `<span class="outro-setor-icon" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:${s}px;height:${s}px;border-radius:5px;background:#431407;color:#ffffff;padding:2px;box-shadow:0 1px 3px rgba(0,0,0,0.25);"><svg viewBox="0 0 24 24" width="${Math.max(10, s - 4)}" height="${Math.max(10, s - 4)}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>`;
+      }
+
+      function getOccurrenceIconSvg(occ, sizePx) {
+        const norm = normalizeKey(occ);
+        if (norm === "devolucao") return getDevolucaoCartSvg(sizePx);
+        if (norm === "medico") return getMedicoIconSvg(sizePx);
+        if (norm === "banco de horas") return getBancoHorasIconSvg(sizePx);
+        if (norm === "outro setor") return getOutroSetorIconSvg(sizePx);
+        return "";
+      }
+
+      function getOccurrenceClass(occ) {
+        if (!occ) return "";
+        const norm = normalizeKey(occ);
+        if (norm === "outro setor") return "has-occurrence occ-outro-setor";
+        if (norm === "medico") return "has-occurrence occ-medico";
+        if (norm === "banco de horas") return "has-occurrence occ-banco-horas";
+        if (norm === "devolucao") return "has-occurrence occ-devolucao";
+        return "has-occurrence";
+      }
+
+      function getParity(post) {
+        if (post === "AA-01") return "SETOR";
+        return Number(post) % 2 === 0 ? "PAR" : "ÍMPAR";
+      }
+
+      function getPreviousDayKey(dayKey) {
+        const idx = DAYS.findIndex((d) => d.key === dayKey);
+        if (idx === -1) return null;
+        return idx > 0 ? DAYS[idx - 1].key : DAYS[DAYS.length - 1].key;
+      }
+
+      function getLastOperatedPost(dayKey, operatorName) {
+        const cleanOp = normalizeKey(operatorName || "");
+        if (!cleanOp) return null;
+
+        const dayObj = DAYS.find((d) => d.key === dayKey);
+        const dayLabel = dayObj ? dayObj.label : dayKey;
+        for (const entry of (state.auditLog || [])) {
+          if (entry.day !== dayLabel) continue;
+          const match = entry.action && entry.action.match(/^Posto ([^:]+): ([^(\[\s]+)/);
+          if (match) {
+            const loggedPost = match[1].trim();
+            const loggedOp = normalizeKey(match[2].trim());
+            if (loggedOp === cleanOp && loggedPost !== "Livre" && loggedPost !== "Fechado") {
+              return loggedPost;
+            }
+          }
+        }
+
+        const posts = state.schedule[dayKey] || {};
+        for (const p of ALL_POSTS) {
+          const slot = posts[p];
+          if (slot && (normalizeKey(slot.operator) === cleanOp || normalizeKey(slot.lastOperator) === cleanOp)) {
+            return p;
+          }
+        }
+
+        const prevKey = getPreviousDayKey(dayKey);
+        if (prevKey) {
+          const prevObj = DAYS.find((d) => d.key === prevKey);
+          const prevLabel = prevObj ? prevObj.label : prevKey;
+          for (const entry of (state.auditLog || [])) {
+            if (entry.day !== prevLabel) continue;
+            const match = entry.action && entry.action.match(/^Posto ([^:]+): ([^(\[\s]+)/);
+            if (match) {
+              const loggedPost = match[1].trim();
+              const loggedOp = normalizeKey(match[2].trim());
+              if (loggedOp === cleanOp && loggedPost !== "Livre" && loggedPost !== "Fechado") {
+                return loggedPost;
+              }
+            }
+          }
+
+          const prevPosts = state.schedule[prevKey] || {};
+          for (const p of ALL_POSTS) {
+            const slot = prevPosts[p];
+            if (slot && (normalizeKey(slot.operator) === cleanOp || normalizeKey(slot.lastOperator) === cleanOp)) {
+              return p;
+            }
+          }
+        }
+
+        return null;
+      }
+
+      function checkErgonomicRule(dayKey, post, operatorName) {
+        const cleanOp = normalizeKey(operatorName || "");
+        if (!cleanOp) return null;
+        const displayOp = operatorName.trim();
+        const labelPost = post === "AA-01" ? "Autoatendimento" : `CX ${post}`;
+        const lastPost = getLastOperatedPost(dayKey, operatorName);
+
+        if (lastPost && lastPost === post) {
+          const prevKey = getPreviousDayKey(dayKey);
+          const prevObj = DAYS.find((d) => d.key === prevKey);
+          const prevPosts = prevKey ? (state.schedule[prevKey] || {}) : {};
+          const wasOnPrevDay = prevPosts[post] && (
+            normalizeKey(prevPosts[post].operator) === cleanOp ||
+            normalizeKey(prevPosts[post].lastOperator) === cleanOp
+          );
+          if (wasOnPrevDay) {
+            return `Ergonomia: a última atuação de ${displayOp} foi no ${labelPost} (no dia anterior, ${prevObj ? prevObj.label : "ontem"}) e não deve repetir o mesmo posto seguido.`;
+          }
+          return `Ergonomia: a última atuação de ${displayOp} foi no ${labelPost} e não deve repetir o mesmo posto seguido.`;
+        }
+
+        return null;
+      }
+
+      function requireAuthenticatedEditor(onAuthorized, actionLabel) {
+        if (state.currentUser && state.currentUser.login) {
+          onAuthorized();
+          return true;
+        }
+        openLoginModal(onAuthorized, actionLabel || "alterar a escala");
+        return false;
+      }
+
+      function renderAuthActionButton() {
+        const btn = document.getElementById("btnAuthAction");
+        if (!btn) return;
+        btn.textContent = state.currentUser ? "Trocar / Sair" : "Entrar";
+      }
+
+      function applyAssignment(post, operatorName, occurrence, forceErgo) {
+        return requireAuthenticatedEditor(() => {
+          commitAssignment(post, operatorName, occurrence, forceErgo);
+        }, "escalar operador");
+      }
+
+      function commitAssignment(post, operatorName, occurrence, forceErgo) {
+        const posts = state.schedule[state.currentDay];
+        const slot = posts[post];
+        if (!slot) return;
+        slot.operator = (operatorName || "").trim();
+        if (slot.operator) {
+          slot.lastOperator = slot.operator;
+          appendOperatorToHistory(slot, slot.operator);
+          if (!Array.isArray(state.operators)) state.operators = [];
+          if (!state.operators.some((existing) => normalizeKey(existing) === normalizeKey(slot.operator))) {
+            state.operators.push(slot.operator);
+            state.operators.sort((a, b) => a.localeCompare(b, "pt-BR"));
+          }
+        }
+        slot.occurrence = occurrence || "";
+        slot.ergoException = Boolean(forceErgo);
+        slot.status = slot.operator ? "ativo" : "fechado";
+        pendingErgoAssignment = null;
+        document.getElementById("ergoAlert").classList.remove("visible");
+        addAudit(`Posto ${formatPostLabel(post)}: ${slot.operator || "Fechado"}${slot.occurrence ? " (" + slot.occurrence + ")" : ""}${slot.ergoException ? " [Exceção Ergonômica]" : ""}`);
+        saveState();
+        renderAll();
+        const card = document.querySelector(`[data-post="${post}"]`);
+        triggerElasticBounce(card);
+      }
+
+      function setPostStatus(post, status) {
+        return requireAuthenticatedEditor(() => {
+          commitPostStatus(post, status);
+        }, "alterar o status do posto");
+      }
+
+      function getStatusLabel(status) {
+        if (status === "intervalo") return "Intervalo";
+        if (status === "saida_temporaria") return "Saída temporária";
+        if (status === "fechado" || status === "saida" || status === "livre") return "Fechado";
+        if (status === "ativo") return "Ativo";
+        return "Fechado";
+      }
+
+      function commitPostStatus(post, status) {
+        const slot = state.schedule[state.currentDay][post];
+        if (!slot) return;
+        const prevOperator = slot.operator;
+        if (prevOperator) {
+          slot.lastOperator = prevOperator;
+          appendOperatorToHistory(slot, prevOperator);
+        }
+        if (status === "livre" || status === "fechado" || status === "saida") {
+          slot.operator = "";
+          slot.status = "fechado";
+          slot.occurrence = "";
+          slot.occurrenceTime = "";
+          slot.ergoException = false;
+          addAudit(`Posto ${formatPostLabel(post)}: ${prevOperator ? prevOperator + " · " : ""}Fechado`);
+        } else if (status === "saida_temporaria") {
+          slot.status = slot.status === "saida_temporaria" ? (slot.operator ? "ativo" : "fechado") : "saida_temporaria";
+          addAudit(`Posto ${formatPostLabel(post)}: ${prevOperator || "Operador"} · ${getStatusLabel(slot.status)}`);
+        } else {
+          slot.status = status;
+          addAudit(`Posto ${formatPostLabel(post)} marcado como ${getStatusLabel(status)}`);
+        }
+        saveState();
+        renderAll();
+        const card = document.querySelector(`[data-post="${post}"]`);
+        triggerElasticBounce(card);
+      }
+
+      function getNowTimeHHMM() {
+        return new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function setPostOccurrence(post, occurrence) {
+        return requireAuthenticatedEditor(() => {
+          commitPostOccurrence(post, occurrence);
+        }, "registrar ocorrência");
+      }
+
+      function commitPostOccurrence(post, occurrence, customTime) {
+        const slot = state.schedule[state.currentDay][post];
+        if (!slot) return;
+        slot.occurrence = occurrence;
+        if (!occurrence) {
+          slot.occurrenceTime = "";
+        } else if (typeof customTime === "string") {
+          slot.occurrenceTime = customTime.trim().slice(0, 10);
+        } else if (!slot.occurrenceTime) {
+          slot.occurrenceTime = getNowTimeHHMM();
+        }
+        addAudit(`Posto ${formatPostLabel(post)} ocorrência: ${occurrence || "Nenhuma"}${slot.occurrenceTime ? " às " + slot.occurrenceTime : ""}`);
+        saveState();
+        renderAll();
+        const card = document.querySelector(`[data-post="${post}"]`);
+        triggerElasticBounce(card);
+      }
+
+      function setPostOccurrenceTime(post, timeVal) {
+        return requireAuthenticatedEditor(() => {
+          const slot = state.schedule[state.currentDay][post];
+          if (!slot) return;
+          slot.occurrenceTime = (timeVal || "").trim().slice(0, 10);
+          addAudit(`Posto ${formatPostLabel(post)} hora da ocorrência (${slot.occurrence || "Ocorrência"}): ${slot.occurrenceTime || "removida"}`);
+          saveState();
+          renderAll();
+        }, "alterar hora da ocorrência");
+      }
+
+      function setPostLunchTime(post, timeVal) {
+        return requireAuthenticatedEditor(() => {
+          const slot = state.schedule[state.currentDay][post];
+          if (!slot) return;
+          slot.lunchTime = finalizeTimeHHMM(timeVal);
+          addAudit(`Posto ${formatPostLabel(post)} horário da refeição: ${slot.lunchTime || "removido"}`);
+          saveState();
+          renderAll();
+        }, "definir horário da refeição");
+      }
+
+      function canShowAddOperatorControl(slot) {
+        if (!slot) return true;
+        if (!slot.operator || !String(slot.operator).trim()) return true;
+        return false;
+      }
+
+      function matchesFilter(post, slot) {
+        const occNorm = normalizeKey(slot.occurrence || "");
+        switch (state.filter) {
+          case "ativo":
+            return slot.status === "ativo";
+          case "intervalo":
+            return slot.status === "intervalo";
+          case "fechado":
+          case "saida":
+            return slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
+          case "ocorrencia":
+            return Boolean(slot.occurrence);
+          case "occ_outro":
+            return occNorm === "outro setor";
+          case "occ_medico":
+            return occNorm === "medico";
+          case "occ_banco":
+            return occNorm === "banco de horas";
+          case "occ_devolucao":
+            return occNorm === "devolucao";
+          case "ergo":
+            return Boolean(slot.ergoException);
+          default:
+            return true;
+        }
+      }
+
+      function syncFilterButtonsUI() {
+        document.querySelectorAll("#filterGroup button").forEach((b) => {
+          b.classList.toggle("active-filter", b.dataset.filter === state.filter);
+        });
+        document.querySelectorAll("[data-pill-filter]").forEach((p) => {
+          p.classList.toggle("active-pill", p.getAttribute("data-pill-filter") === state.filter);
+        });
+      }
+
+      function applyFilterSelection(filterKey) {
+        state.filter = (state.filter === filterKey && filterKey !== "todos") ? "todos" : filterKey;
+        syncFilterButtonsUI();
+        saveState();
+        renderRegistersGrid();
+      }
+
+      function renderDays() {
+        const daysBar = document.getElementById("daysBar");
+        if (!daysBar) return;
+        daysBar.innerHTML = "";
+        DAYS.forEach((d) => {
+          const dayPosts = state.schedule[d.key];
+          const activeCount = REGISTERS.filter((p) => dayPosts[p] && dayPosts[p].status === "ativo").length;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "day-tab" + (state.currentDay === d.key ? " active" : "");
+          btn.innerHTML = `<span>${d.label} · ${d.full}</span><span class="day-sub">${activeCount} caixas abertos</span>`;
+          btn.addEventListener("click", () => {
+            state.currentDay = d.key;
+            saveState();
+            renderAll();
+          });
+          daysBar.appendChild(btn);
+        });
+      }
+
+      function renderAutoSection() {
+        const container = document.getElementById("autoCardContainer");
+        if (!container) return;
+        const dayObj = state.schedule[state.currentDay] || createEmptyDay();
+        const slot = dayObj["AA-01"] || { operator: "", lastOperator: "", operatorHistory: [], status: "fechado", occurrence: "", occurrenceTime: "", lunchTime: "", ergoException: false };
+        container.setAttribute("data-post", "AA-01");
+        const statusTagText = getStatusLabel(slot.status);
+        const isClosedStatus = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
+        const autoStatusBadge = isClosedStatus
+          ? "SEM COBERTURA"
+          : (slot.status === "ativo" ? "ATENDIMENTO ATIVO" : statusTagText.toUpperCase());
+        const autoOpStatusText = (slot.status === "intervalo" || slot.status === "saida_temporaria") ? ` · ${getStatusLabel(slot.status)}` : "";
+        container.className = [
+          "auto-card",
+          slot.status === "ativo" ? "status-ativo" : "",
+          slot.status === "intervalo" ? "status-intervalo" : "",
+          isClosedStatus ? "status-fechado" : "",
+          slot.status === "saida_temporaria" ? "status-saida-temp" : "",
+          getOccurrenceClass(slot.occurrence)
+        ].filter(Boolean).join(" ");
+        container.innerHTML = `
+          <div>
+            <strong>Autoatendimento</strong> · <span class="badge">${autoStatusBadge}</span>
+            ${slot.occurrence ? `<span class="tag-occ-badge" style="margin-left:6px;display:inline-flex;align-items:center;gap:5px;">${getOccurrenceIconSvg(slot.occurrence, 18)}OCORRÊNCIA: ${slot.occurrence.toUpperCase()}${slot.occurrenceTime ? ` · INÍCIO ${slot.occurrenceTime}` : ""}</span>` : ""}
+            ${slot.ergoException ? `<span class="tag-ergo" style="margin-left:6px;">Exceção Ergonômica</span>` : ""}
+            ${slot.lunchTime ? `<span class="occ-time-badge" style="margin-left:6px;">REFEIÇÃO: ${slot.lunchTime}</span>` : ""}
+            <div style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="${slot.operator ? "operator-highlight" : ""}" style="${slot.operator ? "cursor:pointer;" : "font-weight:700;cursor:pointer;"}" title="Clique para alternar Saída temporária" onclick="window.__setStatus('AA-01','saida_temporaria')">${slot.operator ? `${slot.operator}${autoOpStatusText}` : "Aguardando cobertura"}${slot.occurrence ? ` · ${slot.occurrence}${slot.occurrenceTime ? ` (${slot.occurrenceTime})` : ""}` : ""}</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${canShowAddOperatorControl(slot) ? `<button type="button" style="padding:5px 11px;font-size:0.78rem;" onclick="window.__focusPost('AA-01')">Alocar Cobertura</button>` : ""}
+                <button type="button" style="padding:5px 11px;font-size:0.78rem;" onclick="window.__setStatus('AA-01','saida_temporaria')">Saída temp.</button>
               </div>
-              <div class="acoes">
-                <span class="badge ${statusSeguro}">${statusSeguro.toUpperCase()}</span>
-                <button type="button" class="btn" data-acao="status" data-id="${escaparTexto(op.id)}">
-                  ${proximoLabel}
-                </button>
-                <button type="button" class="btn" data-acao="posto" data-id="${escaparTexto(op.id)}">
-                  Editar Posto
-                </button>
+            </div>
+            <div class="quick-op-picker" data-picker-post="AA-01">
+              <input type="text" class="op-search-input" placeholder="Buscar operador..." oninput="window.__filterOpChips('AA-01', this.value)" />
+              ${(state.operators || []).length
+                ? (state.operators || []).map((op) => `<button type="button" class="op-chip-btn" onclick="window.__quickAssign('AA-01', '${escapeJsSingle(op)}')">${op}</button>`).join("")
+                : `<span style="font-size:0.75rem;color:var(--muted);">Nenhum operador cadastrado.</span>`
+              }
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${canShowAddOperatorControl(slot) ? `
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select aria-label="Alocar cobertura no Autoatendimento" style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #0f172a;font-weight:800;" onchange="if(this.value){window.__quickAssign('AA-01', this.value); this.value='';}">
+                <option value="">+ Alocar cobertura no Autoatendimento...</option>
+                ${(state.operators || []).map((op) => `<option value="${op.replace(/"/g, "&quot;")}">${op}</option>`).join("")}
+              </select>
+            </div>
+            ` : ""}
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%;">
+              <label style="display:inline-flex;align-items:center;gap:4px;background:#ffffff;color:#0f172a;padding:5px 8px;border-radius:10px;border:1.5px solid #0f172a;font-size:0.76rem;font-weight:800;min-width:0;flex:1 1 auto;">
+                <span style="white-space:nowrap;">Ocorrência:</span>
+                <select class="lunch-time-input" style="width:100%;min-width:0;flex:1 1 95px;padding:3px 6px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;" aria-label="Ocorrência Autoatendimento" onchange="window.__setOcc('AA-01', this.value)">
+                  <option value="" ${slot.occurrence === "" ? "selected" : ""}>Sem ocorrência</option>
+                  <option value="Outro Setor" ${slot.occurrence === "Outro Setor" ? "selected" : ""}>Outro Setor</option>
+                  <option value="Médico" ${slot.occurrence === "Médico" ? "selected" : ""}>Médico</option>
+                  <option value="Banco de Horas" ${slot.occurrence === "Banco de Horas" ? "selected" : ""}>Banco de Horas</option>
+                  <option value="Devolução" ${slot.occurrence === "Devolução" ? "selected" : ""}>Devolução</option>
+                </select>
+              </label>
+              <label style="display:inline-flex;align-items:center;gap:4px;background:#ffffff;color:#0f172a;padding:5px 8px;border-radius:10px;border:1.5px solid #0f172a;font-size:0.76rem;font-weight:800;white-space:nowrap;flex:0 0 auto;">
+                <span style="white-space:nowrap;">horário/Rf:</span>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="12:30"
+                  aria-label="horário/Rf Autoatendimento"
+                  value="${escapeHtmlAttr(slot.lunchTime || "")}"
+                  style="width:62px;padding:2px 5px;border-radius:8px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;text-align:center;"
+                  oninput="const masked = maskLiveTimeHHMM(this.value); this.value = masked; if (this.setSelectionRange) this.setSelectionRange(masked.length, masked.length);"
+                  onkeydown="if (event.key === 'Enter') { event.preventDefault(); const fin = finalizeTimeHHMM(this.value); this.value = fin; window.__setLunchTime('AA-01', fin); }"
+                  onblur="const fin = finalizeTimeHHMM(this.value); this.value = fin; if (fin !== '${escapeJsSingle(slot.lunchTime || "")}') { window.__setLunchTime('AA-01', fin); }"
+                />
+              </label>
+            </div>
+          </div>
+          <div class="status-actions">
+            <button type="button" class="btn-green" onclick="window.__setStatus('AA-01','ativo')">Ativo</button>
+            <button type="button" class="btn-blue" onclick="window.__setStatus('AA-01','intervalo')">X</button>
+            <button type="button" class="btn-red" onclick="window.__setStatus('AA-01','fechado')">Fechado</button>
+            <button type="button" onclick="window.__setStatus('AA-01','fechado')">Limpar</button>
+          </div>
+        `;
+      }
+
+      function renderOccurrencesSummary(dayPosts) {
+        const bar = document.getElementById("occSummaryBar");
+        if (!bar) return;
+        const items = [];
+        ALL_POSTS.forEach((p) => {
+          const s = dayPosts[p];
+          if (s && s.occurrence) {
+            const occNorm = normalizeKey(s.occurrence);
+            const matchesOccSubfilter =
+              state.filter === "ocorrencia" ||
+              (state.filter === "occ_outro" && occNorm === "outro setor") ||
+              (state.filter === "occ_medico" && occNorm === "medico") ||
+              (state.filter === "occ_banco" && occNorm === "banco de horas") ||
+              (state.filter === "occ_devolucao" && occNorm === "devolucao");
+            if (matchesOccSubfilter) {
+              const postLabel = p === "AA-01" ? "Autoatendimento" : `CX ${p}`;
+              const opLabel = s.operator ? s.operator : "Sem operador";
+              const timeLabel = s.occurrenceTime ? ` · ${s.occurrenceTime}` : "";
+              const ergoLabel = s.ergoException ? " · Exceção Ergonômica" : "";
+              items.push({ post: p, text: `${postLabel}: ${opLabel} (${s.occurrence}${timeLabel}${ergoLabel})` });
+            }
+          }
+        });
+
+        const isAnyOccFilter = ["ocorrencia", "occ_outro", "occ_medico", "occ_banco", "occ_devolucao"].includes(state.filter);
+        if (!isAnyOccFilter || items.length === 0) {
+          bar.classList.remove("visible");
+          bar.innerHTML = "";
+          return;
+        }
+
+        bar.classList.add("visible");
+        bar.innerHTML = `
+          <div>Colaboradores nesta ocorrência (${items.length}):</div>
+          <div class="occ-summary-chips">
+            ${items.map((it) => `<button type="button" class="occ-summary-chip" onclick="window.__focusPost('${it.post}')">${it.text}</button>`).join("")}
+          </div>
+        `;
+      }
+
+      function renderRegistersGrid() {
+        const grid = document.getElementById("registersGrid");
+        if (!grid) return;
+        const dayObj = DAYS.find((d) => d.key === state.currentDay);
+        const badgeEl = document.getElementById("daySummaryBadge");
+        if (badgeEl) badgeEl.textContent = dayObj ? dayObj.full : state.currentDay;
+
+        grid.innerHTML = "";
+        const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
+        renderOccurrencesSummary(dayPosts);
+
+        REGISTERS.forEach((p) => {
+          const rawSlot = dayPosts[p];
+          const slot = (rawSlot && typeof rawSlot === "object")
+            ? rawSlot
+            : { operator: "", lastOperator: "", operatorHistory: [], status: "fechado", occurrence: "", occurrenceTime: "", lunchTime: "", ergoException: false };
+          if (!matchesFilter(p, slot)) return;
+
+          const card = document.createElement("div");
+          card.setAttribute("data-post", p);
+          const isClosedStatus = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
+          card.className = [
+            "register-card",
+            slot.status === "ativo" ? "status-ativo" : "",
+            slot.status === "intervalo" ? "status-intervalo" : "",
+            isClosedStatus ? "status-fechado" : "",
+            slot.status === "saida_temporaria" ? "status-saida-temp" : "",
+            getOccurrenceClass(slot.occurrence),
+            slot.ergoException ? "ergo-warning" : ""
+          ].filter(Boolean).join(" ");
+
+          const showStatusTag = slot.status === "intervalo" || slot.status === "saida_temporaria";
+          const statusTagText = getStatusLabel(slot.status);
+          const regStatusBadge = isClosedStatus
+            ? "FECHADO"
+            : ((slot.status === "intervalo" || slot.status === "saida_temporaria") ? getStatusLabel(slot.status) : slot.status.toUpperCase());
+          const regOpMainText = slot.operator
+            ? `${slot.operator}${showStatusTag ? ` · ${statusTagText}` : ""}`
+            : (showStatusTag ? statusTagText : "");
+
+          card.innerHTML = `
+            <div class="register-top">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="register-num">CX ${p}</span>
+                <span style="opacity:0.75;font-weight:800;">·</span>
+                <span class="badge">${regStatusBadge}</span>
+                <span class="tag-parity">${getParity(p)}</span>
               </div>
-            </article>
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                ${slot.occurrence ? `<span class="tag-occ-badge" style="display:inline-flex;align-items:center;gap:4px;">${getOccurrenceIconSvg(slot.occurrence, 17)}${slot.occurrence}${slot.occurrenceTime ? ` · ${slot.occurrenceTime}` : ""}</span>` : ""}
+                ${slot.ergoException ? '<span class="tag-ergo">Exceção Ergonômica</span>' : ""}
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+              <span class="${slot.operator ? "operator-highlight" : ""}" style="${slot.operator ? "cursor:pointer;" : "font-weight:800;font-size:0.95rem;cursor:pointer;"}" title="Clique para alternar Saída temporária" onclick="window.__setStatus('${p}','saida_temporaria')">${regOpMainText}</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                ${canShowAddOperatorControl(slot) ? `<button type="button" style="padding:4px 9px;font-size:0.74rem;border-radius:999px;" onclick="event.stopPropagation();window.__focusPost('${p}')">Escalar / Adicionar</button>` : ""}
+                <button type="button" style="padding:4px 9px;font-size:0.74rem;border-radius:999px;" onclick="event.stopPropagation();window.__setStatus('${p}','saida_temporaria')">Saída temp.</button>
+              </div>
+            </div>
+            <div class="quick-op-picker" data-picker-post="${p}">
+              <input type="text" class="op-search-input" placeholder="Buscar operador..." oninput="window.__filterOpChips('${p}', this.value)" />
+              ${(state.operators || []).length
+                ? (state.operators || []).map((op) => `<button type="button" class="op-chip-btn" onclick="window.__quickAssign('${p}', '${escapeJsSingle(op)}')">${op}</button>`).join("")
+                : `<span style="font-size:0.75rem;color:var(--muted);">Nenhum operador cadastrado.</span>`
+              }
+            </div>
+            ${canShowAddOperatorControl(slot) ? `
+            <select aria-label="Adicionar operador CX ${p}" style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #0f172a;font-weight:800;" onchange="if(this.value){window.__quickAssign('${p}', this.value); this.value='';}">
+              <option value="">+ Adicionar operador no CX ${p}...</option>
+              ${(state.operators || []).map((op) => `<option value="${op.replace(/"/g, "&quot;")}">${op}</option>`).join("")}
+            </select>
+            ` : ""}
+            <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;">
+              <label style="display:inline-flex;align-items:center;gap:3px;background:#ffffff;color:#0f172a;padding:4px 6px;border-radius:9px;border:1.5px solid #0f172a;font-size:0.74rem;font-weight:800;white-space:nowrap;min-width:0;flex:1 1 auto;">
+                <span>Ocorr.:</span>
+                <select class="lunch-time-input" style="width:100%;min-width:0;flex:1 1 95px;padding:3px 5px;border-radius:6px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;" aria-label="Ocorrência CX ${p}" onchange="window.__setOcc('${p}', this.value)">
+                  <option value="" ${slot.occurrence === "" ? "selected" : ""}>Nenhuma</option>
+                  <option value="Outro Setor" ${slot.occurrence === "Outro Setor" ? "selected" : ""}>Outro Setor</option>
+                  <option value="Médico" ${slot.occurrence === "Médico" ? "selected" : ""}>Médico</option>
+                  <option value="Banco de Horas" ${slot.occurrence === "Banco de Horas" ? "selected" : ""}>Banco de Horas</option>
+                  <option value="Devolução" ${slot.occurrence === "Devolução" ? "selected" : ""}>Devolução</option>
+                </select>
+              </label>
+              <label for="lunch_${p}" style="display:inline-flex;align-items:center;gap:3px;background:#ffffff;color:#0f172a;padding:4px 6px;border-radius:9px;border:1.5px solid #0f172a;font-size:0.72rem;font-weight:800;white-space:nowrap;flex:0 0 auto;">
+                <span>horário/Rf:</span>
+                <input
+                  id="lunch_${p}"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="5"
+                  placeholder="12:30"
+                  aria-label="horário/Rf CX ${p}"
+                  value="${escapeHtmlAttr(slot.lunchTime || "")}"
+                  style="width:58px;padding:2px 5px;border-radius:6px;border:1px solid #0f172a;font-weight:800;font-size:0.78rem;text-align:center;"
+                  oninput="const masked = maskLiveTimeHHMM(this.value); this.value = masked; if (this.setSelectionRange) this.setSelectionRange(masked.length, masked.length);"
+                  onkeydown="if (event.key === 'Enter') { event.preventDefault(); const fin = finalizeTimeHHMM(this.value); this.value = fin; window.__setLunchTime('${p}', fin); }"
+                  onblur="const fin = finalizeTimeHHMM(this.value); this.value = fin; if (fin !== '${escapeJsSingle(slot.lunchTime || "")}') { window.__setLunchTime('${p}', fin); }"
+                />
+              </label>
+            </div>
+            ${slot.occurrence ? `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:0.76rem;font-weight:800;">
+                <span>Hora ocorrência:</span>
+                <input type="time" class="occ-time-input" aria-label="Hora da ocorrência CX ${p}" value="${slot.occurrenceTime || ""}" onchange="window.__setOccTime('${p}', this.value)" />
+              </div>
+            ` : ""}
+            <div class="status-actions">
+              <button type="button" class="btn-green" onclick="window.__setStatus('${p}','ativo')">Ativo</button>
+              <button type="button" class="btn-blue" onclick="window.__setStatus('${p}','intervalo')">X</button>
+              <button type="button" class="btn-red" onclick="window.__setStatus('${p}','fechado')">Fechado</button>
+              <button type="button" onclick="window.__setStatus('${p}','fechado')">Limpar</button>
+            </div>
           `;
-        })
-        .join("");
-    }
+          card.addEventListener("click", (ev) => {
+            if (ev.target.closest("button, select, input")) return;
+            window.__focusPost(p);
+          });
+          grid.appendChild(card);
+        });
 
-    function configurarEventos() {
-      const select = document.getElementById("setorSelect");
-      const btnAdd = document.getElementById("btnAdd");
-      const btnResetSetor = document.getElementById("btnResetSetor");
-      const btnLimparTudo = document.getElementById("btnLimparTudo");
-      const lista = document.getElementById("listaOperadores");
+        if (grid.children.length === 0) {
+          const emptyBox = document.createElement("div");
+          emptyBox.style.cssText = "grid-column: 1 / -1; padding: 18px; border-radius: 12px; background: #f8fafc; border: 1px dashed #94a3b8; text-align: center; color: #334155;";
+          emptyBox.innerHTML = `
+            <div style="font-weight: 800; margin-bottom: 8px;">Nenhum caixa corresponde ao filtro atual ("${state.filter}").</div>
+            <button type="button" class="btn-primary" id="btnResetEmptyFilter">Mostrar Todos os Caixas (05 ao 22)</button>
+          `;
+          grid.appendChild(emptyBox);
+          const resetBtn = document.getElementById("btnResetEmptyFilter");
+          if (resetBtn) {
+            resetBtn.addEventListener("click", () => {
+              state.filter = "todos";
+              syncFilterButtonsUI();
+              saveState();
+              renderRegistersGrid();
+            });
+          }
+        }
+      }
 
-      select.addEventListener("change", (evento) => {
-        setorAtual = evento.target.value;
-        salvarTudoLocalmente();
-        renderizar();
-      });
+      function animateCounter(elId, newVal) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const prevVal = Number(el.textContent) || 0;
+        el.textContent = String(newVal);
+        if (prevVal !== newVal) {
+          el.classList.remove("bump");
+          void el.offsetWidth;
+          el.classList.add("bump");
+          setTimeout(() => el.classList.remove("bump"), 320);
+        }
+      }
 
-      btnAdd.addEventListener("click", adicionarOperador);
+      function renderCounters() {
+        const posts = state.schedule[state.currentDay] || createEmptyDay();
+        let ativos = 0;
+        let intervalo = 0;
+        let fechado = 0;
+        let ocorrencias = 0;
+        let occOutro = 0;
+        let occMedico = 0;
+        let occBanco = 0;
+        let occDevolucao = 0;
 
-      btnResetSetor.addEventListener("click", () => {
-        const confirmar = confirm("Restaurar os operadores padrão apenas deste setor?");
-        if (!confirmar) return;
-        estadoEscala[setorAtual] = clonar(DADOS_INICIAIS[setorAtual] || []);
-        salvarTudoLocalmente();
-        renderizar();
-      });
+        REGISTERS.forEach((p) => {
+          const s = posts[p];
+          if (!s) return;
+          if (s.status === "ativo") ativos++;
+          else if (s.status === "intervalo") intervalo++;
+          else if (s.status === "fechado" || s.status === "saida" || s.status === "livre") fechado++;
+        });
 
-      btnLimparTudo.addEventListener("click", () => {
-        const confirmar = confirm("Apagar todos os dados salvos no navegador e voltar ao padrão?");
-        if (!confirmar) return;
-        localStorage.removeItem(STORAGE_KEY_ESCALA);
-        localStorage.removeItem(STORAGE_KEY_SETOR);
-        estadoEscala = clonar(DADOS_INICIAIS);
-        setorAtual = carregarSetorInicial(estadoEscala);
-        salvarTudoLocalmente();
-        renderizar();
-      });
+        ALL_POSTS.forEach((p) => {
+          const s = posts[p];
+          if (!s) return;
+          if (s.occurrence) {
+            ocorrencias++;
+            const normOcc = normalizeKey(s.occurrence);
+            if (normOcc === "outro setor") occOutro++;
+            else if (normOcc === "medico") occMedico++;
+            else if (normOcc === "banco de horas") occBanco++;
+            else if (normOcc === "devolucao") occDevolucao++;
+          }
+        });
 
-      lista.addEventListener("click", (evento) => {
-        const botao = evento.target.closest("button[data-acao]");
-        if (!botao) return;
+        animateCounter("countAtivos", ativos);
+        animateCounter("countIntervalo", intervalo);
+        animateCounter("countFechado", fechado);
+        animateCounter("countOcorrencias", ocorrencias);
+        animateCounter("countOccOutro", occOutro);
+        animateCounter("countOccMedico", occMedico);
+        animateCounter("countOccBanco", occBanco);
+        animateCounter("countOccDevolucao", occDevolucao);
+        syncFilterButtonsUI();
+      }
 
-        const acao = botao.getAttribute("data-acao");
-        const id = botao.getAttribute("data-id");
+      function renderSessionBadge() {
+        const badge = document.getElementById("sessionBadge");
+        if (!badge) return;
+        if (state.currentUser) {
+          badge.textContent = `${state.currentUser.name} · ${state.currentUser.roleLabel}`;
+        } else {
+          badge.textContent = "Login obrigatório para alterar";
+        }
+        renderAuthActionButton();
+      }
 
-        if (acao === "status") {
-          alternarStatusOperador(id);
-        } else if (acao === "posto") {
-          editarPostoOperador(id);
+      function getPostDayOperatorsList(dayKey, post, customPostsObj, customAuditArr) {
+        const dayObj = DAYS.find((d) => d.key === dayKey);
+        const dayLabel = dayObj ? dayObj.label : dayKey;
+        const posts = customPostsObj || (state.schedule[dayKey] || createEmptyDay());
+        const auditSource = Array.isArray(customAuditArr) ? customAuditArr : (state.auditLog || []);
+        const slot = posts[post] || {};
+        const names = [];
+
+        const pushName = (raw) => {
+          const clean = String(raw || "").trim();
+          if (!clean) return;
+          const norm = normalizeKey(clean);
+          if (!norm || norm === "livre" || norm === "fechado" || norm === "operador") return;
+          if (!names.some((existing) => normalizeKey(existing) === norm)) {
+            names.push(clean);
+          }
+        };
+
+        if (Array.isArray(slot.operatorHistory)) {
+          slot.operatorHistory.forEach((op) => pushName(op));
+        }
+
+        auditSource.slice().reverse().forEach((entry) => {
+          if (entry.day !== dayLabel || !entry.action) return;
+          const m = entry.action.match(/^Posto ([^:]+): ([^(\[·]+)/);
+          if (m) {
+            const loggedPost = m[1].trim();
+            if (loggedPost === post || (post === "AA-01" && normalizeKey(loggedPost) === "autoatendimento")) {
+              pushName(m[2]);
+            }
+          }
+        });
+
+        if (slot.lastOperator) pushName(slot.lastOperator);
+        if (slot.operator) pushName(slot.operator);
+
+        return names;
+      }
+
+      function preparePrintSheet() {
+        const dayObj = DAYS.find((d) => d.key === state.currentDay);
+        document.getElementById("printEmpresaVal").textContent = state.printMeta.empresa || "";
+        document.getElementById("printLojaVal").textContent = state.printMeta.loja || "";
+        document.getElementById("printFiscalVal").textContent = state.printMeta.fiscal || "";
+        document.getElementById("printDayTitle").textContent = `Escala (${dayObj ? dayObj.full : state.currentDay}) · Caixas 05 ao 22 + Autoatendimento`;
+
+        const theadRow = document.querySelector(".print-table thead tr");
+        if (theadRow) {
+          theadRow.innerHTML = `
+            <th>Caixa</th>
+            <th>Operador Atual</th>
+            <th>Operadores do Dia no Caixa</th>
+            <th>Refeição</th>
+            <th>Status</th>
+            <th>Ocorrências / Exceção Ergonômica</th>
+          `;
+        }
+
+        const tbody = document.getElementById("printTableBody");
+        if (!tbody) return;
+        tbody.innerHTML = "";
+        const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
+
+        ALL_POSTS.forEach((p) => {
+          const slot = dayPosts[p] || { operator: "", lastOperator: "", status: "fechado", occurrence: "", ergoException: false };
+          const allOpsForPost = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog);
+          const isClosed = slot.status === "fechado" || slot.status === "saida" || slot.status === "livre";
+          const opPrint = slot.operator
+            ? slot.operator
+            : (slot.lastOperator ? `${slot.lastOperator} (Fechado)` : "");
+          const statusPrint = isClosed ? "FECHADO" : getStatusLabel(slot.status).toUpperCase();
+          const occPrint = formatOccurrenceAndErgoText(slot, state.currentDay, p, state.auditLog) || "-";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${p === "AA-01" ? "Autoatendimento" : `CX ${p}`}</td>
+            <td>${opPrint}</td>
+            <td>${allOpsForPost.join(", ") || "-"}</td>
+            <td>${slot.lunchTime || ""}</td>
+            <td>${statusPrint}</td>
+            <td>${occPrint}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function openModal(title, bodyHtml) {
+        try {
+          const backdrop = document.getElementById("modalBackdrop");
+          const titleEl = document.getElementById("modalTitle");
+          const bodyEl = document.getElementById("modalBody");
+          if (!backdrop || !titleEl || !bodyEl) return;
+          titleEl.textContent = title || "Acesso";
+          bodyEl.innerHTML = bodyHtml || "";
+          backdrop.style.pointerEvents = "auto";
+          backdrop.classList.add("open");
+          backdrop.setAttribute("aria-hidden", "false");
+        } catch (err) {}
+      }
+
+      function closeModal() {
+        const backdrop = document.getElementById("modalBackdrop");
+        if (!backdrop) return;
+        backdrop.classList.remove("open");
+        backdrop.style.pointerEvents = "none";
+        backdrop.setAttribute("aria-hidden", "true");
+        const bodyEl = document.getElementById("modalBody");
+        if (bodyEl) bodyEl.innerHTML = "";
+      }
+
+      function openLoginModal(pendingAction, actionLabel) {
+        const reasonHtml = actionLabel
+          ? `<p style="font-size:0.84rem;color:#1e3a8a;background:#eff6ff;border:1px solid #93c5fd;padding:9px 12px;border-radius:10px;">É necessário fazer login para ${actionLabel}.</p>`
+          : `<p style="font-size:0.84rem;color:var(--muted);">Entre com seu usuário da equipe para alterar a escala.</p>`;
+
+        const logoutBtnHtml = state.currentUser
+          ? `<button type="button" class="btn-red" id="btnLogoutUser">Sair (${state.currentUser.name})</button>`
+          : `<button type="button" id="btnCancelLogin">Fechar</button>`;
+
+        openModal("Login da Equipe", `
+          ${reasonHtml}
+          <div class="field-group">
+            <label for="loginUser">Login</label>
+            <input type="text" id="loginUser" autocomplete="username" />
+          </div>
+          <div class="field-group">
+            <label for="loginPass">Senha</label>
+            <input type="password" id="loginPass" autocomplete="current-password" />
+          </div>
+          <div class="error-text" id="loginError"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:4px;">
+            ${logoutBtnHtml}
+            <button type="button" class="btn-primary" id="btnSubmitLogin">Entrar</button>
+          </div>
+        `);
+
+        const submitLogin = () => {
+          const u = normalizeKey(document.getElementById("loginUser").value || "");
+          const p = normalizeKey(document.getElementById("loginPass").value || "");
+          const found = state.staff.find((s) => normalizeKey(s.login) === u && normalizeKey(s.pass) === p);
+          if (!found) {
+            document.getElementById("loginError").textContent = "Login ou senha inválidos.";
+            return;
+          }
+          state.currentUser = found;
+          addAudit("Login realizado");
+          saveState();
+          renderSessionBadge();
+          closeModal();
+          if (typeof pendingAction === "function") {
+            pendingAction();
+          }
+        };
+
+        document.getElementById("btnSubmitLogin").addEventListener("click", submitLogin);
+        const cancelBtn = document.getElementById("btnCancelLogin");
+        if (cancelBtn) {
+          cancelBtn.addEventListener("click", () => closeModal());
+        }
+        const logoutBtn = document.getElementById("btnLogoutUser");
+        if (logoutBtn) {
+          logoutBtn.addEventListener("click", () => {
+            addAudit("Sessão encerrada");
+            state.currentUser = null;
+            saveState();
+            renderSessionBadge();
+            closeModal();
+          });
+        }
+        document.getElementById("loginPass").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") submitLogin();
+        });
+      }
+
+      function removeStaffMember(targetLogin) {
+        const cleanTarget = normalizeKey(targetLogin || "");
+        if (!cleanTarget || isCreatorEntry(cleanTarget)) return;
+        requireAuthenticatedEditor(() => {
+          const targetObj = state.staff.find((s) => normalizeKey(s.login) === cleanTarget);
+          if (!targetObj || isCreatorEntry(targetObj)) return;
+          state.staff = state.staff.filter((s) => normalizeKey(s.login) !== cleanTarget);
+          addAudit(`Removeu membro da equipe: ${targetObj.name}`);
+          saveState();
+          openTeamModal();
+        }, "excluir membro da equipe");
+      }
+
+      function openTeamModal() {
+        const canManageStaff = Boolean(state.currentUser && ["admin", "chefe", "fiscal"].includes(state.currentUser.role));
+        const rows = state.staff.map((m) => {
+          const protectedCreator = isCreatorEntry(m);
+          const actionControl = protectedCreator
+            ? `<span class="badge badge-creator">Criador (Protegido)</span>`
+            : (canManageStaff
+                ? `<button type="button" class="btn-red" style="padding:5px 10px;font-size:0.76rem;" onclick="window.__removeStaff('${escapeJsSingle(m.login)}')">Excluir</button>`
+                : `<span class="badge">${m.role}</span>`);
+          return `
+          <div class="team-item">
+            <div>
+              <strong>${m.name}</strong> · <span>${m.roleLabel}</span>
+              <div style="font-size:0.78rem;color:var(--muted);">Login: <code>${m.login}</code> · Senha: <code>${m.pass}</code></div>
+            </div>
+            ${actionControl}
+          </div>
+        `;
+        }).join("");
+
+        const addSection = canManageStaff ? `
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+          <strong>Cadastrar novo operador/membro (gera login e senha automaticamente)</strong>
+          <div class="field-group">
+            <label for="newStaffName">Nome completo ou primeiro nome</label>
+            <input type="text" id="newStaffName" placeholder="Ex.: Mariana Souza" />
+          </div>
+          <div class="field-group">
+            <label for="newStaffRole">Função</label>
+            <select id="newStaffRole">
+              <option value="fiscal">Fiscal</option>
+              <option value="chefe">Chefe Frente de Caixa</option>
+            </select>
+          </div>
+          <button type="button" class="btn-primary" id="btnSaveStaff">Adicionar à Equipe / Operadores</button>
+        ` : `<p style="font-size:0.84rem;color:var(--muted);">Faça login como Fiscal, Chefe Frente de Caixa ou Criador para cadastrar ou excluir.</p>`;
+
+        openModal("Equipe da Frente de Caixa", `<div class="team-list">${rows}</div>${addSection}`);
+
+        if (canManageStaff) {
+          document.getElementById("btnSaveStaff").addEventListener("click", () => {
+            const name = (document.getElementById("newStaffName").value || "").trim();
+            const role = document.getElementById("newStaffRole").value;
+            const login = firstNameLogin(name);
+            const pass = firstThreePass(name);
+            if (!name || !login || pass.length < 3) return;
+            const entry = buildStaffEntry(
+              name,
+              role,
+              role === "chefe" ? "Chefe Frente de Caixa" : "Fiscal"
+            );
+            const existingIdx = state.staff.findIndex((s) => normalizeKey(s.login) === entry.login);
+            if (existingIdx >= 0) {
+              if (isCreatorEntry(state.staff[existingIdx])) return;
+              state.staff[existingIdx] = entry;
+            } else {
+              state.staff.push(entry);
+            }
+            if (!Array.isArray(state.operators)) state.operators = [];
+            if (!state.operators.some((op) => normalizeKey(op) === normalizeKey(entry.name))) {
+              state.operators.push(entry.name);
+              state.operators.sort((a, b) => a.localeCompare(b, "pt-BR"));
+            }
+            addAudit(`Cadastrou ${entry.name} (${entry.role}) · login ${entry.login}`);
+            saveState();
+            openTeamModal();
+          });
+        }
+      }
+
+      function openPrintConfigModal() {
+        openModal("Folha de Impressão · Caixas 05 ao 22 + Autoatendimento", `
+          <div class="field-group">
+            <label for="metaEmpresa">Empresa (opcional — deixe em branco para preencher à mão)</label>
+            <input type="text" id="metaEmpresa" value="${state.printMeta.empresa || ""}" />
+          </div>
+          <div class="field-group">
+            <label for="metaLoja">Loja (opcional — deixe em branco para preencher à mão)</label>
+            <input type="text" id="metaLoja" value="${state.printMeta.loja || ""}" />
+          </div>
+          <div class="field-group">
+            <label for="metaFiscal">Nome do Fiscal (opcional — deixe em branco para preencher à mão)</label>
+            <input type="text" id="metaFiscal" value="${state.printMeta.fiscal || ""}" />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+            <button type="button" class="btn-primary" id="btnConfirmPrint">Gerar / Imprimir</button>
+          </div>
+        `);
+
+        document.getElementById("btnConfirmPrint").addEventListener("click", () => {
+          state.printMeta = {
+            empresa: (document.getElementById("metaEmpresa").value || "").trim(),
+            loja: (document.getElementById("metaLoja").value || "").trim(),
+            fiscal: (document.getElementById("metaFiscal").value || "").trim()
+          };
+          saveState();
+          preparePrintSheet();
+          closeModal();
+          setTimeout(() => {
+            window.print();
+          }, 80);
+        });
+      }
+
+      function openAuditModal() {
+        const items = state.auditLog.length
+          ? state.auditLog.map((a) => `<div class="team-item"><span><strong>${a.time}</strong> · ${a.day} · ${a.actor}: ${a.action}</span></div>`).join("")
+          : `<p style="color:var(--muted);font-size:0.85rem;">Nenhum registro de auditoria ainda.</p>`;
+        openModal("Registro de Auditoria", `<div class="team-list">${items}</div>`);
+      }
+
+      function exportCsv() {
+        const dayObj = DAYS.find((d) => d.key === state.currentDay);
+        const dayLabel = dayObj ? dayObj.full : state.currentDay;
+        const dayPosts = state.schedule[state.currentDay] || createEmptyDay();
+        const lines = ["Dia;Posto;Operador_Atual;Todos_Operadores_No_Caixa_Hoje;Horario_Refeicao;Status;Ocorrencias_E_Excecao_Ergonomica;Excecao_Ergonomica"];
+        ALL_POSTS.forEach((p) => {
+          const s = dayPosts[p];
+          const postCsvLabel = p === "AA-01" ? "Autoatendimento" : p;
+          const allOps = getPostDayOperatorsList(state.currentDay, p, dayPosts, state.auditLog).join(", ");
+          const opCsvLabel = s.operator ? s.operator : (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
+          const occCsvLabel = formatOccurrenceAndErgoText(s, state.currentDay, p, state.auditLog);
+          lines.push([
+            dayLabel,
+            `"${postCsvLabel.replace(/"/g, '""')}"`,
+            `"${opCsvLabel.replace(/"/g, '""')}"`,
+            `"${allOps.replace(/"/g, '""')}"`,
+            `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
+            getStatusLabel(s.status),
+            `"${occCsvLabel.replace(/"/g, '""')}"`,
+            s.ergoException ? "Sim" : "Não"
+          ].join(";"));
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `escala_${state.currentDay}_desktop.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function generateOpeningScale() {
+        return requireAuthenticatedEditor(() => {
+          commitOpeningScale();
+        }, "gerar escala de abertura");
+      }
+
+      function commitOpeningScale() {
+        const posts = state.schedule[state.currentDay];
+        let count = 0;
+        REGISTERS.forEach((p, idx) => {
+          if (!posts[p].operator) {
+            const label = `Abertura ${idx + 1}`;
+            posts[p].operator = label;
+            posts[p].lastOperator = label;
+            appendOperatorToHistory(posts[p], label);
+            posts[p].status = "ativo";
+            count++;
+          }
+        });
+        addAudit(`Gerou escala de abertura (${count} caixas preenchidos)`);
+        saveState();
+        renderAll();
+      }
+
+      function getOperatorHistoryStats(dayKey) {
+        const stats = {};
+        const ensureOp = (rawName) => {
+          const clean = String(rawName || "").trim();
+          const key = normalizeKey(clean);
+          if (!key) return null;
+          if (!stats[key]) {
+            stats[key] = { name: clean, totalCount: 0, postCounts: {}, lastPost: "" };
+          }
+          return stats[key];
+        };
+
+        (state.operators || []).forEach((op) => ensureOp(op));
+
+        const reports = state.monthlyReports || {};
+        Object.keys(reports).sort().forEach((dateStr) => {
+          const rep = reports[dateStr];
+          if (!rep || !rep.posts) return;
+          ALL_POSTS.forEach((p) => {
+            const slot = rep.posts[p];
+            const opName = (slot && (slot.operator || slot.lastOperator)) || "";
+            const st = ensureOp(opName);
+            if (st) {
+              st.totalCount += 1;
+              st.postCounts[p] = (st.postCounts[p] || 0) + 1;
+              st.lastPost = p;
+            }
+          });
+        });
+
+        DAYS.forEach((d) => {
+          const dayPosts = state.schedule[d.key] || {};
+          ALL_POSTS.forEach((p) => {
+            const slot = dayPosts[p];
+            const opName = (slot && (slot.operator || slot.lastOperator)) || "";
+            const st = ensureOp(opName);
+            if (st) {
+              st.totalCount += 1;
+              st.postCounts[p] = (st.postCounts[p] || 0) + 1;
+              if (d.key !== dayKey) st.lastPost = p;
+            }
+          });
+        });
+
+        const curPosts = state.schedule[dayKey] || {};
+        ALL_POSTS.forEach((p) => {
+          const slot = curPosts[p];
+          const opName = (slot && (slot.operator || slot.lastOperator)) || "";
+          const st = ensureOp(opName);
+          if (st) {
+            st.totalCount += 1;
+            st.postCounts[p] = (st.postCounts[p] || 0) + 1;
+          }
+        });
+
+        (state.auditLog || []).slice().reverse().forEach((entry) => {
+          const match = entry.action && entry.action.match(/^Posto ([^:]+): ([^(\[]+)/);
+          if (match) {
+            const p = match[1].trim();
+            const opName = match[2].trim();
+            if (normalizeKey(opName) !== "livre" && normalizeKey(opName) !== "fechado") {
+              const st = ensureOp(opName);
+              if (st) {
+                st.postCounts[p] = (st.postCounts[p] || 0) + 1;
+                st.lastPost = p;
+              }
+            }
+          }
+        });
+
+        return stats;
+      }
+
+      function commitAutomaticScale(mode) {
+        const opsList = (state.operators || []).map((o) => String(o || "").trim()).filter(Boolean);
+        if (!opsList.length) {
+          openOperatorsModal();
+          return;
+        }
+
+        const dayKey = state.currentDay;
+        const posts = state.schedule[dayKey];
+        const stats = getOperatorHistoryStats(dayKey);
+        const usedKeys = new Set();
+
+        if (mode === "empty_only") {
+          ALL_POSTS.forEach((p) => {
+            if (posts[p] && posts[p].operator) {
+              usedKeys.add(normalizeKey(posts[p].operator));
+            }
+          });
+        }
+
+        let assignedCount = 0;
+        ALL_POSTS.forEach((p, idx) => {
+          const slot = posts[p];
+          if (!slot) return;
+          if (mode === "empty_only" && slot.operator) return;
+
+          const candidates = opsList.map((opName, opIdx) => {
+            const key = normalizeKey(opName);
+            const st = stats[key] || { totalCount: 0, postCounts: {}, lastPost: "" };
+            const postCount = st.postCounts[p] || 0;
+            const isUsed = usedKeys.has(key);
+            const ergoWarn = checkErgonomicRule(dayKey, p, opName);
+            const repeatedPost = postCount > 0 || Boolean(ergoWarn);
+
+            let penalty = 0;
+            if (isUsed) penalty += 1000000;
+            if (repeatedPost) penalty += 50000;
+            if (ergoWarn) penalty += 10000;
+            penalty += postCount * 1000;
+            penalty += st.totalCount * 5;
+            penalty += ((opIdx + idx) % opsList.length) * 0.5;
+
+            return { opName, key, penalty };
+          });
+
+          candidates.sort((a, b) => a.penalty - b.penalty);
+          const chosen = candidates[0];
+          if (chosen) {
+            slot.operator = chosen.opName;
+            slot.lastOperator = chosen.opName;
+            appendOperatorToHistory(slot, chosen.opName);
+            slot.status = "ativo";
+            slot.ergoException = false;
+            usedKeys.add(chosen.key);
+            assignedCount++;
+            addAudit(`Posto ${formatPostLabel(p)}: ${chosen.opName} [Escala Automática]`);
+          }
+        });
+
+        saveState();
+        renderAll();
+        return assignedCount;
+      }
+
+      function openAutoScaleModal() {
+        const totalOps = (state.operators || []).length;
+        if (!totalOps) {
+          openModal("Escala Automática", `
+            <p style="font-size:0.88rem;color:var(--muted);">
+              Você ainda não cadastrou operadores. Cadastre todos os operadores do turno primeiro para gerar a escala automática.
+            </p>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+              <button type="button" class="btn-primary" id="btnGoRegisterOps">Cadastrar Operadores Agora</button>
+            </div>
+          `);
+          document.getElementById("btnGoRegisterOps").addEventListener("click", () => {
+            closeModal();
+            openOperatorsModal();
+          });
+          return;
+        }
+
+        openModal("Gerar Escala Automática", `
+          <p style="font-size:0.86rem;color:var(--text);">
+            <strong>${totalOps} operador(es) cadastrado(s)</strong> encontrado(s). O sistema distribui os operadores evitando repetir o mesmo posto da última operação/dia anterior e priorizando o rodízio com base no histórico.
+          </p>
+          <div class="field-group">
+            <label for="autoScaleMode">Como deseja preencher os postos (Autoatendimento e CX 05–22)?</label>
+            <select id="autoScaleMode">
+              <option value="empty_only">Preencher apenas postos fechados/vazios (mantém os já escalados)</option>
+              <option value="all_posts">Preencher / redistribuir todos os postos do dia</option>
+            </select>
+          </div>
+          <div style="font-size:0.8rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);padding:10px;border-radius:10px;">
+            Operadores cadastrados: <strong>${escapeHtmlAttr((state.operators || []).join(", "))}</strong>
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+            <button type="button" onclick="window.__closeModal()">Cancelar</button>
+            <button type="button" class="btn-green" id="btnConfirmAutoScale">Gerar Escala Automática</button>
+          </div>
+        `);
+
+        document.getElementById("btnConfirmAutoScale").addEventListener("click", () => {
+          requireAuthenticatedEditor(() => {
+            const mode = document.getElementById("autoScaleMode").value || "empty_only";
+            commitAutomaticScale(mode);
+            closeModal();
+          }, "gerar escala automática");
+        });
+      }
+
+      function renderReportTableHtml(reportObj) {
+        const posts = (reportObj && reportObj.posts) || createEmptyDay();
+        const repDayKey = (reportObj && reportObj.dayKey) || state.currentDay;
+        const repAudit = (reportObj && Array.isArray(reportObj.audit)) ? reportObj.audit : state.auditLog;
+
+        const rows = ALL_POSTS.map((p) => {
+          const s = posts[p] || {};
+          const postLabel = p === "AA-01" ? "Autoatendimento" : `CX ${p}`;
+          const allOps = getPostDayOperatorsList(repDayKey, p, posts, repAudit);
+          const allOpsHtml = allOps.length
+            ? allOps.map((name, i) => `<span style="display:inline-block;padding:2px 7px;margin:2px 3px 2px 0;border-radius:999px;background:#eff6ff;color:#1e3a8a;border:1px solid #93c5fd;font-weight:800;font-size:0.74rem;">${i + 1}. ${name}</span>`).join("")
+            : `<span style="color:#64748b;">Nenhum operador</span>`;
+          const isClosed = s.status === "fechado" || s.status === "saida" || s.status === "livre";
+          const stLabel = isClosed ? "FECHADO" : getStatusLabel(s.status || "fechado").toUpperCase();
+          const occText = formatOccurrenceAndErgoText(s, repDayKey, p, repAudit);
+          const occHtml = occText
+            ? `<span style="font-weight:800;color:#0f172a;">${escapeHtmlAttr(occText)}</span>`
+            : `<span style="color:#64748b;">-</span>`;
+          const rfLabel = s.lunchTime || "-";
+          return `
+            <tr>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;font-weight:800;white-space:nowrap;">${postLabel}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${allOpsHtml}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;font-weight:700;">${stLabel}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${occHtml}</td>
+              <td style="padding:7px 8px;border-bottom:1px solid #e2e8f0;">${rfLabel}</td>
+            </tr>
+          `;
+        }).join("");
+
+        return `
+          <div style="max-height:310px;overflow:auto;border:1px solid var(--border);border-radius:10px;background:#ffffff;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
+              <thead>
+                <tr style="background:#f1f5f9;text-align:left;">
+                  <th style="padding:7px 8px;">Caixa</th>
+                  <th style="padding:7px 8px;">Operadores que operaram no dia</th>
+                  <th style="padding:7px 8px;">Status</th>
+                  <th style="padding:7px 8px;">Ocorrências / Exceção Ergonômica</th>
+                  <th style="padding:7px 8px;">Refeição</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function exportMonthlyDateCsv(dateStr, reportObj) {
+        const posts = (reportObj && reportObj.posts) || createEmptyDay();
+        const repDayKey = (reportObj && reportObj.dayKey) || state.currentDay;
+        const repAudit = (reportObj && Array.isArray(reportObj.audit)) ? reportObj.audit : state.auditLog;
+        const lines = ["Data_Referencia;Dia_Semana;Posto;Operadores_No_Caixa_No_Dia;Operador_Atual;Horario_Refeicao;Status;Ocorrencias_E_Excecao_Ergonomica;Excecao_Ergonomica"];
+        ALL_POSTS.forEach((p) => {
+          const s = posts[p] || {};
+          const postCsvLabel = p === "AA-01" ? "Autoatendimento" : p;
+          const allOps = getPostDayOperatorsList(repDayKey, p, posts, repAudit).join(", ");
+          const opCsv = s.operator || (s.lastOperator ? `${s.lastOperator} (Fechado)` : "");
+          const occCsv = formatOccurrenceAndErgoText(s, repDayKey, p, repAudit);
+          lines.push([
+            dateStr,
+            `"${(reportObj && reportObj.dayLabel) || ""}"`,
+            `"${postCsvLabel.replace(/"/g, '""')}"`,
+            `"${allOps.replace(/"/g, '""')}"`,
+            `"${opCsv.replace(/"/g, '""')}"`,
+            `"${(s.lunchTime || "").replace(/"/g, '""')}"`,
+            getStatusLabel(s.status || "fechado"),
+            `"${occCsv.replace(/"/g, '""')}"`,
+            s.ergoException ? "Sim" : "Não"
+          ].join(";"));
+        });
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `relatorio_${dateStr}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      function openMonthlyReportModal(presetDate) {
+        snapshotDateReport(getTodayDateString());
+        const reports = state.monthlyReports || {};
+        const dates = Object.keys(reports).sort().reverse();
+        const selectedDate = presetDate || (dates[0] || getTodayDateString());
+        const currentMonthPrefix = selectedDate.slice(0, 7);
+        const monthDates = dates.filter((d) => d.startsWith(currentMonthPrefix));
+        const activeRep = reports[selectedDate] || null;
+
+        const chipsHtml = monthDates.length
+          ? monthDates.map((d) => {
+              const rep = reports[d];
+              const isSel = d === selectedDate;
+              return `<button type="button" class="${isSel ? "btn-primary" : ""}" style="padding:4px 9px;font-size:0.76rem;" onclick="window.__selectReportDate('${d}')">${d.slice(8, 10)}/${d.slice(5, 7)} (${rep.dayLabel ? rep.dayLabel.slice(0, 3) : ""})</button>`;
+            }).join("")
+          : `<span style="font-size:0.78rem;color:var(--muted);">Nenhum dia salvo neste mês ainda.</span>`;
+
+        const previewHtml = activeRep
+          ? `
+            <div style="font-size:0.8rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+              <span><strong>Data:</strong> ${activeRep.date} (${activeRep.dayLabel || ""})</span>
+              <span><strong>Atualizado:</strong> ${activeRep.savedAt || "--:--"} por ${activeRep.actor || "Operação"}</span>
+            </div>
+            ${renderReportTableHtml(activeRep)}
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+              <button type="button" class="btn-green" id="btnExportSelectedDateCsv">Baixar CSV do Dia</button>
+              <button type="button" class="btn-blue" id="btnLoadDateIntoScale">Carregar no Dia Atual</button>
+            </div>
+          `
+          : `<p style="font-size:0.84rem;color:var(--muted);background:#f8fafc;border:1px solid var(--border);padding:10px;border-radius:10px;">
+              Ainda não há relatório arquivado para <strong>${selectedDate}</strong>. Clique em <strong>Salvar Dia Atual Nesta Data</strong> para arquivar a escala atual nesta data.
+            </p>`;
+
+        openModal("Relatório por Dia (Operadores por Caixa)", `
+          <div class="field-group">
+            <label for="reportDatePicker">Escolha o dia específico do mês</label>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="date" id="reportDatePicker" value="${selectedDate}" style="padding:8px 10px;border-radius:10px;border:1px solid var(--border);font-weight:700;" />
+              <button type="button" class="btn-primary" id="btnSaveCurrentToDate">Salvar Dia Atual Nesta Data</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label>Dias salvos no mês (${currentMonthPrefix})</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">${chipsHtml}</div>
+          </div>
+          ${previewHtml}
+        `);
+
+        window.__selectReportDate = (d) => openMonthlyReportModal(d);
+
+        document.getElementById("reportDatePicker").addEventListener("change", (e) => {
+          if (e.target.value) openMonthlyReportModal(e.target.value);
+        });
+
+        document.getElementById("btnSaveCurrentToDate").addEventListener("click", () => {
+          const chosenDate = document.getElementById("reportDatePicker").value || selectedDate;
+          requireAuthenticatedEditor(() => {
+            snapshotDateReport(chosenDate);
+            saveState();
+            openMonthlyReportModal(chosenDate);
+          }, "salvar relatório por data");
+        });
+
+        const btnCsv = document.getElementById("btnExportSelectedDateCsv");
+        if (btnCsv && activeRep) {
+          btnCsv.addEventListener("click", () => exportMonthlyDateCsv(selectedDate, activeRep));
+        }
+
+        const btnLoad = document.getElementById("btnLoadDateIntoScale");
+        if (btnLoad && activeRep) {
+          btnLoad.addEventListener("click", () => {
+            requireAuthenticatedEditor(() => {
+              const targetDayKey = DAYS.some((d) => d.key === activeRep.dayKey) ? activeRep.dayKey : state.currentDay;
+              state.currentDay = targetDayKey;
+              const freshDay = createEmptyDay();
+              ALL_POSTS.forEach((p) => {
+                if (activeRep.posts && activeRep.posts[p]) {
+                  freshDay[p] = { ...freshDay[p], ...activeRep.posts[p] };
+                }
+              });
+              state.schedule[targetDayKey] = freshDay;
+              addAudit(`Carregou relatório do dia ${selectedDate} em ${targetDayKey.toUpperCase()}`);
+              saveState();
+              renderAll();
+              closeModal();
+            }, "carregar relatório na escala");
+          });
+        }
+      }
+
+      function bindEvents() {
+        document.querySelectorAll("#filterGroup button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            applyFilterSelection(btn.dataset.filter);
+          });
+        });
+
+        document.querySelectorAll("[data-pill-filter]").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            applyFilterSelection(pill.getAttribute("data-pill-filter"));
+          });
+        });
+
+        document.getElementById("btnForceErgo").addEventListener("click", () => {
+          if (!pendingErgoAssignment) return;
+          applyAssignment(
+            pendingErgoAssignment.post,
+            pendingErgoAssignment.opName,
+            pendingErgoAssignment.occ,
+            true
+          );
+        });
+
+        document.getElementById("btnOpeningScale").addEventListener("click", generateOpeningScale);
+        document.getElementById("btnAutoScale").addEventListener("click", openAutoScaleModal);
+        document.getElementById("btnTeamModal").addEventListener("click", openTeamModal);
+        document.getElementById("btnAuditModal").addEventListener("click", openAuditModal);
+        document.getElementById("btnMonthlyReportModal").addEventListener("click", () => openMonthlyReportModal());
+        document.getElementById("btnCloudModal").addEventListener("click", openCloudModal);
+        document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+        document.getElementById("btnPrintSheet").addEventListener("click", openPrintConfigModal);
+        document.getElementById("btnQuickPrint").addEventListener("click", openPrintConfigModal);
+        document.getElementById("btnAuthAction").addEventListener("click", openLoginModal);
+        document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+        document.getElementById("btnResetStateSafe").addEventListener("click", resetStateCompletely);
+
+        document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+          if (e.target.id === "modalBackdrop") closeModal();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeModal();
+          }
+        });
+
+        document.getElementById("btnCopyPrevDay").addEventListener("click", () => {
+          requireAuthenticatedEditor(() => {
+            const idx = DAYS.findIndex((d) => d.key === state.currentDay);
+            if (idx <= 0) return;
+            const prevKey = DAYS[idx - 1].key;
+            ALL_POSTS.forEach((p) => {
+              const prevSlot = state.schedule[prevKey][p];
+              state.schedule[state.currentDay][p] = {
+                ...prevSlot,
+                operatorHistory: prevSlot.operator ? [prevSlot.operator] : []
+              };
+            });
+            addAudit(`Copiou escala de ${DAYS[idx - 1].label}`);
+            saveState();
+            renderAll();
+          }, "copiar a escala do dia anterior");
+        });
+
+        document.getElementById("btnClearDay").addEventListener("click", () => {
+          requireAuthenticatedEditor(() => {
+            state.schedule[state.currentDay] = createEmptyDay();
+            addAudit("Limpou a escala do dia");
+            saveState();
+            renderAll();
+          }, "limpar a escala do dia");
+        });
+
+        document.getElementById("btnOpenOperatorsModal").addEventListener("click", openOperatorsModal);
+
+        window.__setStatus = setPostStatus;
+        window.__setOcc = setPostOccurrence;
+        window.__setOccTime = setPostOccurrenceTime;
+        window.__setLunchTime = setPostLunchTime;
+        window.__focusPost = (post) => {
+          requireAuthenticatedEditor(() => {
+            document.querySelectorAll(".quick-op-picker").forEach((el) => {
+              if (el.getAttribute("data-picker-post") === post) {
+                const isOpening = !el.classList.contains("open");
+                el.classList.toggle("open");
+                if (isOpening) {
+                  const searchInp = el.querySelector(".op-search-input");
+                  if (searchInp) {
+                    searchInp.value = "";
+                    el.querySelectorAll(".op-chip-btn").forEach((btn) => {
+                      btn.style.display = "inline-flex";
+                    });
+                    setTimeout(() => searchInp.focus(), 20);
+                  }
+                }
+              } else {
+                el.classList.remove("open");
+              }
+            });
+          }, "escalar operador");
+        };
+
+        window.__quickAssign = (post, opName) => {
+          if (!opName) return;
+          requireAuthenticatedEditor(() => {
+            const slot = state.schedule[state.currentDay] && state.schedule[state.currentDay][post];
+            const occ = (slot && slot.occurrence) || "";
+            const warning = checkErgonomicRule(state.currentDay, post, opName);
+            if (warning) {
+              pendingErgoAssignment = { post, opName, occ };
+              document.getElementById("ergoAlertText").textContent = warning;
+              document.getElementById("ergoAlert").classList.add("visible");
+              openModal("Alerta de Caixa e Ergonomia", `
+                <p style="font-size:0.9rem;font-weight:600;color:#78350f;background:#fef9c3;border:1px solid #facc15;padding:12px;border-radius:10px;">${warning}</p>
+                <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">
+                  <button type="button" onclick="window.__closeModal()">Cancelar</button>
+                  <button type="button" class="btn-green" id="btnModalForceErgo">Confirmar Mesmo Assim</button>
+                </div>
+              `);
+              document.getElementById("btnModalForceErgo").addEventListener("click", () => {
+                closeModal();
+                commitAssignment(post, opName, occ, true);
+              });
+              return;
+            }
+            commitAssignment(post, opName, occ, false);
+          }, "escalar operador");
+        };
+        window.__useOperator = (opName) => {
+          closeModal();
+        };
+        window.__filterOpChips = (post, query) => {
+          const normQuery = normalizeKey(query || "");
+          const picker = document.querySelector(`.quick-op-picker[data-picker-post="${post}"]`);
+          if (!picker) return;
+          picker.querySelectorAll(".op-chip-btn").forEach((btn) => {
+            const label = normalizeKey(btn.textContent || "");
+            btn.style.display = !normQuery || label.includes(normQuery) ? "inline-flex" : "none";
+          });
+        };
+        window.__closeModal = () => {
+          pendingErgoAssignment = null;
+          document.getElementById("ergoAlert").classList.remove("visible");
+          closeModal();
+        };
+        window.__removeStaff = (loginName) => {
+          removeStaffMember(loginName);
+        };
+        window.__removeOperator = (opName) => {
+          removeOperatorName(opName);
+        };
+      }
+
+      function registerOperatorName(rawName) {
+        const clean = (rawName || "").trim().slice(0, 80);
+        if (!clean) return false;
+        return requireAuthenticatedEditor(() => {
+          if (!Array.isArray(state.operators)) state.operators = [];
+          const exists = state.operators.some((item) => normalizeKey(item) === normalizeKey(clean));
+          if (!exists) {
+            state.operators.push(clean);
+            state.operators.sort((a, b) => a.localeCompare(b, "pt-BR"));
+            addAudit(`Cadastrou operador: ${clean}`);
+            saveState();
+          }
+          openOperatorsModal();
+        }, "cadastrar operador");
+      }
+
+      function removeOperatorName(targetName) {
+        if (!Array.isArray(state.operators)) return;
+        if (isCreatorEntry(targetName)) return;
+        requireAuthenticatedEditor(() => {
+          if (isCreatorEntry(targetName)) return;
+          state.operators = state.operators.filter((item) => normalizeKey(item) !== normalizeKey(targetName));
+          addAudit(`Removeu operador cadastrado: ${targetName}`);
+          saveState();
+          openOperatorsModal();
+        }, "remover operador");
+      }
+
+      function openOperatorsModal() {
+        const sortedOperators = [...(state.operators || [])].sort((a, b) => a.localeCompare(b, "pt-BR"));
+        const listItems = sortedOperators.length
+          ? sortedOperators.map((op) => `
+              <div class="team-item">
+                <strong>${op}</strong>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn-green" onclick="window.__useOperator('${escapeJsSingle(op)}')">Usar para Escalar</button>
+                  ${isCreatorEntry(op) ? `<span class="badge badge-creator">Criador (Protegido)</span>` : `<button type="button" class="btn-red" onclick="window.__removeOperator('${escapeJsSingle(op)}')">Excluir</button>`}
+                </div>
+              </div>
+            `).join("")
+          : `<p style="color:var(--muted);font-size:0.84rem;">Nenhum operador cadastrado ainda. Adicione abaixo para usar nos caixas.</p>`;
+
+        openModal("Cadastro de Operadores", `
+          <div class="field-group">
+            <label for="newOperatorRegisterInput">Nome do Operador</label>
+            <input type="text" id="newOperatorRegisterInput" placeholder="Digite o nome do operador" autocomplete="off" />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn-primary" id="btnSaveOperatorName">Cadastrar Operador</button>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
+          <strong>Operadores Cadastrados (${sortedOperators.length})</strong>
+          <input type="text" id="filterRegisteredOpsInput" class="op-search-input" placeholder="Filtrar operador na lista..." autocomplete="off" />
+          <div class="team-list">${listItems}</div>
+        `);
+
+        const saveOp = () => {
+          const inputEl = document.getElementById("newOperatorRegisterInput");
+          if (!inputEl) return;
+          registerOperatorName(inputEl.value);
+        };
+
+        document.getElementById("btnSaveOperatorName").addEventListener("click", saveOp);
+        const filterRegInput = document.getElementById("filterRegisteredOpsInput");
+        if (filterRegInput) {
+          filterRegInput.addEventListener("input", () => {
+            const q = normalizeKey(filterRegInput.value || "");
+            document.querySelectorAll("#modalBody .team-list .team-item").forEach((item) => {
+              const nameEl = item.querySelector("strong");
+              const normName = normalizeKey(nameEl ? nameEl.textContent : "");
+              item.style.display = !q || normName.includes(q) ? "flex" : "none";
+            });
+          });
+        }
+        document.getElementById("newOperatorRegisterInput").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            saveOp();
+          }
+        });
+      }
+
+      function renderAll() {
+        updateNoticeBanner();
+        renderSessionBadge();
+        renderCloudBadge();
+        renderDays();
+        renderAutoSection();
+        renderRegistersGrid();
+        renderCounters();
+        preparePrintSheet();
+      }
+
+      let appBooted = false;
+
+      function bootApp() {
+        if (appBooted) return;
+        appBooted = true;
+
+        try {
+          bindEvents();
+        } catch (errBind) {
+          console.error("Erro ao vincular eventos:", errBind);
+        }
+
+        try {
+          renderAll();
+        } catch (errRender) {
+          console.error("Erro na renderização inicial, restaurando estado padrão:", errRender);
+          state = createInitialState();
+          try { safeStorageRemove(STORAGE_KEY); } catch (e0) {}
+          try { renderAll(); } catch (e1) {}
+        }
+
+        try {
+          setupCloudAutoSync();
+          if (state.cloudConfig && state.cloudConfig.endpointUrl) {
+            setTimeout(function () {
+              try { pullFromSharedCloud(true); } catch (e) {}
+            }, 350);
+          }
+        } catch (errCloud) {
+          console.error("Erro ao iniciar sincronização na nuvem:", errCloud);
+        }
+
+        try {
+          if (!state.currentUser) {
+            setTimeout(function () {
+              try {
+                openLoginModal(null, "acessar e alterar a escala");
+              } catch (eModal) {
+                closeModal();
+              }
+            }, 80);
+          } else {
+            closeModal();
+          }
+        } catch (errUser) {
+          try { closeModal(); } catch (eClose) {}
+        }
+      }
+
+      let isRecoveringFromError = false;
+      window.addEventListener("error", function () {
+        if (isRecoveringFromError) return;
+        isRecoveringFromError = true;
+        try {
+          closeModal();
+          renderAll();
+        } catch (e) {} finally {
+          setTimeout(function () { isRecoveringFromError = false; }, 500);
         }
       });
-    }
 
-    configurarEventos();
-    if (!localStorage.getItem(STORAGE_KEY_ESCALA)) {
-      salvarTudoLocalmente();
-    } else {
-      atualizarAviso("Carregado do localStorage");
-    }
-    renderizar();
+      window.addEventListener("unhandledrejection", function (ev) {
+        try {
+          if (ev && typeof ev.preventDefault === "function") {
+            ev.preventDefault();
+          }
+          renderCloudBadge();
+        } catch (e) {}
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bootApp);
+      } else {
+        bootApp();
+      }
+    })();
   </script>
 </body>
 </html>
